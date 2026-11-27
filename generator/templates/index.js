@@ -241,7 +241,7 @@ function htmlHead({
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
   <link rel="stylesheet" href="/css/main.css" />
   <script type="application/ld+json">${JSON.stringify(schema, null, 2)}</script>
-  <script type="text/javascript" src="https://go.ezoic.com/ezoic/pub/UA-XXXXXXXXX-YZ.js"></script>
+  <script type="text/javascript" src="https://go.ezoic.com/ezoic/pub/UA-REPLACE-WITH-EZOIC-PUBLISHER-ID.js"></script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -250,10 +250,11 @@ function htmlHead({
 
 function escHtml(str) {
   return String(str)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, '"');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 function pageHeroHTML(tag, heading, subtitle) {

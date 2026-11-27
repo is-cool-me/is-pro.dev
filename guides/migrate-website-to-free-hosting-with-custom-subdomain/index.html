@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-06-28",
-      "dateModified": "2026-06-28",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/guides/migrate-website-to-free-hosting-with-custom-subdomain/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,14 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">Deployment</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>9 min read</span>
-          <span class="article-meta-item">Published June 2026</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
           <span class="article-meta-item" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#4ade80;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Beginner</span>
         </div>
         <h1>How to Migrate Your Website to a Free Hosting Service with a Custom Subdomain</h1>
@@ -171,172 +167,34 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          ## Introduction
-          Migrating a website to a free hosting service with a custom subdomain can be a daunting task, especially for developers who are new to the process. However, with the right guidance, it can be a straightforward and cost-effective way to host a website. Free hosting services like is-cool-me offer a range of benefits, including scalability, reliability, and ease of use. In this guide, we will walk through the process of migrating a website to a free hosting service with a custom subdomain, using myproject.is-pro.dev as an example. We will cover the prerequisites, step-by-step instructions, configuration options, common pitfalls, and best practices to ensure a successful migration.
-          
-          The motivation behind migrating to a free hosting service is often driven by the need for cost savings, improved scalability, and enhanced reliability. With a custom subdomain, developers can maintain control over their website's branding and identity. Moreover, free hosting services often provide a range of tools and features that can simplify the development and deployment process. For instance, is-cool-me offers a range of templates, APIs, and integrations that can be used to build and deploy a website quickly and efficiently.
-          
-          ## Prerequisites
-          Before starting the migration process, there are several prerequisites that need to be met. Firstly, developers need to have a website that is ready to be migrated. This can be a static website, a dynamic website, or a web application. Secondly, developers need to have a free hosting service account, such as is-cool-me. Thirdly, developers need to have a custom subdomain set up, such as myproject.is-pro.dev. Finally, developers need to have a basic understanding of DNS configuration, website deployment, and troubleshooting.
-          
-          To set up a custom subdomain on is-cool-me, developers can follow these steps:
-          * Log in to their is-cool-me account
-          * Click on the "Domains" tab
-          * Click on the "Add Domain" button
-          * Enter the custom subdomain, such as myproject.is-pro.dev
-          * Verify the domain ownership using DNS records or email verification
-          
-          ## Step-by-step instructions
-          Migrating a website to a free hosting service with a custom subdomain involves several steps. Here are the detailed instructions:
-          1. **Set up the custom subdomain**: As mentioned earlier, developers need to set up a custom subdomain on is-cool-me. This involves verifying the domain ownership and setting up the DNS records.
-          2. **Create a new repository**: Developers need to create a new repository on is-cool-me to store their website's code. This can be done by clicking on the "Create Repository" button and following the prompts.
-          3. **Upload the website code**: Developers need to upload their website's code to the new repository. This can be done using the is-cool-me dashboard or using a version control system like Git.
-          4. **Configure the website**: Developers need to configure their website to work with the custom subdomain. This involves updating the website's configuration files, such as the `index.html` file or the `nginx.conf` file.
-          5. **Deploy the website**: Developers need to deploy their website to the custom subdomain. This can be done using the is-cool-me dashboard or using a deployment tool like GitHub Actions.
-          
-          Here is an example of how to deploy a website using GitHub Actions:
-          ```yml
-          name: Deploy to is-cool-me
-          
-          on:
-            push:
-              branches:
-                - main
-          
-          jobs:
-            deploy:
-              runs-on: ubuntu-latest
-              steps:
-                - name: Checkout code
-                  uses: actions/checkout@v2
-                - name: Deploy to is-cool-me
-                  uses: is-cool-me/deploy@v1
-                  with:
-                    api-key: ${{ secrets.IS_COOL_ME_API_KEY }}
-                    repository: myproject
-                    branch: main
-          ```
-          ## Configuration deep-dive
-          The configuration options for a custom subdomain on is-cool-me are extensive. Here are some of the key options:
-          * **DNS configuration**: Developers can configure their DNS records to point to the custom subdomain. For example, the `A` record for `myproject.is-pro.dev` can be set to `192.0.2.1`.
-          * **SSL/TLS configuration**: Developers can configure their SSL/TLS certificates to secure their website. For example, the `SSL` certificate for `myproject.is-pro.dev` can be set to `letsencrypt`.
-          * **Website configuration**: Developers can configure their website's settings, such as the `index.html` file or the `nginx.conf` file. For example, the `index.html` file for `myproject.is-pro.dev` can be set to `/var/www/html/index.html`.
-          
-          Here is an example of how to configure the DNS records for a custom subdomain:
-          ```bash
-          $ dig +short myproject.is-pro.dev
-          192.0.2.1
-          $ dig +short -x 192.0.2.1
-          myproject.is-pro.dev
-          ```
-          ## Common pitfalls and solutions
-          There are several common pitfalls that developers may encounter when migrating their website to a free hosting service with a custom subdomain. Here are some of the most common pitfalls and their solutions:
-          * **DNS configuration errors**: One of the most common pitfalls is DNS configuration errors. To solve this, developers can use a DNS checker tool to verify their DNS records.
-          * **SSL/TLS configuration errors**: Another common pitfall is SSL/TLS configuration errors. To solve this, developers can use an SSL/TLS checker tool to verify their SSL/TLS certificates.
-          * **Website configuration errors**: Website configuration errors are also common. To solve this, developers can check their website's configuration files, such as the `index.html` file or the `nginx.conf` file.
-          * **Deployment errors**: Deployment errors can also occur. To solve this, developers can check their deployment logs to identify the issue.
-          * **Performance issues**: Performance issues can also arise. To solve this, developers can use a performance monitoring tool to identify the bottleneck.
-          
-          Here is an example of how to troubleshoot a DNS configuration error:
-          ```bash
-          $ dig +short myproject.is-pro.dev
-          $ dig +short -x 192.0.2.1
-          ```
-          ## Best practices
-          To ensure a successful migration, developers should follow best practices. Here are some of the most important best practices:
-          * **Use a version control system**: Developers should use a version control system, such as Git, to manage their website's code.
-          * **Use a deployment tool**: Developers should use a deployment tool, such as GitHub Actions, to deploy their website.
-          * **Monitor performance**: Developers should monitor their website's performance using a performance monitoring tool.
-          * **Use SSL/TLS**: Developers should use SSL/TLS to secure their website.
-          * **Use a DNS checker tool**: Developers should use a DNS checker tool to verify their DNS records.
-          
-          Here is an example of how to use a version control system:
-          ```bash
-          $ git init
-          $ git add .
-          $ git commit -m "Initial commit"
-          $ git push -u origin main
-          ```
-          ## Troubleshooting section
-          Troubleshooting is an essential part of the migration process. Here are some diagnostic steps to identify and fix issues:
-          * **Check the deployment logs**: Developers should check their deployment logs to identify any issues.
-          * **Check the website's configuration files**: Developers should check their website's configuration files, such as the `index.html` file or the `nginx.conf` file.
-          * **Check the DNS records**: Developers should check their DNS records to verify that they are correct.
-          * **Check the SSL/TLS certificates**: Developers should check their SSL/TLS certificates to verify that they are valid.
-          * **Use a debugging tool**: Developers should use a debugging tool, such as a browser's developer tools, to identify any issues.
-          
-          Here is an example of how to check the deployment logs:
-          ```bash
-          $ git log
-          $ git status
-          $ git diff
-          ```
-          ## Deployment scenario from operations
-          Here is a complete real-world example of a deployment scenario:
-          * **Website**: myproject.is-pro.dev
-          * **Repository**: myproject
-          * **Branch**: main
-          * **Deployment tool**: GitHub Actions
-          * **DNS records**: `A` record for `myproject.is-pro.dev` set to `192.0.2.1`
-          * **SSL/TLS certificates**: `letsencrypt`
-          
-          Here is an example of how to deploy the website using GitHub Actions:
-          ```yml
-          name: Deploy to is-cool-me
-          
-          on:
-            push:
-              branches:
-                - main
-          
-          jobs:
-            deploy:
-              runs-on: ubuntu-latest
-              steps:
-                - name: Checkout code
-                  uses: actions/checkout@v2
-                - name: Deploy to is-cool-me
-                  uses: is-cool-me/deploy@v1
-                  with:
-                    api-key: ${{ secrets.IS_COOL_ME_API_KEY }}
-                    repository: myproject
-                    branch: main
-          ```
-          ## Common mistakes
-          Here are some common mistakes to avoid:
-          * **Incorrect DNS records**: Incorrect DNS records can cause issues with the website's accessibility.
-          * **Invalid SSL/TLS certificates**: Invalid SSL/TLS certificates can cause issues with the website's security.
-          * **Incorrect website configuration**: Incorrect website configuration can cause issues with the website's functionality.
-          * **Deployment errors**: Deployment errors can cause issues with the website's availability.
-          * **Performance issues**: Performance issues can cause issues with the website's usability.
-          
-          ## How to verify it works
-          Here are some verification checks to ensure that the website is working correctly:
-          1. **Check the website's accessibility**: Developers should check that the website is accessible by visiting the website's URL.
-          2. **Check the website's security**: Developers should check that the website is secure by verifying the SSL/TLS certificates.
-          3. **Check the website's functionality**: Developers should check that the website is functioning correctly by testing the website's features.
-          4. **Check the website's performance**: Developers should check that the website is performing well by using a performance monitoring tool.
-          5. **Check the deployment logs**: Developers should check the deployment logs to verify that the deployment was successful.
-          
-          ## Conclusion with next steps
-          In conclusion, migrating a website to a free hosting service with a custom subdomain can be a complex process. However, by following the steps outlined in this guide, developers can ensure a successful migration. The next steps are to monitor the website's performance, fix any issues that arise, and continue to improve the website's functionality and security.
-          
-          ## FAQ
-          Here are some frequently asked questions:
-          **Q: What is a custom subdomain?**
-          A: A custom subdomain is a subdomain that is specific to a website or application. For example, myproject.is-pro.dev is a custom subdomain.
-          **Q: How do I set up a custom subdomain on is-cool-me?**
-          A: To set up a custom subdomain on is-cool-me, developers need to log in to their account, click on the "Domains" tab, click on the "Add Domain" button, and enter the custom subdomain.
-          **Q: What are the benefits of using a free hosting service?**
-          A: The benefits of using a free hosting service include cost savings, improved scalability, and enhanced reliability.
-          **Q: How do I deploy my website to a free hosting service?**
-          A: To deploy a website to a free hosting service, developers can use a deployment tool, such as GitHub Actions, or upload their website's code directly to the hosting service.
-          **Q: How do I troubleshoot issues with my website?**
-          A: To troubleshoot issues with a website, developers can check the deployment logs, check the website's configuration files, check the DNS records, and use a debugging tool.
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#prerequisites">Prerequisites</a></li><li class="toc-item"><a href="#step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</a></li><li class="toc-item"><a href="#step-2-set-up-dns-records">Step 2: Set Up DNS Records</a></li><li class="toc-item"><a href="#step-3-enable-ssl">Step 3: Enable SSL</a></li><li class="toc-item"><a href="#step-4-verify-your-setup">Step 4: Verify Your Setup</a></li><li class="toc-item"><a href="#best-practices">Best Practices</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Follow this step-by-step guide to migrate your website to a free hosting service with a custom subdomain, including setting up DNS records and configuring your website. This guide will help you move your website to a free hosting service with minimal downtime.</p>
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul><li>A GitHub account</li><li>An is-cool-me subdomain registered at dash.is-pro.dev</li><li>Basic familiarity with DNS records</li></ul>
+          <h2 id="step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</h2>
+          <p>Register your free subdomain at dash.is-pro.dev. Once registered, navigate to the DNS management section to configure the records needed for your project. Cloudflare handles the underlying DNS infrastructure, so propagation is typically instant.</p>
+          <h2 id="step-2-set-up-dns-records">Step 2: Set Up DNS Records</h2>
+          <p>Depending on your hosting provider, you will need to add appropriate DNS records. Common setups include CNAME records for platforms like GitHub Pages, Vercel, or Netlify, or A records for VPS deployments.</p>
+          <h2 id="step-3-enable-ssl">Step 3: Enable SSL</h2>
+          <p>All is-cool-me subdomains come with free SSL through Cloudflare. Make sure your DNS is configured correctly and allow a few minutes for the certificate to provision automatically.</p>
+          <h2 id="step-4-verify-your-setup">Step 4: Verify Your Setup</h2>
+          <p>Visit your subdomain in a browser to confirm everything is working. Check for the padlock icon indicating a valid SSL certificate.</p>
+          <h2 id="best-practices">Best Practices</h2>
+          <ul><li>Always use HTTPS in production</li><li>Monitor your DNS configuration regularly</li><li>Keep your subdomain registration active</li><li>Use descriptive subdomain names for better SEO</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>Following these steps, you should now have your project live on a custom is-cool-me subdomain with free hosting, DNS management, and SSL security.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -355,6 +213,9 @@
     <a href="https://is-pro.dev/guides/secure-subdomain-setup-for-ecommerce/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
       <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce</span>
+    </a><a href="https://is-pro.dev/guides/setting-up-secure-subdomain-for-ecommerce/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Next</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</span>
     </a>
   </div>
 <section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">

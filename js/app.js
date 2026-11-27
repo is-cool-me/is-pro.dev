@@ -165,7 +165,7 @@
   });
 
   /* ── Reading Progress Bar ── */
-  const progressBar = document.getElementById('reading-progress');
+  const progressBar = document.getElementById('reading-progress') || document.getElementById('doc-progress');
   if (progressBar) {
     const updateProgress = () => {
       const scrollTop = window.scrollY;
@@ -179,7 +179,7 @@
     updateProgress();
   }
 
-  /* ── TOC Generation ── */
+  /* ── TOC Generation (existing page-injected TOC) ── */
   const tocContainer = document.getElementById('toc-container');
   const tocList = document.getElementById('toc-list');
   const articleContent = document.querySelector('.doc-content') || document.querySelector('.article-content');
@@ -246,6 +246,36 @@
 
     window.addEventListener('scroll', updateToc, { passive: true });
     updateToc();
+  }
+
+  /* ── Sidebar TOC active tracking (template-injected TOC) ── */
+  const sidebarTocLinks = document.querySelectorAll('#toc-sidebar .toc-item a');
+  const sidebarHeadings = [];
+  document.querySelectorAll('.doc-article h2, .doc-article h3').forEach((h) => {
+    if (h.id) sidebarHeadings.push(h);
+  });
+
+  if (sidebarTocLinks.length && sidebarHeadings.length) {
+    const updateSidebarToc = () => {
+      const scrollPos = window.scrollY + parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) + 100;
+      let currentId = null;
+
+      for (let i = sidebarHeadings.length - 1; i >= 0; i--) {
+        const h = sidebarHeadings[i];
+        const offsetTop = h.offsetTop;
+        if (scrollPos >= offsetTop) {
+          currentId = h.id;
+          break;
+        }
+      }
+
+      sidebarTocLinks.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    };
+
+    window.addEventListener('scroll', updateSidebarToc, { passive: true });
+    updateSidebarToc();
   }
 
   /* ── Anchor Links on Headings ── */

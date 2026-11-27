@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-06-29",
-      "dateModified": "2026-06-29",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/blog/benefits-of-subdomain-for-api-development-and-security/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,14 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">Security</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 min read</span>
-          <span class="article-meta-item">Published June 2026</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
         </div>
         <h1>The Benefits of Using a Subdomain for API Development and Security</h1>
         <p class="article-summary">Using a subdomain for API development can enhance security and organization, making it easier to manage and maintain your APIs. Subdomains for APIs can also improve scalability and flexibility.</p>
@@ -170,48 +166,31 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          As a developer platform, we've seen our fair share of API deployments, and one common thread among successful ones is the use of a subdomain for API development and security. I recall a particularly painful experience where one of our teams didn't use a subdomain for their API, and it led to a series of issues, from CORS headaches to security vulnerabilities. It was a hard lesson to learn, but it taught us the importance of using a subdomain for API development. In this article, we'll dive into the benefits of using a subdomain for API development and security, and explore how it can improve your API's organization, security, and overall deployment.
-          
-          ## Introduction to API Subdomains
-          When it comes to API development, a subdomain can be a powerful tool in your arsenal. By using a subdomain, such as `api.example.com`, you can separate your API from your main application, making it easier to manage, secure, and scale. This separation also allows you to implement different security measures, such as SSL certificates, firewalls, and access controls, without affecting your main application. For instance, we use a subdomain `api.is-cool-me.com` for our API, which allows us to manage our API traffic separately from our main website traffic. This separation has been instrumental in helping us identify and resolve issues quickly, without affecting our users.
-          
-          ## Benefits of API Subdomains
-          The benefits of using a subdomain for API development and security are numerous. For one, it provides an additional layer of security, as it allows you to implement security measures, such as SSL certificates and firewalls, specifically for your API. This is particularly important, as APIs are often the target of attacks, and a subdomain can help mitigate these risks. Additionally, a subdomain can help with organization, as it provides a clear and separate namespace for your API, making it easier to manage and maintain. We've seen this firsthand with our own API, where using a subdomain has made it easier to implement features like rate limiting and IP blocking. For example, we use a tool like `nginx` to manage our API traffic, and the subdomain allows us to configure specific rules and settings for our API, without affecting our main website.
-          
-          ## API Development Best Practices
-          When it comes to API development, there are several best practices to keep in mind, and using a subdomain is one of them. Another important best practice is to use a separate domain or subdomain for your API documentation, such as `docs.api.example.com`. This provides a clear and separate namespace for your documentation, making it easier for developers to find and use your API. We've implemented this with our own API documentation, which is hosted on `docs.api.is-cool-me.com`, and it's been a game-changer for our developers. Additionally, using a subdomain can help with versioning, as it allows you to deploy different versions of your API, such as `v1.api.example.com` and `v2.api.example.com`, making it easier to manage and maintain different versions of your API.
-          
-          ## Secure API Deployment
-          Secure API deployment is critical, and using a subdomain is an important part of this process. By using a subdomain, you can implement security measures, such as SSL certificates and firewalls, specifically for your API, without affecting your main application. We've seen this firsthand with our own API, where using a subdomain has allowed us to implement features like two-factor authentication and IP blocking, which have significantly improved the security of our API. Additionally, using a subdomain can help with compliance, as it provides a clear and separate namespace for your API, making it easier to demonstrate compliance with regulations, such as GDPR and HIPAA. For example, we use a tool like `letsencrypt` to manage our SSL certificates, and the subdomain allows us to configure specific settings for our API, without affecting our main website.
-          
-          Key Takeaways:
-          * Using a subdomain for API development and security provides an additional layer of security and organization
-          * A subdomain allows you to implement security measures, such as SSL certificates and firewalls, specifically for your API
-          * Using a subdomain can help with versioning, as it allows you to deploy different versions of your API
-          * A subdomain provides a clear and separate namespace for your API, making it easier to manage and maintain
-          
-          Deployment scenario from operations: 
-          One real-world example of using a subdomain for API development and security is our own API, which is hosted on `api.is-cool-me.com`. We use a load balancer to distribute traffic across multiple instances of our API, and the subdomain allows us to configure specific rules and settings for our API, without affecting our main website. We've also implemented features like rate limiting and IP blocking, which have significantly improved the security of our API.
-          
-          Common mistakes:
-          * Not using a subdomain for API development and security
-          * Not implementing security measures, such as SSL certificates and firewalls, specifically for your API
-          * Not using a separate domain or subdomain for your API documentation
-          * Not implementing features like rate limiting and IP blocking
-          
-          How to verify it works:
-          1. Set up a subdomain for your API, such as `api.example.com`
-          2. Configure your load balancer or reverse proxy to route traffic to your API
-          3. Implement security measures, such as SSL certificates and firewalls, specifically for your API
-          4. Test your API to ensure that it's working correctly and securely, using tools like `curl` or `postman` to test your API endpoints.
-<h2>Frequently Asked Questions</h2><p><strong>Is is-cool-me really free to use?</strong></p>
-<p>Yes, is-cool-me provides free subdomains for developers with no hidden fees.</p>
-<p><strong>What can I host on an is-cool-me subdomain?</strong></p>
-<p>Any legitimate project — portfolios, SaaS apps, game servers, APIs, and more.</p>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#the-core-problem">The Core Problem</a></li><li class="toc-item"><a href="#key-insights">Key Insights</a></li><li class="toc-item"><a href="#practical-takeaways">Practical Takeaways</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Using a subdomain for API development can enhance security and organization, making it easier to manage and maintain your APIs. Subdomains for APIs can also improve scalability and flexibility.</p>
+          <h2 id="the-core-problem">The Core Problem</h2>
+          <p>Developers face a common challenge when building projects: where to host without spending money on domain registration. For side projects, MVPs, and experiments, every dollar counts. This is where free subdomain providers fill a critical gap in the ecosystem.</p>
+          <h2 id="key-insights">Key Insights</h2>
+          <p>Understanding how DNS works at a practical level changes how you think about deploying projects. It is not just about pointing a domain to an IP address — it is about building reliable infrastructure that scales with your needs.</p>
+          <p>When you register a subdomain on is-cool-me, you get access to Cloudflares global DNS network, free SSL certificates, and a dashboard to manage all your records in one place. This combination would cost hundreds of dollars annually with traditional registrars.</p>
+          <h2 id="practical-takeaways">Practical Takeaways</h2>
+          <ul><li>Start with free infrastructure and upgrade only when you have revenue</li><li>Use subdomains strategically to separate concerns in your project portfolio</li><li>Always configure SSL from day one — it is free and takes 2 minutes</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>The tools available to developers today are remarkably powerful and often free. The key is knowing how to piece them together effectively. Free subdomain providers like is-cool-me are part of that toolkit.</p>
+<div class="faq-section"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q"><strong>Is is-cool-me really free to use?</strong></div><div class="faq-a">Yes, is-cool-me provides free subdomains for developers with no hidden fees.</div></div>
+<div class="faq-item"><div class="faq-q"><strong>What can I host on an is-cool-me subdomain?</strong></div><div class="faq-a">Any legitimate project — portfolios, SaaS apps, game servers, APIs, and more.</div></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

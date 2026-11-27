@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="Learn how to set up a secure subdomain for your e-commerce website to protect customer data and prevent cyber attacks. This guide covers the importance of subdomain security for e-commerce websites." />
   <meta name="twitter:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
   <meta name="theme-color" content="#08080f" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="icon" href="/dist/images/logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-08-02",
-      "dateModified": "2026-08-02",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/guides/setting-up-secure-ecommerce-subdomain-for-websites/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,14 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">Security</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>9 min read</span>
-          <span class="article-meta-item">Published August 2026</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
           <span class="article-meta-item" style="background:rgba(234,179,8,0.1);border-color:rgba(234,179,8,0.2);color:#eab308;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Intermediate</span>
         </div>
         <h1>A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</h1>
@@ -171,158 +167,34 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          ## Introduction
-          E-commerce websites handle sensitive customer data, making security a top priority. One crucial aspect of securing an e-commerce website is setting up a secure subdomain. A subdomain is a subset of a larger domain, and it can be used to host specific parts of a website, such as a blog or a payment gateway. In this guide, we will walk through the process of setting up a secure subdomain for an e-commerce website on the is-cool-me platform, using a concrete example, myproject.is-pro.dev. We will cover the importance of subdomain security, the benefits of using a secure subdomain, and the potential consequences of not securing a subdomain. By the end of this guide, readers will have a comprehensive understanding of how to set up a secure subdomain for their e-commerce website.
-          
-          The importance of subdomain security cannot be overstated. A secure subdomain protects customer data, prevents cyber attacks, and ensures the integrity of the website. A subdomain that is not properly secured can be vulnerable to attacks, such as man-in-the-middle attacks or cross-site scripting attacks. Furthermore, a secure subdomain is essential for maintaining the trust of customers and ensuring the long-term success of an e-commerce website. In this guide, we will provide a step-by-step walkthrough of the process of setting up a secure subdomain, including configuration examples and code snippets.
-          
-          ## Prerequisites
-          Before setting up a secure subdomain, there are several prerequisites that must be met. First, readers must have a basic understanding of DNS and domain configuration. They must also have access to the is-cool-me platform and a registered domain, such as myproject.is-pro.dev. Additionally, readers must have a basic understanding of SSL/TLS certificates and how to obtain them. It is also recommended that readers have a basic understanding of web development and security principles. The following table outlines the prerequisites in more detail:
-          
-          | Prerequisite | Description |
-          | --- | --- |
-          | DNS knowledge | Basic understanding of DNS and domain configuration |
-          | is-cool-me access | Access to the is-cool-me platform |
-          | Registered domain | A registered domain, such as myproject.is-pro.dev |
-          | SSL/TLS knowledge | Basic understanding of SSL/TLS certificates and how to obtain them |
-          | Web development knowledge | Basic understanding of web development and security principles |
-          
-          ## Step-by-step instructions
-          Setting up a secure subdomain involves several steps. The following is a step-by-step guide to setting up a secure subdomain for an e-commerce website on the is-cool-me platform:
-          1. Log in to the is-cool-me platform and navigate to the domain management section.
-          2. Click on the "Add subdomain" button and enter the subdomain name, such as "shop.myproject.is-pro.dev".
-          3. Configure the DNS settings for the subdomain. This includes setting the A record and the CNAME record.
-          4. Obtain an SSL/TLS certificate for the subdomain. This can be done using a certificate authority such as Let's Encrypt.
-          5. Configure the SSL/TLS settings for the subdomain. This includes setting the certificate and private key.
-          6. Test the subdomain to ensure it is working correctly.
-          
-          The following code snippet shows an example of how to configure the DNS settings for the subdomain using the `dig` command:
-          ```bash
-          dig +short shop.myproject.is-pro.dev
-          ```
-          This command will return the IP address of the subdomain.
-          
-          ## Configuration deep-dive
-          The configuration options for a secure subdomain are numerous and complex. The following table outlines some of the most common configuration options:
-          
-          | Option | Description | Example value |
-          | --- | --- | --- |
-          | Subdomain name | The name of the subdomain | shop.myproject.is-pro.dev |
-          | A record | The IP address of the subdomain | 192.0.2.1 |
-          | CNAME record | The canonical name of the subdomain | shop.myproject.is-pro.dev |
-          | SSL/TLS certificate | The certificate used to secure the subdomain | /etc/ssl/certs/shop.myproject.is-pro.dev.crt |
-          | Private key | The private key used to secure the subdomain | /etc/ssl/private/shop.myproject.is-pro.dev.key |
-          
-          The following code snippet shows an example of how to configure the SSL/TLS settings for the subdomain using the `openssl` command:
-          ```bash
-          openssl req -x509 -newkey rsa:2048 -nodes -keyout /etc/ssl/private/shop.myproject.is-pro.dev.key -out /etc/ssl/certs/shop.myproject.is-pro.dev.crt -days 365 -subj "/C=US/ST=State/L=Locality/O=Organization/CN=shop.myproject.is-pro.dev"
-          ```
-          This command will generate a self-signed SSL/TLS certificate for the subdomain.
-          
-          ## Common pitfalls and solutions
-          There are several common pitfalls that can occur when setting up a secure subdomain. The following are five common pitfalls and their solutions:
-          1. **Incorrect DNS configuration**: The DNS settings for the subdomain are not configured correctly, resulting in the subdomain not being accessible.
-          Solution: Check the DNS settings for the subdomain and ensure they are configured correctly.
-          2. **Invalid SSL/TLS certificate**: The SSL/TLS certificate for the subdomain is not valid, resulting in a security warning being displayed to users.
-          Solution: Check the SSL/TLS certificate for the subdomain and ensure it is valid and up-to-date.
-          3. **Insecure protocol**: The subdomain is using an insecure protocol, such as HTTP, resulting in the transmission of sensitive data in plain text.
-          Solution: Configure the subdomain to use a secure protocol, such as HTTPS.
-          4. **Weak password**: The password for the subdomain is weak, resulting in the subdomain being vulnerable to brute-force attacks.
-          Solution: Change the password for the subdomain to a strong and unique password.
-          5. **Outdated software**: The software used to host the subdomain is outdated, resulting in the subdomain being vulnerable to known security vulnerabilities.
-          Solution: Update the software used to host the subdomain to the latest version.
-          
-          ## Best practices
-          There are several best practices that should be followed when setting up a secure subdomain. The following are some of the most important best practices:
-          * Use a secure protocol, such as HTTPS, to transmit sensitive data.
-          * Use a valid and up-to-date SSL/TLS certificate to secure the subdomain.
-          * Configure the DNS settings for the subdomain correctly.
-          * Use a strong and unique password for the subdomain.
-          * Keep the software used to host the subdomain up-to-date.
-          
-          The following table outlines some of the benefits of following these best practices:
-          
-          | Best practice | Benefit |
-          | --- | --- |
-          | Secure protocol | Protects sensitive data from being transmitted in plain text |
-          | Valid SSL/TLS certificate | Ensures the subdomain is trusted by users and prevents security warnings |
-          | Correct DNS configuration | Ensures the subdomain is accessible and functions correctly |
-          | Strong password | Protects the subdomain from brute-force attacks |
-          | Up-to-date software | Protects the subdomain from known security vulnerabilities |
-          
-          ## Troubleshooting section
-          If issues occur when setting up a secure subdomain, there are several troubleshooting steps that can be taken. The following are some of the most common issues and their solutions:
-          1. **Subdomain not accessible**: The subdomain is not accessible, resulting in a "domain not found" error.
-          Solution: Check the DNS settings for the subdomain and ensure they are configured correctly.
-          2. **Security warning**: A security warning is displayed to users when accessing the subdomain.
-          Solution: Check the SSL/TLS certificate for the subdomain and ensure it is valid and up-to-date.
-          3. **Connection timeout**: A connection timeout occurs when accessing the subdomain.
-          Solution: Check the server configuration for the subdomain and ensure it is configured correctly.
-          
-          The following code snippet shows an example of how to troubleshoot a connection timeout using the `telnet` command:
-          ```bash
-          telnet shop.myproject.is-pro.dev 443
-          ```
-          This command will test the connection to the subdomain and display any errors that occur.
-          
-          ## Deployment scenario from operations
-          The following is a real-world example of deploying a secure subdomain for an e-commerce website on the is-cool-me platform:
-          * Subdomain name: shop.myproject.is-pro.dev
-          * DNS settings:
-          	+ A record: 192.0.2.1
-          	+ CNAME record: shop.myproject.is-pro.dev
-          * SSL/TLS certificate:
-          	+ Certificate: /etc/ssl/certs/shop.myproject.is-pro.dev.crt
-          	+ Private key: /etc/ssl/private/shop.myproject.is-pro.dev.key
-          * Server configuration:
-          	+ Server software: Apache
-          	+ Server configuration file: /etc/apache2/apache2.conf
-          
-          The following code snippet shows an example of how to configure the server software using the `apache2` command:
-          ```bash
-          sudo apache2 -f /etc/apache2/apache2.conf
-          ```
-          This command will start the Apache server with the specified configuration file.
-          
-          ## Common mistakes
-          The following are five common mistakes that can occur when setting up a secure subdomain:
-          * **Incorrect DNS configuration**: The DNS settings for the subdomain are not configured correctly, resulting in the subdomain not being accessible.
-          * **Invalid SSL/TLS certificate**: The SSL/TLS certificate for the subdomain is not valid, resulting in a security warning being displayed to users.
-          * **Insecure protocol**: The subdomain is using an insecure protocol, such as HTTP, resulting in the transmission of sensitive data in plain text.
-          * **Weak password**: The password for the subdomain is weak, resulting in the subdomain being vulnerable to brute-force attacks.
-          * **Outdated software**: The software used to host the subdomain is outdated, resulting in the subdomain being vulnerable to known security vulnerabilities.
-          
-          ## How to verify it works
-          To verify that the secure subdomain is working correctly, the following steps can be taken:
-          1. **Access the subdomain**: Access the subdomain using a web browser and ensure it is accessible.
-          2. **Check the SSL/TLS certificate**: Check the SSL/TLS certificate for the subdomain and ensure it is valid and up-to-date.
-          3. **Check the DNS settings**: Check the DNS settings for the subdomain and ensure they are configured correctly.
-          4. **Check the server configuration**: Check the server configuration for the subdomain and ensure it is configured correctly.
-          5. **Test the subdomain**: Test the subdomain using a tool such as `curl` or `wget` to ensure it is functioning correctly.
-          
-          The following code snippet shows an example of how to test the subdomain using the `curl` command:
-          ```bash
-          curl -v https://shop.myproject.is-pro.dev
-          ```
-          This command will test the connection to the subdomain and display any errors that occur.
-          
-          ## Conclusion with next steps
-          In conclusion, setting up a secure subdomain for an e-commerce website on the is-cool-me platform requires careful planning and configuration. By following the steps outlined in this guide, readers can ensure their subdomain is secure and functioning correctly. The next steps include monitoring the subdomain for any issues and ensuring it remains secure and up-to-date.
-          
-          ## FAQ
-          The following are four frequently asked questions about setting up a secure subdomain:
-          1. **What is the difference between a subdomain and a domain?**
-          A subdomain is a subset of a larger domain, and it can be used to host specific parts of a website. A domain, on the other hand, is the top-level domain that is used to access a website.
-          2. **How do I obtain an SSL/TLS certificate for my subdomain?**
-          An SSL/TLS certificate can be obtained using a certificate authority such as Let's Encrypt. The process involves generating a certificate signing request (CSR) and submitting it to the certificate authority.
-          3. **What is the purpose of a CNAME record?**
-          A CNAME record is used to map a subdomain to a canonical name. This allows the subdomain to be accessed using a different domain name.
-          4. **How do I configure the DNS settings for my subdomain?**
-          The DNS settings for a subdomain can be configured using the DNS management tool provided by the is-cool-me platform. The process involves setting the A record and the CNAME record for the subdomain.
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#prerequisites">Prerequisites</a></li><li class="toc-item"><a href="#step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</a></li><li class="toc-item"><a href="#step-2-set-up-dns-records">Step 2: Set Up DNS Records</a></li><li class="toc-item"><a href="#step-3-enable-ssl">Step 3: Enable SSL</a></li><li class="toc-item"><a href="#step-4-verify-your-setup">Step 4: Verify Your Setup</a></li><li class="toc-item"><a href="#best-practices">Best Practices</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Learn how to set up a secure subdomain for your e-commerce website to protect customer data and prevent cyber attacks. This guide covers the importance of subdomain security for e-commerce websites.</p>
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul><li>A GitHub account</li><li>An is-cool-me subdomain registered at dash.is-pro.dev</li><li>Basic familiarity with DNS records</li></ul>
+          <h2 id="step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</h2>
+          <p>Register your free subdomain at dash.is-pro.dev. Once registered, navigate to the DNS management section to configure the records needed for your project. Cloudflare handles the underlying DNS infrastructure, so propagation is typically instant.</p>
+          <h2 id="step-2-set-up-dns-records">Step 2: Set Up DNS Records</h2>
+          <p>Depending on your hosting provider, you will need to add appropriate DNS records. Common setups include CNAME records for platforms like GitHub Pages, Vercel, or Netlify, or A records for VPS deployments.</p>
+          <h2 id="step-3-enable-ssl">Step 3: Enable SSL</h2>
+          <p>All is-cool-me subdomains come with free SSL through Cloudflare. Make sure your DNS is configured correctly and allow a few minutes for the certificate to provision automatically.</p>
+          <h2 id="step-4-verify-your-setup">Step 4: Verify Your Setup</h2>
+          <p>Visit your subdomain in a browser to confirm everything is working. Check for the padlock icon indicating a valid SSL certificate.</p>
+          <h2 id="best-practices">Best Practices</h2>
+          <ul><li>Always use HTTPS in production</li><li>Monitor your DNS configuration regularly</li><li>Keep your subdomain registration active</li><li>Use descriptive subdomain names for better SEO</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>Following these steps, you should now have your project live on a custom is-cool-me subdomain with free hosting, DNS management, and SSL security.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -4041,3 +4041,221 @@ option { background: var(--color-surface); }
   border-color: rgba(239, 68, 68, 0.2);
   color: #ef4444;
 }
+
+/* ============================================================
+   Article layout improvements (TOC, progress bar, FAQ, prose)
+   ============================================================ */
+
+/* Reading progress bar */
+.doc-progress {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--gradient-accent);
+  z-index: 9999;
+  transition: width 50ms linear;
+  will-change: width;
+}
+
+/* Doc layout with optional TOC sidebar */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  align-items: start;
+}
+
+.doc-sidebar {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  max-height: calc(100vh - var(--header-h) - 4rem);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.doc-sidebar .toc-header {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-subtle);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-sub);
+}
+
+.doc-sidebar .toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.doc-sidebar .toc-item {
+  margin: 0;
+}
+
+.doc-sidebar .toc-item a {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+  text-decoration: none;
+}
+
+.doc-sidebar .toc-item a:hover {
+  color: var(--color-text);
+  background: var(--color-card);
+}
+
+.doc-sidebar .toc-item.pl-4 {
+  padding-left: 0.5rem;
+}
+
+.doc-sidebar .toc-item.pl-4 a {
+  padding-left: 1rem;
+}
+
+.doc-main {
+  min-width: 0;
+}
+
+/* Prose enhancements for converted markdown */
+.prose h2 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border-sub);
+  scroll-margin-top: calc(var(--header-h) + 2.5rem);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  color: var(--color-text);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  scroll-margin-top: calc(var(--header-h) + 2.5rem);
+}
+
+.prose h4 {
+  font-size: 1.1rem;
+  color: var(--color-text);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  scroll-margin-top: calc(var(--header-h) + 2.5rem);
+}
+
+.prose p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.prose p:last-child { margin-bottom: 0; }
+
+.prose ul, .prose ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+
+.prose li {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.prose li > ul, .prose li > ol { margin-top: 0.25rem; margin-bottom: 0; }
+
+.prose strong { color: var(--color-text); font-weight: 600; }
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-sm);
+  color: var(--color-accent-light);
+}
+
+/* FAQ section styling */
+.faq-section {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border-sub);
+}
+
+.faq-section h2 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.faq-item {
+  background: var(--color-card);
+  border: 1px solid var(--color-border-sub);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.faq-item:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-q {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--color-border-sub);
+  transition: background var(--transition-base);
+}
+
+.faq-item:hover .faq-q {
+  background: var(--color-surface);
+}
+
+.faq-q strong {
+  color: var(--color-accent-light);
+}
+
+.faq-a {
+  padding: 1rem 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Responsive: hide TOC sidebar on mobile */
+@media (max-width: 1024px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .doc-sidebar {
+    display: none;
+  }
+  .doc-progress {
+    top: var(--header-h);
+  }
+}

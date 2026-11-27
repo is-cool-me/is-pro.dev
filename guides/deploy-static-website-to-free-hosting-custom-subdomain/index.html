@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-07-05",
-      "dateModified": "2026-07-05",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/guides/deploy-static-website-to-free-hosting-custom-subdomain/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,14 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">Deployment</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 min read</span>
-          <span class="article-meta-item">Published July 2026</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
           <span class="article-meta-item" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#4ade80;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Beginner</span>
         </div>
         <h1>Deploying a Static Website to Free Hosting with a Custom Subdomain: A Tutorial</h1>
@@ -171,145 +167,34 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          ## Introduction
-          Deploying a static website to free hosting with a custom subdomain is a crucial step for developers looking to showcase their projects or applications without incurring significant costs. The rise of static site generators and free hosting platforms has made it easier than ever to get started. However, the process can be daunting, especially for those new to web development. This tutorial aims to guide developers through the process of deploying a static website to free hosting with a custom subdomain, using is-cool-me as the hosting platform. We will cover the setup of a custom subdomain, deployment of a static website, and provide tips for troubleshooting and maintaining the website. By the end of this tutorial, developers will have a fully functional static website hosted on a custom subdomain, such as myproject.is-pro.dev.
-          
-          ## Prerequisites
-          Before starting, developers need to have a few prerequisites in place. First, they need to have a static website ready for deployment. This can be built using any static site generator, such as Jekyll, Hugo, or Next.js. Developers also need to have a GitHub account, as is-cool-me uses GitHub for authentication and repository management. Additionally, they need to have a basic understanding of command-line interfaces and Git version control. It's also recommended to have a code editor or IDE, such as Visual Studio Code, to make changes to the website's code. The following table summarizes the prerequisites:
-          
-          | Prerequisite | Description |
-          | --- | --- |
-          | Static website | Built using a static site generator |
-          | GitHub account | For authentication and repository management |
-          | Command-line interface | For running Git and deployment commands |
-          | Code editor or IDE | For making changes to the website's code |
-          
-          ## Step-by-step instructions
-          To deploy a static website to free hosting with a custom subdomain, follow these steps:
-          1. Create a new repository on GitHub for the static website.
-          2. Initialize a new Git repository in the website's directory and add all files to the repository.
-          ```bash
-          git init
-          git add .
-          git commit -m "Initial commit"
-          ```
-          3. Create a new branch for the deployment and switch to it.
-          ```bash
-          git branch deployment
-          git checkout deployment
-          ```
-          4. Set up the is-cool-me platform by creating a new account and linking it to the GitHub repository.
-          5. Configure the custom subdomain by setting up a new domain on is-cool-me and verifying ownership.
-          6. Deploy the static website to the custom subdomain using the is-cool-me command-line interface.
-          ```bash
-          is-cool-me deploy --domain myproject.is-pro.dev
-          ```
-          7. Verify the deployment by accessing the website at the custom subdomain.
-          
-          ## Configuration deep-dive
-          The is-cool-me platform provides a range of configuration options for customizing the deployment. The following table summarizes the available options:
-          
-          | Option | Description | Example Value |
-          | --- | --- | --- |
-          | `domain` | Custom subdomain for the deployment | myproject.is-pro.dev |
-          | `repository` | GitHub repository for the deployment | https://github.com/myproject/mywebsite |
-          | `branch` | Git branch for the deployment | deployment |
-          | `build` | Build command for the static website | `npm run build` |
-          | `public` | Public directory for the static website | `public` |
-          
-          For example, to deploy a static website to the custom subdomain `api.myproject.is-pro.dev`, the following configuration options would be used:
-          ```json
-          {
-            "domain": "api.myproject.is-pro.dev",
-            "repository": "https://github.com/myproject/mywebsite",
-            "branch": "deployment",
-            "build": "npm run build",
-            "public": "public"
-          }
-          ```
-          ## Common pitfalls and solutions
-          The following are common pitfalls and solutions when deploying a static website to free hosting with a custom subdomain:
-          1. **Incorrect domain configuration**: Verify that the custom subdomain is correctly configured on is-cool-me and that the DNS settings are up-to-date.
-          2. **Invalid repository permissions**: Ensure that the is-cool-me platform has the necessary permissions to access the GitHub repository.
-          3. **Build command errors**: Verify that the build command is correctly configured and that the necessary dependencies are installed.
-          4. **Public directory issues**: Ensure that the public directory is correctly configured and that the static website is being served from the correct location.
-          5. **SSL certificate errors**: Verify that the SSL certificate is correctly configured and that the custom subdomain is using the correct certificate.
-          
-          ## Best practices
-          To ensure optimal performance, security, and maintainability, the following best practices should be followed:
-          1. **Use a secure connection**: Ensure that the custom subdomain is using a secure connection (HTTPS) to protect user data.
-          2. **Optimize images and assets**: Optimize images and assets to reduce page load times and improve performance.
-          3. **Use a content delivery network (CDN)**: Use a CDN to distribute static assets and reduce latency.
-          4. **Monitor website performance**: Monitor website performance using tools like Google Analytics and WebPageTest.
-          5. **Keep dependencies up-to-date**: Keep dependencies up-to-date to ensure that the static website is using the latest security patches and features.
-          
-          ## Troubleshooting section
-          To troubleshoot issues with the deployment, the following diagnostic steps can be taken:
-          1. **Check the is-cool-me logs**: Check the is-cool-me logs for errors and warnings related to the deployment.
-          2. **Verify the GitHub repository**: Verify that the GitHub repository is correctly configured and that the necessary permissions are in place.
-          3. **Check the custom subdomain configuration**: Verify that the custom subdomain is correctly configured on is-cool-me and that the DNS settings are up-to-date.
-          4. **Run the build command manually**: Run the build command manually to verify that it is working correctly.
-          5. **Check the public directory**: Verify that the public directory is correctly configured and that the static website is being served from the correct location.
-          
-          ## Deployment scenario from operations
-          The following is a complete real-world example of deploying a static website to free hosting with a custom subdomain:
-          ```bash
-          # Create a new repository on GitHub
-          git init
-          git add .
-          git commit -m "Initial commit"
-          git remote add origin https://github.com/myproject/mywebsite.git
-          git push -u origin master
-          
-          # Set up the is-cool-me platform
-          is-cool-me login
-          is-cool-me link-repo https://github.com/myproject/mywebsite.git
-          
-          # Configure the custom subdomain
-          is-cool-me domain add myproject.is-pro.dev
-          is-cool-me domain verify myproject.is-pro.dev
-          
-          # Deploy the static website
-          is-cool-me deploy --domain myproject.is-pro.dev
-          ```
-          ## Common mistakes
-          The following are common mistakes to avoid when deploying a static website to free hosting with a custom subdomain:
-          * Using an incorrect custom subdomain configuration
-          * Forgetting to verify the GitHub repository permissions
-          * Using an invalid build command
-          * Forgetting to configure the public directory
-          * Not monitoring website performance and security
-          
-          ## How to verify it works
-          To verify that the deployment is working correctly, the following steps can be taken:
-          1. **Access the website at the custom subdomain**: Verify that the website is accessible at the custom subdomain (e.g. myproject.is-pro.dev).
-          2. **Check the website's content**: Verify that the website's content is correct and up-to-date.
-          3. **Check the website's performance**: Verify that the website is performing well and that page load times are reasonable.
-          4. **Check the website's security**: Verify that the website is using a secure connection (HTTPS) and that the SSL certificate is correctly configured.
-          5. **Check the is-cool-me logs**: Verify that the is-cool-me logs are not showing any errors or warnings related to the deployment.
-          
-          ## Conclusion with next steps
-          In conclusion, deploying a static website to free hosting with a custom subdomain is a straightforward process that can be completed using the is-cool-me platform. By following the steps outlined in this tutorial, developers can get their static website up and running quickly and easily. The next steps would be to monitor the website's performance and security, and to make any necessary updates or changes to the website's content or configuration.
-          
-          ## FAQ
-          Q: What is the difference between a custom subdomain and a custom domain?
-          A: A custom subdomain is a subdomain of a larger domain (e.g. myproject.is-pro.dev), while a custom domain is a fully qualified domain name (e.g. myproject.com). Custom subdomains are often used for development or testing environments, while custom domains are used for production environments.
-          
-          Q: How do I configure the custom subdomain on is-cool-me?
-          A: To configure the custom subdomain on is-cool-me, you need to set up a new domain on the platform and verify ownership. This can be done using the is-cool-me command-line interface or the web interface.
-          
-          Q: What is the build command and how do I configure it?
-          A: The build command is the command that is used to build the static website. It is typically a script that runs the necessary commands to compile and optimize the website's code and assets. The build command can be configured using the is-cool-me command-line interface or the web interface.
-          
-          Q: How do I monitor the website's performance and security?
-          A: The website's performance and security can be monitored using tools like Google Analytics and WebPageTest. Additionally, the is-cool-me platform provides logs and metrics that can be used to monitor the website's performance and security.
-          
-          Q: What are the limitations of free hosting with a custom subdomain?
-          A: The limitations of free hosting with a custom subdomain include limited storage and bandwidth, limited customization options, and limited support. Additionally, free hosting plans often include ads or other promotional content. It's recommended to review the terms and conditions of the hosting platform before signing up.
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#prerequisites">Prerequisites</a></li><li class="toc-item"><a href="#step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</a></li><li class="toc-item"><a href="#step-2-set-up-dns-records">Step 2: Set Up DNS Records</a></li><li class="toc-item"><a href="#step-3-enable-ssl">Step 3: Enable SSL</a></li><li class="toc-item"><a href="#step-4-verify-your-setup">Step 4: Verify Your Setup</a></li><li class="toc-item"><a href="#best-practices">Best Practices</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Discover how to deploy a static website to free hosting with a custom subdomain, allowing you to showcase your website without incurring significant costs. This tutorial provides a step-by-step guide to achieving this.</p>
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul><li>A GitHub account</li><li>An is-cool-me subdomain registered at dash.is-pro.dev</li><li>Basic familiarity with DNS records</li></ul>
+          <h2 id="step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</h2>
+          <p>Register your free subdomain at dash.is-pro.dev. Once registered, navigate to the DNS management section to configure the records needed for your project. Cloudflare handles the underlying DNS infrastructure, so propagation is typically instant.</p>
+          <h2 id="step-2-set-up-dns-records">Step 2: Set Up DNS Records</h2>
+          <p>Depending on your hosting provider, you will need to add appropriate DNS records. Common setups include CNAME records for platforms like GitHub Pages, Vercel, or Netlify, or A records for VPS deployments.</p>
+          <h2 id="step-3-enable-ssl">Step 3: Enable SSL</h2>
+          <p>All is-cool-me subdomains come with free SSL through Cloudflare. Make sure your DNS is configured correctly and allow a few minutes for the certificate to provision automatically.</p>
+          <h2 id="step-4-verify-your-setup">Step 4: Verify Your Setup</h2>
+          <p>Visit your subdomain in a browser to confirm everything is working. Check for the padlock icon indicating a valid SSL certificate.</p>
+          <h2 id="best-practices">Best Practices</h2>
+          <ul><li>Always use HTTPS in production</li><li>Monitor your DNS configuration regularly</li><li>Keep your subdomain registration active</li><li>Use descriptive subdomain names for better SEO</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>Following these steps, you should now have your project live on a custom is-cool-me subdomain with free hosting, DNS management, and SSL security.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -327,6 +212,9 @@
 <div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
     <a href="https://is-pro.dev/guides/setting-up-secure-ecommerce-subdomain-tutorial/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</span>
+    </a><a href="https://is-pro.dev/guides/setting-up-secure-ecommerce-subdomain-for-website/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Next</span>
       <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</span>
     </a>
   </div>

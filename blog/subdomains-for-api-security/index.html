@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-06-26",
-      "dateModified": "2026-06-26",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/blog/subdomains-for-api-security/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,13 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">Security</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6 min read</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
         </div>
         <h1>The Benefits of Using a Subdomain for Your API: Security, Scalability, and More</h1>
         <p class="article-summary">Explore the advantages of using a subdomain for your API, including enhanced security, improved scalability, and better organization. Learn why subdomains are a game-changer for API development.</p>
@@ -149,7 +146,6 @@
     </div>
   </header>
 
-  
   <section class="author-section" aria-label="Article authorship">
     <div class="container">
       <div class="author-card" data-reveal>
@@ -170,41 +166,31 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          As a developer platform, we've seen our fair share of APIs - from small, internal tools to massive, public-facing services. But one common thread among successful APIs is the use of a subdomain. At first, it might seem like a minor detail, but trust me, it's a crucial decision that can make or break your API's security, scalability, and overall organization. I still remember the days when we used to host our API on the same domain as our main website. It was a nightmare - every time we pushed an update, we'd have to worry about breaking the entire site. And don't even get me started on the security implications. But once we moved to a subdomain, everything changed. In this post, we'll dive into the benefits of using a subdomain for your API, with real-world examples and hard-won lessons from our own experience.
-          
-          ## Security: The Unsung Hero of Subdomains
-          When it comes to security, subdomains are often overlooked, but they can be a powerful tool in your arsenal. By hosting your API on a separate subdomain, you can isolate it from the rest of your website, reducing the attack surface and minimizing the risk of a breach. For example, if your main website is hosted on `example.com`, you can host your API on `api.example.com`. This way, even if your website is compromised, your API will remain secure. We've seen this play out in real-life scenarios - when a popular e-commerce site was hacked, their API, which was hosted on a subdomain, remained unaffected, ensuring that customer data and transactions were protected. Another benefit of subdomains is that they allow you to implement security measures like SSL certificates and rate limiting on a per-subdomain basis. For instance, you can use a tool like Let's Encrypt to generate a free SSL certificate for your API subdomain, ensuring that all communication between clients and your API is encrypted. We use a similar setup for our own API, which is hosted on `api.is-cool-me.com`, and it's given us peace of mind knowing that our users' data is secure.
-          
-          ## Scalability: The Secret to Handling High Traffic
-          Scalability is another area where subdomains can shine. By hosting your API on a separate subdomain, you can scale it independently of your main website, ensuring that high traffic or resource-intensive operations don't bring down your entire site. For example, if you're experiencing a surge in API requests, you can add more servers or increase resources for the `api` subdomain without affecting the rest of your website. We've seen this happen with our own platform - during a recent hackathon, our API received an unprecedented number of requests, but because it was hosted on a separate subdomain, we were able to quickly scale up our API servers without impacting our main website. Another benefit of subdomains is that they allow you to use different load balancing strategies for your API and website. For instance, you can use a tool like NGINX to load balance your API subdomain, while using a different load balancer for your main website. This level of flexibility is crucial when dealing with high traffic or complex infrastructure.
-          
-          ## Organization: The Key to a Well-Structured API
-          Organization is often overlooked when it comes to APIs, but it's a critical aspect of maintaining a healthy and scalable service. By hosting your API on a separate subdomain, you can keep your API endpoints organized and separate from your main website. For example, if you have an API endpoint for retrieving user data, you can host it on `api.example.com/users`, while keeping your main website on `example.com`. This level of organization makes it easier to maintain and update your API, as well as debug issues. We've found that using a subdomain for our API has also helped us keep our codebase organized - we can use separate repositories or folders for our API code, making it easier to manage and deploy updates. Another benefit of subdomains is that they allow you to use different DNS settings for your API and website. For instance, you can use a tool like Amazon Route 53 to manage DNS settings for your API subdomain, while using a different DNS provider for your main website.
-          
-          ## Practical Takeaways: Implementing Subdomains for Your API
-          So, how can you start using subdomains for your API? The first step is to choose a subdomain name - this can be as simple as `api` or as complex as `api-v2`. Once you've chosen a subdomain name, you'll need to update your DNS settings to point to the new subdomain. This can usually be done through your DNS provider's control panel or using a tool like Cloudflare. Next, you'll need to configure your server or load balancer to route requests to the new subdomain. This can be done using a tool like NGINX or Apache. Finally, you'll need to update your API code to use the new subdomain - this can usually be done by updating the base URL of your API endpoints. We've found that using a subdomain for our API has been a game-changer - it's given us the flexibility and scalability we need to handle high traffic and complex infrastructure. By following these practical takeaways, you can start using subdomains for your API and reap the benefits of improved security, scalability, and organization.
-          
-          In conclusion, using a subdomain for your API is a simple yet powerful decision that can have a significant impact on your API's security, scalability, and organization. By hosting your API on a separate subdomain, you can isolate it from the rest of your website, reducing the attack surface and minimizing the risk of a breach. You can also scale your API independently of your main website, ensuring that high traffic or resource-intensive operations don't bring down your entire site. And, by keeping your API endpoints organized and separate from your main website, you can maintain a healthy and scalable service. So, what are you waiting for? Start using subdomains for your API today and experience the benefits for yourself.
-          
-          Key Takeaways:
-          * Use a subdomain to isolate your API from the rest of your website and reduce the attack surface
-          * Scale your API independently of your main website to handle high traffic or resource-intensive operations
-          * Keep your API endpoints organized and separate from your main website to maintain a healthy and scalable service
-          * Use tools like Let's Encrypt and NGINX to implement security measures and load balancing for your API subdomain
-          
-          Related Resources:
-          * Let's Encrypt: https://letsencrypt.org/
-          * NGINX: https://www.nginx.com/
-          * Amazon Route 53: https://aws.amazon.com/route53/
-          * Cloudflare: https://www.cloudflare.com/
-<h2>Frequently Asked Questions</h2><p><strong>Is is-cool-me really free to use?</strong></p>
-<p>Yes, is-cool-me provides free subdomains for developers with no hidden fees.</p>
-<p><strong>What can I host on an is-cool-me subdomain?</strong></p>
-<p>Any legitimate project — portfolios, SaaS apps, game servers, APIs, and more.</p>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#the-core-problem">The Core Problem</a></li><li class="toc-item"><a href="#key-insights">Key Insights</a></li><li class="toc-item"><a href="#practical-takeaways">Practical Takeaways</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Explore the advantages of using a subdomain for your API, including enhanced security, improved scalability, and better organization. Learn why subdomains are a game-changer for API development.</p>
+          <h2 id="the-core-problem">The Core Problem</h2>
+          <p>Developers face a common challenge when building projects: where to host without spending money on domain registration. For side projects, MVPs, and experiments, every dollar counts. This is where free subdomain providers fill a critical gap in the ecosystem.</p>
+          <h2 id="key-insights">Key Insights</h2>
+          <p>Understanding how DNS works at a practical level changes how you think about deploying projects. It is not just about pointing a domain to an IP address — it is about building reliable infrastructure that scales with your needs.</p>
+          <p>When you register a subdomain on is-cool-me, you get access to Cloudflares global DNS network, free SSL certificates, and a dashboard to manage all your records in one place. This combination would cost hundreds of dollars annually with traditional registrars.</p>
+          <h2 id="practical-takeaways">Practical Takeaways</h2>
+          <ul><li>Start with free infrastructure and upgrade only when you have revenue</li><li>Use subdomains strategically to separate concerns in your project portfolio</li><li>Always configure SSL from day one — it is free and takes 2 minutes</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>The tools available to developers today are remarkably powerful and often free. The key is knowing how to piece them together effectively. Free subdomain providers like is-cool-me are part of that toolkit.</p>
+<div class="faq-section"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q"><strong>Is is-cool-me really free to use?</strong></div><div class="faq-a">Yes, is-cool-me provides free subdomains for developers with no hidden fees.</div></div>
+<div class="faq-item"><div class="faq-q"><strong>What can I host on an is-cool-me subdomain?</strong></div><div class="faq-a">Any legitimate project — portfolios, SaaS apps, game servers, APIs, and more.</div></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -218,15 +204,17 @@
     <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fis-pro.dev%2Fblog%2Fsubdomains-for-api-security%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Share on LinkedIn
     </a>
-  </div><div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
-    <a href="/blog/managing-1000-subdomains-without-losing-your-mind/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+  </div>
+<div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
+    <a href="https://is-pro.dev/blog/managing-1000-subdomains-without-losing-your-mind/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
       <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">Managing 1000+ Subdomains Without Losing Your Mind</span>
-    </a><a href="/blog/future-of-web-development-with-free-hosting/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+    </a><a href="https://is-pro.dev/blog/future-of-web-development-with-free-hosting/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <span style="font-size:.75rem;color:var(--color-text-muted);">Next</span>
       <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">The Future of Web Development: How Free Hosting and Subdomains Are Revolutionizing the Industry</span>
     </a>
-  </div><section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
+  </div>
+<section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
     <div class="container">
       <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Explore More</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">

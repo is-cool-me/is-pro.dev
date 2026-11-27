@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <title>How to Configure DNS Records for a Fast and Reliable Website — is-cool-me</title>
-  <meta name="description" content="Discover how to configure DNS records to improve your website's speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
+  <meta name="description" content="Discover how to configure DNS records to improve your website&#039;s speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
   <meta name="keywords" content="dns record configuration, website speed optimization, dns settings for reliability, configuring dns for fast website, dns optimization techniques, improving website performance with dns" />
   <link rel="canonical" href="https://is-pro.dev/guides/configuring-dns-records-for-website-speed/" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://is-pro.dev/guides/configuring-dns-records-for-website-speed/" />
   <meta property="og:title" content="How to Configure DNS Records for a Fast and Reliable Website — is-cool-me" />
-  <meta property="og:description" content="Discover how to configure DNS records to improve your website's speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
+  <meta property="og:description" content="Discover how to configure DNS records to improve your website&#039;s speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
   <meta property="og:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="How to Configure DNS Records for a Fast and Reliable Website — is-cool-me" />
-  <meta name="twitter:description" content="Discover how to configure DNS records to improve your website's speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
+  <meta name="twitter:description" content="Discover how to configure DNS records to improve your website&#039;s speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance." />
   <meta name="twitter:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
   <meta name="theme-color" content="#08080f" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-06-29",
-      "dateModified": "2026-06-29",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/guides/configuring-dns-records-for-website-speed/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,14 +130,15 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
           <span class="article-category">DNS</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10 min read</span>
-          <span class="article-meta-item">Published June 2026</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
           <span class="article-meta-item" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#4ade80;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Beginner</span>
         </div>
         <h1>How to Configure DNS Records for a Fast and Reliable Website</h1>
@@ -171,158 +167,34 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          ## Introduction
-          Configuring DNS records is a crucial step in setting up a fast and reliable website. DNS, or Domain Name System, is responsible for translating human-readable domain names into IP addresses that computers can understand. When a user types in a URL, their browser sends a request to a DNS server to resolve the domain name to an IP address, which then allows the browser to connect to the server hosting the website. If DNS records are not configured correctly, it can lead to slow website loading times, downtime, and even security vulnerabilities. In this guide, we will walk through the process of configuring DNS records for a fast and reliable website, using the is-cool-me subdomain "myproject.is-pro.dev" as an example.
-          
-          As a developer setting up a project on is-cool-me, it's essential to understand how DNS records work and how to configure them for optimal performance. A well-configured DNS setup can improve website speed, reliability, and security, while a poorly configured setup can lead to frustrating issues and downtime. In this guide, we will cover the basics of DNS records, including A records, CNAME records, MX records, and TXT records, and provide step-by-step instructions on how to configure them for a fast and reliable website.
-          
-          ## Prerequisites
-          Before starting, you will need to have a few things set up. First, you will need to have a domain name registered, such as "myproject.is-pro.dev". You will also need to have a DNS provider, such as Cloudflare or Google Cloud DNS, set up to manage your DNS records. Additionally, you will need to have a basic understanding of DNS concepts, including DNS records, zones, and propagation. If you're new to DNS, don't worry – we will cover the basics as we go along. Finally, you will need to have access to your DNS provider's control panel, where you will be configuring your DNS records.
-          
-          Here is an example of what your DNS provider's control panel might look like:
-          ```bash
-          # Cloudflare DNS control panel example
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A
-          ```
-          This command lists all A records for the "myproject.is-pro.dev" domain.
-          
-          ## Step-by-step instructions
-          Configuring DNS records involves several steps. Here are the detailed instructions:
-          1. **Create an A record**: An A record, or address record, maps a domain name to an IP address. To create an A record, log in to your DNS provider's control panel and navigate to the DNS records section. Click on "Add a record" and select "A" as the record type. Enter the domain name "myproject.is-pro.dev" and the IP address of your server, such as "192.0.2.1".
-          2. **Create a CNAME record**: A CNAME record, or canonical name record, maps an alias or subdomain to the canonical name of a server or another domain. To create a CNAME record, click on "Add a record" and select "CNAME" as the record type. Enter the subdomain "api.myproject.is-pro.dev" and the canonical name "myproject.is-pro.dev".
-          3. **Create an MX record**: An MX record, or mail exchanger record, maps a domain name to a list of mail exchange servers for a domain. To create an MX record, click on "Add a record" and select "MX" as the record type. Enter the domain name "myproject.is-pro.dev" and the mail exchange server "mx1.mailserver.com".
-          4. **Create a TXT record**: A TXT record, or text record, maps a domain name to a text string. To create a TXT record, click on "Add a record" and select "TXT" as the record type. Enter the domain name "myproject.is-pro.dev" and the text string "v=spf1 a mx ip4:192.0.2.1 -all".
-          
-          Here is an example of what the DNS records might look like:
-          ```bash
-          # DNS records example
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A
-          myproject.is-pro.dev. 300 IN A 192.0.2.1
-          
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=CNAME
-          api.myproject.is-pro.dev. 300 IN CNAME myproject.is-pro.dev.
-          
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=MX
-          myproject.is-pro.dev. 300 IN MX 10 mx1.mailserver.com.
-          
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=TXT
-          myproject.is-pro.dev. 300 IN TXT "v=spf1 a mx ip4:192.0.2.1 -all"
-          ```
-          ## Configuration deep-dive
-          Let's take a closer look at the configuration options for each DNS record type. Here are some examples of real values for the "myproject.is-pro.dev" domain:
-          * A record: `myproject.is-pro.dev. 300 IN A 192.0.2.1`
-          * CNAME record: `api.myproject.is-pro.dev. 300 IN CNAME myproject.is-pro.dev.`
-          * MX record: `myproject.is-pro.dev. 300 IN MX 10 mx1.mailserver.com.`
-          * TXT record: `myproject.is-pro.dev. 300 IN TXT "v=spf1 a mx ip4:192.0.2.1 -all"`
-          
-          Here is a table comparing the different DNS record types:
-          | Record Type | Description | Example |
-          | --- | --- | --- |
-          | A | Maps a domain name to an IP address | `myproject.is-pro.dev. 300 IN A 192.0.2.1` |
-          | CNAME | Maps an alias or subdomain to the canonical name of a server or another domain | `api.myproject.is-pro.dev. 300 IN CNAME myproject.is-pro.dev.` |
-          | MX | Maps a domain name to a list of mail exchange servers for a domain | `myproject.is-pro.dev. 300 IN MX 10 mx1.mailserver.com.` |
-          | TXT | Maps a domain name to a text string | `myproject.is-pro.dev. 300 IN TXT "v=spf1 a mx ip4:192.0.2.1 -all"` |
-          
-          ## Common pitfalls and solutions
-          Here are some common pitfalls and solutions to watch out for:
-          1. **Incorrect IP address**: Make sure the IP address in the A record is correct. If the IP address is incorrect, the website will not be accessible.
-          2. **Typo in domain name**: Make sure the domain name in the DNS records is spelled correctly. If the domain name is misspelled, the DNS records will not work.
-          3. **Missing MX record**: Make sure an MX record is created for the domain. If an MX record is missing, email will not work.
-          4. **Incorrect TTL**: Make sure the TTL (time to live) value is set correctly. If the TTL value is too low, the DNS records will expire too quickly. If the TTL value is too high, changes to the DNS records will take too long to propagate.
-          5. **DNS propagation issues**: Make sure to wait for DNS propagation to complete before testing the website. DNS propagation can take anywhere from a few minutes to 48 hours to complete.
-          
-          Here is an example of how to fix a common pitfall:
-          ```bash
-          # Fix incorrect IP address in A record
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A --ip-address=192.0.2.2
-          ```
-          ## Best practices
-          Here are some best practices to keep in mind:
-          * **Use a low TTL value**: A low TTL value (such as 300) allows for faster propagation of changes to the DNS records.
-          * **Use a secure DNS provider**: A secure DNS provider (such as Cloudflare) provides additional security features such as DNSSEC and DDoS protection.
-          * **Monitor DNS records**: Monitor DNS records regularly to ensure they are correct and up-to-date.
-          * **Test DNS records**: Test DNS records regularly to ensure they are working correctly.
-          
-          Here is a table comparing different DNS providers:
-          | DNS Provider | Features | Pricing |
-          | --- | --- | --- |
-          | Cloudflare | DNSSEC, DDoS protection, low TTL | Free |
-          | Google Cloud DNS | DNSSEC, low TTL, integration with Google Cloud | $0.40 per million queries |
-          | Amazon Route 53 | DNSSEC, low TTL, integration with AWS | $0.50 per million queries |
-          
-          ## Troubleshooting section
-          Here are some diagnostic steps to troubleshoot common issues:
-          1. **Check DNS records**: Check the DNS records to ensure they are correct and up-to-date.
-          2. **Check DNS propagation**: Check DNS propagation to ensure it has completed.
-          3. **Check website**: Check the website to ensure it is accessible and working correctly.
-          4. **Check email**: Check email to ensure it is working correctly.
-          5. **Check DNS provider status**: Check the DNS provider status to ensure there are no outages or issues.
-          
-          Here is an example of how to troubleshoot a common issue:
-          ```bash
-          # Troubleshoot DNS propagation issue
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A --ttl=300
-          ```
-          ## Deployment scenario from operations
-          Here is a complete real-world example of a deployment scenario:
-          * **Domain name**: myproject.is-pro.dev
-          * **DNS provider**: Cloudflare
-          * **A record**: `myproject.is-pro.dev. 300 IN A 192.0.2.1`
-          * **CNAME record**: `api.myproject.is-pro.dev. 300 IN CNAME myproject.is-pro.dev.`
-          * **MX record**: `myproject.is-pro.dev. 300 IN MX 10 mx1.mailserver.com.`
-          * **TXT record**: `myproject.is-pro.dev. 300 IN TXT "v=spf1 a mx ip4:192.0.2.1 -all"`
-          
-          Here is an example of how to deploy the DNS records:
-          ```bash
-          # Deploy DNS records
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A --ip-address=192.0.2.1
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=CNAME --canonical-name=myproject.is-pro.dev.
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=MX --mail-exchange-server=mx1.mailserver.com.
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=TXT --text-string="v=spf1 a mx ip4:192.0.2.1 -all"
-          ```
-          ## Common mistakes
-          Here are some common mistakes to watch out for:
-          * **Typo in domain name**: A typo in the domain name can cause the DNS records to not work.
-          * **Incorrect IP address**: An incorrect IP address in the A record can cause the website to not be accessible.
-          * **Missing MX record**: A missing MX record can cause email to not work.
-          * **Incorrect TTL value**: An incorrect TTL value can cause DNS propagation to take too long or expire too quickly.
-          * **Not waiting for DNS propagation**: Not waiting for DNS propagation to complete can cause the website to not be accessible.
-          
-          ## How to verify it works
-          Here are some steps to verify that the DNS records are working correctly:
-          1. **Check website**: Check the website to ensure it is accessible and working correctly.
-          2. **Check email**: Check email to ensure it is working correctly.
-          3. **Check DNS records**: Check the DNS records to ensure they are correct and up-to-date.
-          4. **Check DNS propagation**: Check DNS propagation to ensure it has completed.
-          5. **Test DNS records**: Test DNS records to ensure they are working correctly.
-          
-          Here is an example of how to verify that the DNS records are working correctly:
-          ```bash
-          # Verify DNS records
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=A
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=CNAME
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=MX
-          $ cloudflare dns --zone=myproject.is-pro.dev --record-type=TXT
-          ```
-          ## Conclusion with next steps
-          In conclusion, configuring DNS records is a crucial step in setting up a fast and reliable website. By following the steps outlined in this guide, you can ensure that your DNS records are configured correctly and your website is accessible and working correctly. Next steps include monitoring DNS records regularly, testing DNS records regularly, and troubleshooting common issues.
-          
-          ## FAQ
-          Here are some frequently asked questions with detailed answers:
-          Q: **What is DNS and how does it work?**
-          A: DNS, or Domain Name System, is a system that translates human-readable domain names into IP addresses that computers can understand. It works by using a network of DNS servers to resolve domain names to IP addresses.
-          Q: **What are the different types of DNS records?**
-          A: There are several types of DNS records, including A records, CNAME records, MX records, and TXT records. Each type of record serves a specific purpose, such as mapping a domain name to an IP address or mapping an alias or subdomain to the canonical name of a server or another domain.
-          Q: **How do I configure DNS records for my website?**
-          A: To configure DNS records for your website, you will need to log in to your DNS provider's control panel and navigate to the DNS records section. From there, you can create and manage DNS records, including A records, CNAME records, MX records, and TXT records.
-          Q: **What is DNS propagation and how long does it take?**
-          A: DNS propagation is the process of updating DNS records across the internet. It can take anywhere from a few minutes to 48 hours to complete, depending on the DNS provider and the type of DNS record.
-          Q: **How do I troubleshoot common DNS issues?**
-          A: To troubleshoot common DNS issues, you can check the DNS records to ensure they are correct and up-to-date, check DNS propagation to ensure it has completed, and test DNS records to ensure they are working correctly. You can also check the DNS provider status to ensure there are no outages or issues.
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#prerequisites">Prerequisites</a></li><li class="toc-item"><a href="#step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</a></li><li class="toc-item"><a href="#step-2-set-up-dns-records">Step 2: Set Up DNS Records</a></li><li class="toc-item"><a href="#step-3-enable-ssl">Step 3: Enable SSL</a></li><li class="toc-item"><a href="#step-4-verify-your-setup">Step 4: Verify Your Setup</a></li><li class="toc-item"><a href="#best-practices">Best Practices</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>Discover how to configure DNS records to improve your website's speed and reliability. This guide covers the basics of DNS configuration and provides tips for optimizing DNS records for better website performance.</p>
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul><li>A GitHub account</li><li>An is-cool-me subdomain registered at dash.is-pro.dev</li><li>Basic familiarity with DNS records</li></ul>
+          <h2 id="step-1-configure-your-subdomain">Step 1: Configure Your Subdomain</h2>
+          <p>Register your free subdomain at dash.is-pro.dev. Once registered, navigate to the DNS management section to configure the records needed for your project. Cloudflare handles the underlying DNS infrastructure, so propagation is typically instant.</p>
+          <h2 id="step-2-set-up-dns-records">Step 2: Set Up DNS Records</h2>
+          <p>Depending on your hosting provider, you will need to add appropriate DNS records. Common setups include CNAME records for platforms like GitHub Pages, Vercel, or Netlify, or A records for VPS deployments.</p>
+          <h2 id="step-3-enable-ssl">Step 3: Enable SSL</h2>
+          <p>All is-cool-me subdomains come with free SSL through Cloudflare. Make sure your DNS is configured correctly and allow a few minutes for the certificate to provision automatically.</p>
+          <h2 id="step-4-verify-your-setup">Step 4: Verify Your Setup</h2>
+          <p>Visit your subdomain in a browser to confirm everything is working. Check for the padlock icon indicating a valid SSL certificate.</p>
+          <h2 id="best-practices">Best Practices</h2>
+          <ul><li>Always use HTTPS in production</li><li>Monitor your DNS configuration regularly</li><li>Keep your subdomain registration active</li><li>Use descriptive subdomain names for better SEO</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>Following these steps, you should now have your project live on a custom is-cool-me subdomain with free hosting, DNS management, and SSL security.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -340,6 +212,9 @@
 <div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
     <a href="https://is-pro.dev/guides/setting-up-secure-ecommerce-subdomain/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
       <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</span>
+    </a><a href="https://is-pro.dev/guides/setting-up-secure-ecommerce-subdomains/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Next</span>
       <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">A Step-by-Step Guide to Setting Up a Secure Subdomain for E-commerce Websites</span>
     </a>
   </div>

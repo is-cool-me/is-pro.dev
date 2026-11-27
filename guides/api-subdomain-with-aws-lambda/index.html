@@ -36,7 +36,7 @@
       "url": "https://is-pro.dev",
       "name": "Host an API Endpoint on a Subdomain with AWS Lambda — is-cool-me",
       "description": "Use an is-cool-me subdomain to expose serverless API endpoints built with AWS Lambda and API Gateway, with proper CORS configuration and custom domain routing.",
-    "publisher": {
+      "publisher": {
         "@type": "Organization",
         "name": "is-cool-me",
         "url": "https://is-pro.dev",
@@ -49,7 +49,7 @@
     {
       "@type": "TechArticle",
       "headline": "Host an API Endpoint on a Subdomain with AWS Lambda",
-      "description": "Guide about Host an API Endpoint on a Subdomain with AWS Lambda",
+      "description": "Use an is-cool-me subdomain to expose serverless API endpoints built with AWS Lambda and API Gateway, with proper CORS configuration and custom domain routing.",
       "author": {
         "@type": "Person",
         "name": "Mayank Baswal",
@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-06-26",
-      "dateModified": "2026-06-26",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/guides/api-subdomain-with-aws-lambda/"
@@ -96,12 +96,7 @@
       ]
     }
   ]
-}</script>    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8088216451251964"
-      crossorigin="anonymous"
-    ></script>
-
+}</script>
 </head>
 <body>
 <a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
@@ -135,18 +130,19 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
         <div class="article-meta">
-          <span class="article-category">Guide</span>
-          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>7 min read</span>
-          <span class="article-meta-item">Published June 2026</span>
+          <span class="article-category">API</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 min read</span>
+          <span class="article-meta-item">Published November 2026</span>
           <span class="article-meta-item" style="background:rgba(234,179,8,0.1);border-color:rgba(234,179,8,0.2);color:#eab308;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Intermediate</span>
         </div>
         <h1>Host an API Endpoint on a Subdomain with AWS Lambda</h1>
-        <p class="article-summary">Guide about Host an API Endpoint on a Subdomain with AWS Lambda</p>
+        <p class="article-summary">Use an is-cool-me subdomain to expose serverless API endpoints built with AWS Lambda and API Gateway, with proper CORS configuration and custom domain routing.</p>
       </div>
     </div>
   </header>
@@ -171,105 +167,45 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          ## Introduction
-          Hosting an API endpoint on a subdomain with AWS Lambda is a crucial aspect of building scalable and secure web applications. As a developer on the is-cool-me platform, setting up a subdomain like "api.myproject.is-pro.dev" to serve as an entry point for your API is essential for organizing and exposing your application's functionality to the world. AWS Lambda, with its serverless computing model, allows you to run code without provisioning or managing servers, making it an ideal choice for hosting API endpoints. This approach not only simplifies the development and deployment process but also provides a cost-effective and highly scalable solution. In this guide, we will delve into the details of hosting an API endpoint on a subdomain using AWS Lambda, covering the prerequisites, step-by-step instructions, configuration options, common pitfalls, best practices, and troubleshooting techniques.
-          
-          ## Prerequisites
-          Before you begin, ensure you have the following prerequisites in place:
-          - An AWS account with the necessary permissions to create and manage AWS Lambda functions, API Gateway, and Amazon Route 53.
-          - A subdomain set up on the is-cool-me platform, such as "myproject.is-pro.dev".
-          - Node.js (or your preferred runtime) installed on your local machine for testing and deploying your Lambda function.
-          - The AWS CLI configured on your machine to interact with AWS services.
-          - A basic understanding of AWS services, including Lambda, API Gateway, and Route 53.
-          
-          ## Step-by-step instructions
-          To host an API endpoint on a subdomain with AWS Lambda, follow these steps:
-          1. **Create an AWS Lambda Function**: Open the AWS Management Console, navigate to the Lambda dashboard, and click "Create function". Choose "Author from scratch", select your runtime (e.g., Node.js), and give your function a name (e.g., "myApiEndpoint").
-          2. **Write Your Lambda Function Code**: In your preferred code editor, create a new file (e.g., `index.js`) and define your API endpoint logic. For example:
-          ```javascript
-          exports.handler = async (event) => {
-              const response = {
-                  statusCode: 200,
-                  body: JSON.stringify('Hello from Lambda!'),
-              };
-              return response;
-          };
-          ```
-          3. **Deploy Your Lambda Function**: Use the AWS CLI to deploy your function. First, zip your code file:
-          ```bash
-          zip deployment.zip index.js
-          ```
-          Then, create the Lambda function and deploy the code:
-          ```bash
-          aws lambda create-function --function-name myApiEndpoint --zip-file fileb://deployment.zip --handler index.handler --runtime nodejs14.x
-          ```
-          4. **Create an API Gateway**: In the AWS Management Console, navigate to the API Gateway dashboard and create a new REST API. Choose "New API" and give it a name (e.g., "myApi").
-          5. **Configure API Gateway Integration with Lambda**: Create a new resource and method (e.g., GET), and for the integration type, choose "Lambda Function". Select your Lambda function ("myApiEndpoint").
-          
-          ## Configuration deep-dive
-          When configuring your API Gateway and Lambda function, several options are crucial for hosting an API endpoint on a subdomain:
-          - **API Gateway Domain Name**: Set up a custom domain name for your API Gateway. For "api.myproject.is-pro.dev", you would create a domain name "api.myproject.is-pro.dev" in API Gateway.
-          - **Route 53 Configuration**: Configure Amazon Route 53 to route traffic from your subdomain to API Gateway. This involves creating a new record set with an alias to your API Gateway domain name.
-          - **Lambda Function Environment Variables**: Configure environment variables in your Lambda function to manage settings like database connections or API keys.
-          
-          ## Common pitfalls and solutions
-          Several common pitfalls can occur when hosting an API endpoint on a subdomain with AWS Lambda:
-          1. **Incorrect Lambda Function Handler**: Ensure your Lambda function handler is correctly specified (e.g., `index.handler`).
-          2. **Insufficient Permissions**: Verify that your Lambda function has the necessary permissions to execute and access other AWS resources.
-          3. **API Gateway Deployment**: After making changes to your API, remember to redeploy your API Gateway stage.
-          4. **Subdomain Configuration**: Double-check your subdomain configuration in Route 53 to ensure it points to your API Gateway domain name.
-          5. **Security Group Configuration**: If using a VPC, ensure your security group allows outbound traffic to your Lambda function.
-          
-          ## Best practices
-          For optimal performance, security, and maintainability:
-          - **Monitor Your API**: Use Amazon CloudWatch to monitor your API Gateway and Lambda function performance.
-          - **Implement Security**: Use AWS IAM to manage access to your AWS resources, and consider using AWS Cognito for user authentication.
-          - **Version Your API**: Use API Gateway stages and versions to manage different versions of your API.
-          
-          ## Troubleshooting section
-          To troubleshoot issues with your API endpoint:
-          1. **Check CloudWatch Logs**: Inspect logs for your Lambda function and API Gateway to identify errors.
-          2. **Test with Postman**: Use Postman to test your API endpoint directly.
-          3. **Verify Configuration**: Double-check all configurations, including Lambda function settings, API Gateway integration, and Route 53 records.
-          4. **Use AWS X-Ray**: For more complex issues, use AWS X-Ray to trace requests through your application.
-          
-          ## Deployment scenario from operations
-          Consider a real-world scenario where you're deploying an e-commerce API on "api.myshop.is-pro.dev". Your Lambda function ("myEcommerceApi") handles product queries, and you've set up an API Gateway with a custom domain name ("api.myshop.is-pro.dev"). In Route 53, you create an alias record set pointing "api.myshop.is-pro.dev" to your API Gateway domain name. Your Lambda function is deployed with the necessary permissions and environment variables for database access.
-          
-          ## Common mistakes
-          Avoid the following common mistakes:
-          * Incorrectly configuring the Lambda function handler
-          * Failing to redeploy API Gateway after changes
-          * Insufficiently securing your API with IAM roles and permissions
-          * Not monitoring your API performance with CloudWatch
-          * Incorrectly setting up the custom domain name in API Gateway
-          
-          ## How to verify it works
-          To verify your API endpoint is working:
-          1. **Test with a Tool**: Use Postman or cURL to send a request to your API endpoint ("api.myproject.is-pro.dev").
-          2. **Check Response**: Verify the response from your API matches your expectations.
-          3. **Monitor Logs**: Inspect CloudWatch logs for your Lambda function and API Gateway to ensure no errors occurred.
-          4. **Validate Security**: Test security features like authentication and authorization.
-          5. **Performance Test**: Use tools like Apache JMeter to test your API's performance under load.
-          
-          ## Conclusion with next steps
-          Hosting an API endpoint on a subdomain with AWS Lambda provides a scalable and secure solution for your web application. By following the steps outlined in this guide, you can successfully deploy your API endpoint. Next, consider implementing additional features like caching, content delivery networks (CDNs), and advanced security measures to further enhance your API's performance and security.
-          
-          ## FAQ
-          1. **Q: How do I handle errors in my Lambda function?**
-          A: Use try-catch blocks in your Lambda function code to handle errors. You can also configure error handling in API Gateway to return custom error responses.
-          2. **Q: Can I use a different runtime for my Lambda function?**
-          A: Yes, AWS Lambda supports several runtimes, including Node.js, Python, Java, and more. Choose the runtime that best fits your development needs.
-          3. **Q: How do I secure my API endpoint with authentication and authorization?**
-          A: Use AWS services like AWS Cognito for user authentication and AWS IAM for authorization. You can also implement custom authentication and authorization logic in your Lambda function.
-          4. **Q: What are the costs associated with hosting an API endpoint on AWS Lambda?**
-          A: The cost of hosting an API endpoint on AWS Lambda depends on the number of requests, the duration of your Lambda function executions, and the amount of data transferred. Use the AWS Pricing Calculator to estimate your costs.
-          5. **Q: How do I monitor and troubleshoot issues with my API endpoint?**
-          A: Use Amazon CloudWatch for monitoring and troubleshooting. CloudWatch provides logs, metrics, and tracing capabilities to help you identify and resolve issues with your API endpoint.
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#prerequisites">Prerequisites</a></li><li class="toc-item"><a href="#step-1-create-your-lambda-function">Step 1: Create Your Lambda Function</a></li><li class="toc-item"><a href="#step-2-set-up-api-gateway">Step 2: Set Up API Gateway</a></li><li class="toc-item"><a href="#step-3-configure-custom-domain-in-api-gateway">Step 3: Configure Custom Domain in API Gateway</a></li><li class="toc-item"><a href="#step-4-configure-dns-in-the-is-cool-me-dashboard">Step 4: Configure DNS in the is-cool-me Dashboard</a></li><li class="toc-item"><a href="#step-5-configure-cors-for-your-api">Step 5: Configure CORS for Your API</a></li><li class="toc-item"><a href="#step-6-monitor-and-optimize">Step 6: Monitor and Optimize</a></li><li class="toc-item"><a href="#best-practices">Best Practices</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li><li class="toc-item"><a href="#faq">FAQ</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
+          <p>AWS Lambda enables you to run serverless functions without provisioning or managing servers. Combined with API Gateway, you can build RESTful or HTTP APIs that scale automatically from zero to thousands of requests per second. By exposing your API through an is-cool-me subdomain, you get a clean, branded endpoint with Cloudflare's DNS management and SSL — all while keeping your infrastructure costs near zero for low-traffic APIs.</p>
+          <h2 id="prerequisites">Prerequisites</h2>
+          <ul><li>An AWS account with Lambda and API Gateway access</li><li>The AWS CLI installed and configured locally (optional but helpful)</li><li>An is-cool-me subdomain registered at dash.is-pro.dev</li><li>Basic knowledge of REST APIs and HTTP methods</li></ul>
+          <h2 id="step-1-create-your-lambda-function">Step 1: Create Your Lambda Function</h2>
+          <p>Log into the AWS Management Console and navigate to Lambda. Click "Create function" and choose "Author from scratch". Give your function a name (e.g., <code>my-api-handler</code>). Select a runtime — Node.js 18 or Python 3.11 are good choices. For permissions, create a basic execution role with Lambda basic execution permissions. Write your function code that handles API requests. A simple example returns a JSON response: <code>exports.handler = async (event) => { return { statusCode: 200, body: JSON.stringify({ message: 'Hello from Lambda' }) } }</code>. Click "Deploy" to save your function. Test it with a sample event to confirm it returns the expected response.</p>
+          <h2 id="step-2-set-up-api-gateway">Step 2: Set Up API Gateway</h2>
+          <p>Navigate to API Gateway in the AWS console. Click "Create API" and choose "REST API" or "HTTP API". HTTP API is simpler and cheaper for most use cases. Select "Build" and give your API a name (e.g., <code>my-api</code>). Create a route — for a basic API, add a <code>GET /</code> route and a <code>GET /{proxy+}</code> catch-all route. Attach your Lambda function as the integration target. Deploy your API to a stage (e.g., <code>prod</code>). API Gateway assigns an invoke URL like <code>https://abcdef123.execute-api.us-east-1.amazonaws.com</code>. Test this URL in your browser or with curl to verify your Lambda responds correctly.</p>
+          <h2 id="step-3-configure-custom-domain-in-api-gateway">Step 3: Configure Custom Domain in API Gateway</h2>
+          <p>In API Gateway, go to "Custom domain names" in the left navigation. Click "Create". Enter your is-cool-me subdomain (e.g., <code>api.is-pro.dev</code>). For the endpoint configuration, choose "Regional" (not Edge-optimized, since Cloudflare will handle CDN). Create a TLS certificate using AWS Certificate Manager (ACM) in the same region as your API Gateway. ACM requires domain verification — it will give you a CNAME record to add to your DNS. You need to request the certificate for <code>api.is-pro.dev</code> and optionally a wildcard <code>*.api.is-pro.dev</code>. Once the certificate is issued (verification usually takes a few minutes), select it in the API Gateway custom domain settings and map your API stage to a path (e.g., map <code>GET /</code> to <code>$default</code>).</p>
+          <h2 id="step-4-configure-dns-in-the-is-cool-me-dashboard">Step 4: Configure DNS in the is-cool-me Dashboard</h2>
+          <p>Open the is-cool-me DNS dashboard. You need to add two DNS records. First, add the CNAME record that ACM provided during certificate verification (this verifies domain ownership for AWS). Second, add a CNAME record pointing your API subdomain to the API Gateway regional domain name, which looks like <code>d-abc1234.execute-api.us-east-1.amazonaws.com</code>. Important: set the proxy status to DNS-only (gray cloud) for the API Gateway CNAME record. Proxied mode (orange cloud) can interfere with API Gateway's certificate validation and may cause issues with non-HTTP traffic patterns used by API Gateway.</p>
+          <h2 id="step-5-configure-cors-for-your-api">Step 5: Configure CORS for Your API</h2>
+          <p>If your API is called from a frontend application on a different domain, you need to configure CORS (Cross-Origin Resource Sharing). In API Gateway, you can enable CORS at the API level or for individual routes. Add the <code>Access-Control-Allow-Origin</code> header with your frontend domain (or <code>*</code> for development). Also add <code>Access-Control-Allow-Methods</code> and <code>Access-Control-Allow-Headers</code>. If your Lambda returns these headers directly, ensure they are included in the response. Test CORS by making an HTTP request from your frontend and checking for CORS errors in the browser console. Use the HTTP Headers Checker tool on is-cool-me to verify your API's response headers.</p>
+          <h2 id="step-6-monitor-and-optimize">Step 6: Monitor and Optimize</h2>
+          <p>Set up CloudWatch monitoring for your Lambda function to track invocation counts, error rates, and duration. Configure basic alerts for 5xx errors exceeding a threshold. For cost management, monitor the AWS Free Tier limits: 1 million Lambda requests and 1 million API Gateway requests per month. Consider using Cloudflare's caching for GET endpoints that return static or slowly-changing data. Add rate limiting via API Gateway's usage plans if your API is publicly accessible. Use the is-cool-me uptime monitoring tools to track your API availability.</p>
+          <h2 id="best-practices">Best Practices</h2>
+          <ul><li>Use environment variables in Lambda for configuration like database connection strings and API keys</li><li>Implement proper error handling with consistent JSON error responses</li><li>Enable AWS X-Ray tracing for debugging performance bottlenecks</li><li>Set API Gateway throttling limits to protect against unexpected traffic spikes</li></ul>
+          <h2 id="conclusion">Conclusion</h2>
+          <p>AWS Lambda, API Gateway, and an is-cool-me subdomain form a powerful serverless stack for building and exposing APIs. The Lambda function handles business logic, API Gateway manages HTTP routing and scaling, and your subdomain provides a clean, branded endpoint with professional DNS management.</p>
+          <h2 id="faq">FAQ</h2>
+          <p><strong>Does this setup work with the AWS Free Tier?</strong></p>
+          <p>Yes, AWS Free Tier includes 1 million Lambda requests and 1 million API Gateway requests per month for the first 12 months. After that, costs remain very low for small to moderate traffic.</p>
+          <p><strong>Can I use this with other cloud providers like Google Cloud Functions or Azure Functions?</strong></p>
+          <p>Yes, the DNS configuration approach is similar for any cloud provider. Instead of API Gateway, you would use Cloud Run, Cloud Functions, or Azure API Management with the same CNAME-based custom domain setup.</p>
+          <p><strong>Why does my API return a 403 error after setting up the custom domain?</strong></p>
+          <p>This usually indicates API Gateway's resource policy or AWS WAF is blocking the request. Check your API's resource policy to ensure it allows requests from the custom domain, and verify that the API Gateway stage is properly mapped to the custom domain path.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -284,12 +220,65 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Share on LinkedIn
     </a>
   </div>
-
-<section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
+<div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
+    <a href="https://is-pro.dev/guides/subdomain-registry-guide/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">How to Register and Manage Subdomains on is-cool-me</span>
+    </a><a href="https://is-pro.dev/guides/cloudflare-proxy-vs-dns-only/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;text-align:right;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Next</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">Cloudflare Proxy vs DNS-Only: When to Use Each Mode</span>
+    </a>
+  </div>
+<section style="padding:var(--space-8) 0;border-top:1px solid var(--color-border-sub);">
+    <div class="container">
+      <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Related Articles</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+        <article class="post-card" data-reveal>
+            <div class="post-card-thumb" style="background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(6,182,212,0.12));display:flex;align-items:center;justify-content:center;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="post-card-body">
+              <div class="post-card-tags"><span class="post-card-tag">DNS</span></div>
+              <h3 class="post-card-title">DNS Records Explained: A-Z Guide for Developers</h3>
+              <p class="post-card-excerpt">Understand every DNS record type — A, AAAA, CNAME, MX, TXT, SPF, DKIM, DMARC, SRV, and CAA — with practical examples and common use cases for subdomain configuration.</p>
+              <a href="/guides/dns-records-explained/" class="btn btn-outline btn-sm" style="margin-top:.75rem;align-self:flex-start;">Read More</a>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section><section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
     <div class="container">
       <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Explore More</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-      
+      <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Deployment Guides</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/free-hosting-with-github-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">GitHub Pages Hosting</a></li>
+        <li><a href="/guides/deploy-react-app-to-vercel/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Deploy to Vercel</a></li>
+        <li><a href="/guides/netlify-custom-domain-setup/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Netlify Setup</a></li>
+        <li><a href="/guides/nextjs-hosting-on-cloudflare-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Cloudflare Pages</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">DNS & Security</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/dns-records-explained/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">DNS Records Guide</a></li>
+        <li><a href="/guides/ssl-certificate-setup-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">SSL Setup</a></li>
+        <li><a href="/guides/subdomain-registry-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Subdomain Registry</a></li>
+        <li><a href="/guides/redirect-old-domain-to-new/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Domain Redirects</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Platform Resources</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/showcase/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Project Showcase</a></li>
+        <li><a href="/trending/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Trending</a></li>
+        <li><a href="/blog/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Blog</a></li>
+        <li><a href="/tools/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Free Tools</a></li>
+        <li><a href="/compare/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Compare Hosting</a></li>
+        <li><a href="/tutorials/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Tutorials</a></li>
+      </ul>
+    </div>
       </div>
     </div>
   </section>

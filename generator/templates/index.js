@@ -340,6 +340,9 @@ function guideContentHTML({
   next,
   relatedTopics,
 }) {
+  const bodyHtml = addHeadingIds(markdownToHtml(content));
+  const tocHtml = buildToc(bodyHtml);
+
   const difficultyColors = {
     Beginner:
       "rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#4ade80;",
@@ -356,7 +359,8 @@ function guideContentHTML({
     ? `Published ${date}`
     : "";
 
-  const articleContent = `<article>
+  const articleContent = `<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -392,11 +396,16 @@ function guideContentHTML({
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-${content}
+  <div class="doc-layout">
+    ${tocHtml ? `<div class="doc-sidebar">${tocHtml}</div>` : ""}
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+${bodyHtml}
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -407,6 +416,99 @@ ${prevNextHTML(prev, next)}
 ${relatedArticlesHTML(relatedTopics)}`;
 
   return articleContent;
+}
+
+function markdownToHtml(text) {
+  if (!text) return "";
+  // If content already looks like HTML, pass through as-is (fallback content)
+  if (/^\s*</.test(text.trim()) || /<(h[1-6]|p|ul|ol|li|strong|code)>/i.test(text)) {
+    return text;
+  }
+  let html = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/#{4}\s+(.+)/g, "<h4>$1</h4>")
+    .replace(/#{3}\s+(.+)/g, "<h3>$1</h3>")
+    .replace(/#{2}\s+(.+)/g, "<h2>$1</h2>")
+    .replace(/#{1}\s+(.+)/g, "<h1>$1</h1>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  const lines = html.split("\n");
+  const result = [];
+  let inUl = false;
+  let inOl = false;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.match(/^-\s+/)) {
+      if (!inUl) { result.push("<ul>"); inUl = true; }
+      if (inOl) { result.push("</ol>"); inOl = false; }
+      result.push(`<li>${trimmed.replace(/^-\s*/, "")}</li>`);
+    } else if (trimmed.match(/^\d+\.\s+/)) {
+      if (!inOl) { result.push("<ol>"); inOl = true; }
+      if (inUl) { result.push("</ul>"); inUl = false; }
+      result.push(`<li>${trimmed.replace(/^\d+\.\s*/, "")}</li>`);
+    } else {
+      if (inUl) { result.push("</ul>"); inUl = false; }
+      if (inOl) { result.push("</ol>"); inOl = false; }
+      if (trimmed === "") {
+        result.push("");
+      } else if (!trimmed.startsWith("<h") && !trimmed.startsWith("</")) {
+        result.push(`<p>${trimmed}</p>`);
+      } else {
+        result.push(trimmed);
+      }
+    }
+  }
+  if (inUl) result.push("</ul>");
+  if (inOl) result.push("</ol>");
+
+  return result.join("\n");
+}
+
+function buildToc(htmlContent) {
+  const headings = [];
+  const h2Regex = /<h2[^>]*>(.*?)<\/h2>/g;
+  const h3Regex = /<h3[^>]*>(.*?)<\/h3>/g;
+  let match;
+
+  let temp = htmlContent;
+  while ((match = h2Regex.exec(temp))) {
+    const text = match[1].replace(/<[^>]*>/g, "");
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
+    headings.push({ level: 2, text, id });
+  }
+  while ((match = h3Regex.exec(temp))) {
+    const text = match[1].replace(/<[^>]*>/g, "");
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "");
+    headings.push({ level: 3, text, id });
+  }
+
+  if (headings.length === 0) return "";
+
+  const tocItems = headings.map((h, i) => {
+    const actualId = h.id || `heading-${i}`;
+    const indent = h.level === 3 ? " pl-4" : "";
+    return `<li class="toc-item${indent}"><a href="#${actualId}">${escHtml(h.text)}</a></li>`;
+  }).join("");
+
+  return `<aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list">${tocItems}</ul>
+  </aside>`;
+}
+
+function addHeadingIds(htmlContent) {
+  let result = htmlContent;
+  let index = 0;
+  result = result.replace(/<(h2|h3)[^>]*>(.*?)<\/\1>/g, (match, tag, inner) => {
+    const text = inner.replace(/<[^>]*>/g, "");
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "") || `heading-${index++}`;
+    return `<${tag} id="${id}">${inner}</${tag}>`;
+  });
+  return result;
 }
 
 function blogPostContentHTML({
@@ -422,19 +524,25 @@ function blogPostContentHTML({
   next,
   relatedTopics,
 }) {
+  const bodyHtml = addHeadingIds(markdownToHtml(content));
+  const tocHtml = buildToc(bodyHtml);
+
   let faqHTML = "";
   if (faqs && faqs.length > 0) {
     faqHTML =
+      '<div class="faq-section">' +
       "<h2>Frequently Asked Questions</h2>" +
       faqs
-        .map(({ q, a }) => `<p><strong>${q}</strong></p>\n<p>${a}</p>`)
-        .join("\n");
+        .map(
+          ({ q, a }) => `<div class="faq-item"><div class="faq-q"><strong>${escHtml(q)}</strong></div><div class="faq-a">${escHtml(a)}</div></div>`
+        )
+        .join("\n") +
+      "</div>";
   }
-  const dateLabel = date
-    ? `Published ${date}`
-    : "";
+  const dateLabel = date ? `Published ${date}` : "";
 
-  return `<article>
+  return `<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -469,12 +577,17 @@ function blogPostContentHTML({
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-${content}
+  <div class="doc-layout">
+    ${tocHtml ? `<div class="doc-sidebar">${tocHtml}</div>` : ""}
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+${bodyHtml}
 ${faqHTML}
+            </div>
+          </div>
         </div>
       </div>
     </div>

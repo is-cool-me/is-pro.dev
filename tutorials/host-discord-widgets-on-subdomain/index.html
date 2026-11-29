@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/tutorials/host-discord-widgets-on-subdomain/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,14 +166,20 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Introduction</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#what-you-will-need">What You Will Need</a></li><li class="toc-item"><a href="#step-1-enable-discord-server-widget">Step 1: Enable Discord Server Widget</a></li><li class="toc-item"><a href="#step-2-create-the-widget-html-page">Step 2: Create the Widget HTML Page</a></li><li class="toc-item"><a href="#step-3-deploy-to-github-pages">Step 3: Deploy to GitHub Pages</a></li><li class="toc-item"><a href="#step-4-connect-your-is-cool-me-subdomain">Step 4: Connect Your is-cool-me Subdomain</a></li><li class="toc-item"><a href="#step-5-verify-and-embed">Step 5: Verify and Embed</a></li><li class="toc-item"><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
           <p>Create custom Discord embed pages for your server, host them on GitHub Pages connected to your is-cool-me subdomain, and embed them on your main website.</p>
           
-          <h2>What You Will Need</h2>
+          <h2 id="what-you-will-need">What You Will Need</h2>
           <ul>
           <li>A Discord server with widget settings configured</li>
           <li>A GitHub account for hosting the widget page</li>
@@ -181,26 +188,28 @@
           <li>15-20 minutes of free time</li>
           </ul>
           
-          <h2>Step 1: Enable Discord Server Widget</h2>
+          <h2 id="step-1-enable-discord-server-widget">Step 1: Enable Discord Server Widget</h2>
           <p>In your Discord server, go to "Server Settings &rarr; Widget". Enable the server widget and copy the <code>serverId</code> from the widget URL (e.g., <code>https://discord.com/widget?id=123456789</code>). This ID is needed to embed live server data.</p>
           
-          <h2>Step 2: Create the Widget HTML Page</h2>
+          <h2 id="step-2-create-the-widget-html-page">Step 2: Create the Widget HTML Page</h2>
           <p>Create an <code>index.html</code> file with a custom embed layout. Use the Discord Widget API (<code>https://discord.com/api/guilds/{serverId}/widget.json</code>) to fetch live member count, online status, and channel info. Style the page with CSS to match your personal brand or website theme.</p>
           
-          <h2>Step 3: Deploy to GitHub Pages</h2>
+          <h2 id="step-3-deploy-to-github-pages">Step 3: Deploy to GitHub Pages</h2>
           <p>Push the HTML page to a GitHub repository. Go to the repository "Settings &rarr; Pages" and enable GitHub Pages from the <code>main</code> branch. Your widget page will be live at <code>https://{username}.github.io/{repository}/</code>. Verify it loads and displays Discord data correctly.</p>
           
-          <h2>Step 4: Connect Your is-cool-me Subdomain</h2>
+          <h2 id="step-4-connect-your-is-cool-me-subdomain">Step 4: Connect Your is-cool-me Subdomain</h2>
           <p>In your is-cool-me DNS dashboard, create a CNAME record pointing your subdomain (e.g., <code>discord.yourname.is-pro.dev</code>) to <code>{username}.github.io</code>. GitHub Pages will recognize the custom domain and provision a Let's Encrypt certificate automatically.</p>
           
-          <h2>Step 5: Verify and Embed</h2>
+          <h2 id="step-5-verify-and-embed">Step 5: Verify and Embed</h2>
           <p>Visit your subdomain to confirm the Discord widget loads correctly. Use an <code>&lt;iframe&gt;</code> or <code>&lt;embed&gt;</code> tag on your main website to display the widget page. Test that the member count, online status, and invite button all work from the embedded view.</p>
           
-          <h2>Troubleshooting</h2>
+          <h2 id="troubleshooting">Troubleshooting</h2>
           <p><strong>CORS errors fetching widget data:</strong> The Discord Widget API does not require authentication. If you see CORS errors, ensure you are using the correct API endpoint and that your widget is enabled in Discord server settings.</p>
           <p><strong>GitHub Pages not serving custom domain:</strong> Add your is-cool-me subdomain to the GitHub Pages custom domain field in the repository settings. Also ensure your DNS CNAME record has the trailing dot (<code>{username}.github.io.</code>).</p>
           <p><strong>Widget data not updating:</strong> Discord caches widget data for up to 60 seconds. Your page should use JavaScript to poll the API at regular intervals or on page load to display fresh data.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

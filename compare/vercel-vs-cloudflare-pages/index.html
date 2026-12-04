@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/compare/vercel-vs-cloudflare-pages/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,17 +166,23 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Overview</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#overview">Overview</a></li><li class="toc-item"><a href="#key-differences">Key Differences</a></li><li class="toc-item"><a href="#feature-comparison">Feature Comparison</a></li><li class="toc-item"><a href="#when-to-choose-each">When to Choose Each</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="overview">Overview</h2>
           <p>Compare Vercel and Cloudflare Pages for frontend deployment — edge functions, cold starts, free tier limits, DX, and how each handles custom domains and SSL.</p>
           
-          <h2>Key Differences</h2>
+          <h2 id="key-differences">Key Differences</h2>
           <p>Vercel and Cloudflare Pages take different approaches to hosting, each with unique strengths. Below is a detailed feature comparison.</p>
           
-          <h2>Feature Comparison</h2>
+          <h2 id="feature-comparison">Feature Comparison</h2>
           <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem;">
           <thead>
           <tr style="border-bottom:2px solid var(--color-border);">
@@ -233,13 +240,15 @@
           </tbody>
           </table>
           
-          <h2>When to Choose Each</h2>
+          <h2 id="when-to-choose-each">When to Choose Each</h2>
           <p><strong>Choose Vercel</strong> if Choose Vercel if you are building with Next.js, need framework auto-detection for 100+ frameworks, or prefer Vercel's developer experience with built-in analytics and preview deployments.</p>
           <p><strong>Choose Cloudflare Pages</strong> if Choose Cloudflare Pages if you want unlimited bandwidth, Workers for edge computing, the largest global network (330+ POPs), and integration with other Cloudflare services like D1, R2, and KV.</p>
           
-          <h2>Conclusion</h2>
+          <h2 id="conclusion">Conclusion</h2>
           <p>Both Vercel and Cloudflare Pages are excellent choices for hosting projects on is-cool-me subdomains. The right choice depends on your specific needs — review the table above and pick the platform that aligns best with your project requirements and skill set.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

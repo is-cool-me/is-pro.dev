@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/tutorials/deploy-create-react-app-to-vercel/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,14 +166,20 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Introduction</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#what-you-will-need">What You Will Need</a></li><li class="toc-item"><a href="#step-1-push-your-react-app-to-github">Step 1: Push Your React App to GitHub</a></li><li class="toc-item"><a href="#step-2-import-your-repository-into-vercel">Step 2: Import Your Repository into Vercel</a></li><li class="toc-item"><a href="#step-3-add-your-is-cool-me-subdomain-in-vercel">Step 3: Add Your is-cool-me Subdomain in Vercel</a></li><li class="toc-item"><a href="#step-4-configure-dns-in-the-is-cool-me-dashboard">Step 4: Configure DNS in the is-cool-me Dashboard</a></li><li class="toc-item"><a href="#step-5-verify-the-deployment">Step 5: Verify the Deployment</a></li><li class="toc-item"><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
           <p>Build a Create React App project, push it to GitHub, deploy to Vercel, and connect your free is-cool-me subdomain — all in under 20 minutes.</p>
           
-          <h2>What You Will Need</h2>
+          <h2 id="what-you-will-need">What You Will Need</h2>
           <ul>
           <li>A GitHub account with a Create React App project pushed to a repository</li>
           <li>An is-cool-me subdomain (free at dash.is-pro.dev)</li>
@@ -180,26 +187,28 @@
           <li>10-15 minutes of free time</li>
           </ul>
           
-          <h2>Step 1: Push Your React App to GitHub</h2>
+          <h2 id="step-1-push-your-react-app-to-github">Step 1: Push Your React App to GitHub</h2>
           <p>Initialize a Git repository in your Create React App project, commit all files, create a repository on GitHub, and push your code using <code>git push origin main</code>. Make sure your app builds locally with <code>npm run build</code> before pushing.</p>
           
-          <h2>Step 2: Import Your Repository into Vercel</h2>
+          <h2 id="step-2-import-your-repository-into-vercel">Step 2: Import Your Repository into Vercel</h2>
           <p>Log in to Vercel and click "Add New &rarr; Project". Select your GitHub repository. Vercel auto-detects Create React App and pre-fills the build command (<code>npm run build</code>) and output directory (<code>build</code>). Click "Deploy" and wait for the initial build to complete.</p>
           
-          <h2>Step 3: Add Your is-cool-me Subdomain in Vercel</h2>
+          <h2 id="step-3-add-your-is-cool-me-subdomain-in-vercel">Step 3: Add Your is-cool-me Subdomain in Vercel</h2>
           <p>In your Vercel project dashboard, go to "Settings &rarr; Domains". Enter your is-cool-me subdomain (e.g., <code>myapp.is-pro.dev</code>). Vercel will display a CNAME target like <code>cname.vercel-dns.com</code>. Copy this value.</p>
           
-          <h2>Step 4: Configure DNS in the is-cool-me Dashboard</h2>
+          <h2 id="step-4-configure-dns-in-the-is-cool-me-dashboard">Step 4: Configure DNS in the is-cool-me Dashboard</h2>
           <p>Go to your is-cool-me dashboard, find your subdomain, and add a CNAME record pointing to the Vercel target. Once saved, Cloudflare provisions a free SSL certificate automatically. Propagation is nearly instant through Cloudflare's network.</p>
           
-          <h2>Step 5: Verify the Deployment</h2>
+          <h2 id="step-5-verify-the-deployment">Step 5: Verify the Deployment</h2>
           <p>Visit your subdomain in a browser. You should see your React app loading over HTTPS with a valid certificate. Run Vercel's deployment checks to confirm DNS resolution and SSL are working correctly. If you see a Vercel 404, double-check the CNAME target value.</p>
           
-          <h2>Troubleshooting</h2>
+          <h2 id="troubleshooting">Troubleshooting</h2>
           <p><strong>Vercel shows a 404:</strong> Your CNAME record may not point to the correct target. Verify the domain settings in Vercel and confirm the DNS record in your is-cool-me dashboard matches exactly.</p>
           <p><strong>SSL certificate not provisioning:</strong> Cloudflare provisions certificates automatically but may take up to 5 minutes. Ensure your DNS is set to Proxied (orange cloud) in the is-cool-me dashboard.</p>
           <p><strong>Blank page after deploy:</strong> Check the browser console for errors. Create React App needs the <code>homepage</code> field in <code>package.json</code> if you're using client-side routing on a subdomain.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

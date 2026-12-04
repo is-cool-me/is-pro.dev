@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/tutorials/connect-domain-to-webflow-website/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,14 +166,20 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Introduction</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#what-you-will-need">What You Will Need</a></li><li class="toc-item"><a href="#step-1-publish-your-webflow-site">Step 1: Publish Your Webflow Site</a></li><li class="toc-item"><a href="#step-2-add-your-subdomain-in-webflow">Step 2: Add Your Subdomain in Webflow</a></li><li class="toc-item"><a href="#step-3-configure-dns-in-the-is-cool-me-dashboard">Step 3: Configure DNS in the is-cool-me Dashboard</a></li><li class="toc-item"><a href="#step-4-enable-ssl-in-webflow">Step 4: Enable SSL in Webflow</a></li><li class="toc-item"><a href="#step-5-publish-and-verify">Step 5: Publish and Verify</a></li><li class="toc-item"><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
           <p>Link your free subdomain to a Webflow-published site, configure DNS settings for optimal performance, and enable Webflows automatic SSL certificate provisioning.</p>
           
-          <h2>What You Will Need</h2>
+          <h2 id="what-you-will-need">What You Will Need</h2>
           <ul>
           <li>A Webflow account (free tier works) with a published site</li>
           <li>An is-cool-me subdomain (free at dash.is-pro.dev)</li>
@@ -180,26 +187,28 @@
           <li>10 minutes of free time</li>
           </ul>
           
-          <h2>Step 1: Publish Your Webflow Site</h2>
+          <h2 id="step-1-publish-your-webflow-site">Step 1: Publish Your Webflow Site</h2>
           <p>In Webflow, publish your site at least once to the default webflow.io staging domain. This generates a working HTTPS endpoint that we will point your subdomain to. Make sure your site design and content are ready before connecting a custom domain.</p>
           
-          <h2>Step 2: Add Your Subdomain in Webflow</h2>
+          <h2 id="step-2-add-your-subdomain-in-webflow">Step 2: Add Your Subdomain in Webflow</h2>
           <p>Go to your Webflow project settings, click the "Publishing" tab, and scroll to "Custom Domains". Click "Add Custom Domain" and enter your is-cool-me subdomain (e.g., <code>mysite.is-pro.dev</code>). Webflow will display a DNS target — either a CNAME or A record values.</p>
           
-          <h2>Step 3: Configure DNS in the is-cool-me Dashboard</h2>
+          <h2 id="step-3-configure-dns-in-the-is-cool-me-dashboard">Step 3: Configure DNS in the is-cool-me Dashboard</h2>
           <p>In your is-cool-me DNS dashboard, add a CNAME record pointing to Webflow's target domain (e.g., <code>proxy-ssl.webflow.com</code>). If Webflow provides A records instead, add those pointing to Webflow's IP addresses. Set proxying to DNS-only (gray cloud) for Webflow compatibility.</p>
           
-          <h2>Step 4: Enable SSL in Webflow</h2>
+          <h2 id="step-4-enable-ssl-in-webflow">Step 4: Enable SSL in Webflow</h2>
           <p>Back in Webflow, toggle SSL to "Enabled" for your custom domain. Webflow provisions a Let's Encrypt certificate automatically. This process takes 1-5 minutes. Your site will be served over HTTPS once the certificate is active.</p>
           
-          <h2>Step 5: Publish and Verify</h2>
+          <h2 id="step-5-publish-and-verify">Step 5: Publish and Verify</h2>
           <p>Click "Publish" in Webflow to push the latest changes. Visit your subdomain to confirm the site loads over HTTPS with the correct content. Check that all assets, forms, and interactions work as expected on the custom domain.</p>
           
-          <h2>Troubleshooting</h2>
+          <h2 id="troubleshooting">Troubleshooting</h2>
           <p><strong>Webflow shows "Pending SSL":</strong> SSL provisioning can take up to 15 minutes with Webflow. Ensure your DNS is set to DNS-only (gray cloud) — proxied (orange cloud) can interfere with Webflow's certificate validation.</p>
           <p><strong>Site not loading on custom domain:</strong> Verify the DNS record is saving correctly and pointing to Webflow's target. Use the DNS Checker tool on is-cool-me to confirm the record resolves.</p>
           <p><strong>Mixed content warnings:</strong> If your Webflow site loads resources over HTTP, update all asset URLs to use HTTPS or protocol-relative URLs. Webflow usually handles this automatically when SSL is enabled.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

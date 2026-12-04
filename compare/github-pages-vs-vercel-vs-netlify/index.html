@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/compare/github-pages-vs-vercel-vs-netlify/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,17 +166,23 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Overview</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#overview">Overview</a></li><li class="toc-item"><a href="#key-differences">Key Differences</a></li><li class="toc-item"><a href="#feature-comparison">Feature Comparison</a></li><li class="toc-item"><a href="#when-to-choose-each">When to Choose Each</a></li><li class="toc-item"><a href="#conclusion">Conclusion</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="overview">Overview</h2>
           <p>Side-by-side comparison of the three most popular free static hosting platforms — covering deployment experience, custom domains, SSL, CI/CD, and when to choose each.</p>
           
-          <h2>Key Differences</h2>
+          <h2 id="key-differences">Key Differences</h2>
           <p>GitHub Pages and Vercel and Netlify take different approaches to hosting, each with unique strengths. Below is a detailed feature comparison.</p>
           
-          <h2>Feature Comparison</h2>
+          <h2 id="feature-comparison">Feature Comparison</h2>
           <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.9rem;">
           <thead>
           <tr style="border-bottom:2px solid var(--color-border);">
@@ -237,14 +244,16 @@
           </tbody>
           </table>
           
-          <h2>When to Choose Each</h2>
+          <h2 id="when-to-choose-each">When to Choose Each</h2>
           <p><strong>Choose GitHub Pages</strong> if Choose GitHub Pages if you are hosting a simple static site, a Jekyll blog, or a project documentation page. It is ideal if you want zero configuration and already use GitHub for version control. Avoid it if you need serverless functions, framework auto-detection beyond Jekyll, or preview deployments.</p>
           <p><strong>Choose Vercel</strong> if Choose Vercel if you are deploying a frontend framework like Next.js, React, or Svelte. It excels at SSR, edge functions, and preview deployments for every branch. The generous build minutes make it suitable for active development teams.</p>
           <p><strong>Choose Netlify</strong> if Choose Netlify if you need serverless functions, form handling, and split testing for static sites. Netlify's developer experience is excellent for SPAs and static sites that need backend-like features without managing servers.</p>
           
-          <h2>Conclusion</h2>
+          <h2 id="conclusion">Conclusion</h2>
           <p>All of these platforms are excellent choices for hosting projects on is-cool-me subdomains. The right choice depends on your specific needs — review the table above and pick the platform that aligns best with your project requirements and skill set.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

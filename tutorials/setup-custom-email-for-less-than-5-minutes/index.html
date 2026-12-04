@@ -64,8 +64,8 @@
           "url": "https://is-pro.dev/dist/images/logo.png"
         }
       },
-      "datePublished": "2026-11-22",
-      "dateModified": "2026-11-22",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://is-pro.dev/tutorials/setup-custom-email-for-less-than-5-minutes/"
@@ -130,7 +130,8 @@
   </div>
 </header>
 <main id="main-content">
-<article>
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
   <header class="article-hero">
     <div class="container">
       <div class="article-hero-inner">
@@ -165,14 +166,20 @@
     </div>
   </section>
 
-  <div class="article-layout-section">
-    <div class="container">
-      <div class="article-layout-inner">
-        <div class="article-content prose">
-          <h2>Introduction</h2>
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction</a></li><li class="toc-item"><a href="#what-you-will-need">What You Will Need</a></li><li class="toc-item"><a href="#step-1-enable-email-routing-in-cloudflare">Step 1: Enable Email Routing in Cloudflare</a></li><li class="toc-item"><a href="#step-2-create-a-custom-email-address">Step 2: Create a Custom Email Address</a></li><li class="toc-item"><a href="#step-3-configure-mx-records-in-dns">Step 3: Configure MX Records in DNS</a></li><li class="toc-item"><a href="#step-4-add-spf-record-to-prevent-spoofing">Step 4: Add SPF Record to Prevent Spoofing</a></li><li class="toc-item"><a href="#step-5-test-the-forwarding">Step 5: Test the Forwarding</a></li><li class="toc-item"><a href="#troubleshooting">Troubleshooting</a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+          <h2 id="introduction">Introduction</h2>
           <p>Configure email forwarding on your is-cool-me subdomain using a free email service, set up MX and SPF records, and start receiving emails at your custom address.</p>
           
-          <h2>What You Will Need</h2>
+          <h2 id="what-you-will-need">What You Will Need</h2>
           <ul>
           <li>An is-cool-me subdomain (free at dash.is-pro.dev)</li>
           <li>A Cloudflare account (free tier, linked to your is-cool-me zone)</li>
@@ -181,26 +188,28 @@
           <li>5 minutes of free time</li>
           </ul>
           
-          <h2>Step 1: Enable Email Routing in Cloudflare</h2>
+          <h2 id="step-1-enable-email-routing-in-cloudflare">Step 1: Enable Email Routing in Cloudflare</h2>
           <p>Log in to your Cloudflare account and select the is-cool-me zone. Navigate to "Email &rarr; Email Routing" and click "Get started". This feature is free and handles forwarding for up to 100 email addresses per zone.</p>
           
-          <h2>Step 2: Create a Custom Email Address</h2>
+          <h2 id="step-2-create-a-custom-email-address">Step 2: Create a Custom Email Address</h2>
           <p>Under Email Routing, click "Addresses". Enter your desired email prefix (e.g., <code>hello</code> for <code>hello@yourname.is-pro.dev</code>). Then enter your destination email address where forwarded emails should arrive. Click "Create" to save.</p>
           
-          <h2>Step 3: Configure MX Records in DNS</h2>
+          <h2 id="step-3-configure-mx-records-in-dns">Step 3: Configure MX Records in DNS</h2>
           <p>Cloudflare Email Routing requires specific MX records. In the DNS section of your is-cool-me zone, add the MX records provided by Cloudflare (typically <code>route1.mx.cloudflare.net</code>, <code>route2.mx.cloudflare.net</code>). Set the priority to 10 and 20 respectively.</p>
           
-          <h2>Step 4: Add SPF Record to Prevent Spoofing</h2>
+          <h2 id="step-4-add-spf-record-to-prevent-spoofing">Step 4: Add SPF Record to Prevent Spoofing</h2>
           <p>To prevent your emails from being marked as spam, add a TXT record for your subdomain with the SPF value: <code>v=spf1 include:_spf.mx.cloudflare.net ~all</code>. This authorizes Cloudflare's mail servers to send on your behalf.</p>
           
-          <h2>Step 5: Test the Forwarding</h2>
+          <h2 id="step-5-test-the-forwarding">Step 5: Test the Forwarding</h2>
           <p>Send a test email to your new custom address. It should arrive in your destination inbox within seconds. Check your spam folder if it does not appear. Reply to verify the SPF/DKIM configuration is working correctly.</p>
           
-          <h2>Troubleshooting</h2>
+          <h2 id="troubleshooting">Troubleshooting</h2>
           <p><strong>Emails not arriving:</strong> Check your MX records in the DNS dashboard. Cloudflare Email Routing also requires that Proxied (orange cloud) is disabled for the MX records — they must be DNS-only (gray cloud).</p>
           <p><strong>Emails going to spam:</strong> Verify your SPF record is correct and add DKIM signing in the Email Routing dashboard under "Settings &rarr; DKIM". This cryptographically signs your outgoing messages.</p>
           <p><strong>Forwarding limit reached:</strong> Cloudflare's free tier forwards up to 100 emails per day. For higher volume, consider using a dedicated email service or upgrading your Cloudflare plan.</p>
 
+            </div>
+          </div>
         </div>
       </div>
     </div>

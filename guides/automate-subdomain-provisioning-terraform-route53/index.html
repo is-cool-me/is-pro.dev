@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>How to automate subdomain provisioning with Terraform and Route53 — is-cool-me</title>
+  <meta name="description" content="A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow." />
+  <meta name="keywords" content="Terraform subdomain automation, AWS Route53 subdomain script, infrastructure as code subdomains, automated DNS records Terraform, manage subdomains with Terraform" />
+  <link rel="canonical" href="https://is-pro.dev/guides/automate-subdomain-provisioning-terraform-route53/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://is-pro.dev/guides/automate-subdomain-provisioning-terraform-route53/" />
+  <meta property="og:title" content="How to automate subdomain provisioning with Terraform and Route53 — is-cool-me" />
+  <meta property="og:description" content="A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow." />
+  <meta property="og:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to automate subdomain provisioning with Terraform and Route53 — is-cool-me" />
+  <meta name="twitter:description" content="A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow." />
+  <meta name="twitter:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="theme-color" content="#08080f" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="/dist/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/css/main.css" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://is-pro.dev/#website",
+      "url": "https://is-pro.dev",
+      "name": "How to automate subdomain provisioning with Terraform and Route53 — is-cool-me",
+      "description": "A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to automate subdomain provisioning with Terraform and Route53",
+      "description": "A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow.",
+      "author": {
+        "@type": "Person",
+        "name": "Mayank Baswal",
+        "url": "https://is-pro.dev/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://is-pro.dev/guides/automate-subdomain-provisioning-terraform-route53/"
+      },
+      "url": "https://is-pro.dev/guides/automate-subdomain-provisioning-terraform-route53/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://is-pro.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://is-pro.dev/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to automate subdomain provisioning with Terraform and Route53",
+          "item": "https://is-pro.dev/guides/automate-subdomain-provisioning-terraform-route53/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="is-cool-me home">
+        <img src="/dist/images/logo.png" alt="is-cool-me logo" width="32" height="32" />
+        <span class="logo-text">is-cool-me</span>
+      </a>
+      <nav class="header-nav" id="header-nav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/domains/" class="nav-link">Domains</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/guides/" class="nav-link active">Guides</a>
+        <a href="/showcase/" class="nav-link">Showcase</a>
+        <a href="/trending/" class="nav-link">Trending</a>
+        <a href="/tools/" class="nav-link">Tools</a>
+        <a href="/compare/" class="nav-link">Compare</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/terms/" class="nav-link">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">Discord</a>
+        <a href="https://dash.is-pro.dev" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="header-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
+  <header class="article-hero">
+    <div class="container">
+      <div class="article-hero-inner">
+        <div class="article-meta">
+          <span class="article-category">Deployment</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>14 min read</span>
+          <span class="article-meta-item">Published December 2026</span>
+          <span class="article-meta-item" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);color:#ef4444;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Advanced</span>
+        </div>
+        <h1>How to automate subdomain provisioning with Terraform and Route53</h1>
+        <p class="article-summary">A detailed tutorial on automating the creation and management of subdomains with Terraform and AWS Route 53, streamlining your infrastructure workflow.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="author-section" aria-label="Article authorship">
+    <div class="container">
+      <div class="author-card" data-reveal>
+        <div class="author-card-main">
+          <h2 class="author-card-title">Written by Mayank Baswal</h2>
+          <p class="author-card-role">Founder of is-cool-me · DNS & Platform Infrastructure</p>
+          <p class="author-card-bio">Mayank Baswal maintains the is-cool-me platform and writes technical guides focused on DNS configuration, subdomain infrastructure, SSL troubleshooting, deployment workflows, and platform reliability.</p>
+          <div class="author-card-links">
+            <a href="https://github.com/LightHostingFree" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div class="author-card-review">
+          <span class="author-card-review-label">Reviewed by</span>
+          <span class="author-card-reviewer">is-cool-me Technical Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-layout">
+    
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+<p><strong>Introduction</strong></p>
+
+<p>Developers on the <strong>is‑cool‑me</strong> platform receive a dedicated top‑level domain (TLD) – <code>is‑pro.dev</code> – that can be sub‑divided for every project, team, or environment. A typical workflow looks like this: a new feature branch is created, a CI pipeline spins up a preview environment, and the environment must be reachable at a predictable URL such as <code>preview‑feature‑1.myproject.is-pro.dev</code>. Manually creating a Route 53 record for each preview quickly becomes a bottleneck and a source of human error.</p>
+
+<p>Automating sub‑domain provisioning with <strong>Terraform</strong> eliminates that friction. Terraform treats DNS zones as code, allowing you to version‑control every record, apply changes atomically, and roll back if something goes wrong. When the infrastructure‑as‑code (IaC) principle is applied to DNS, you gain the same benefits you already enjoy for compute, storage, and networking: repeatable builds, peer review, and auditable change history.</p>
+
+<p>In this guide we will walk through a complete, production‑ready solution for automatically provisioning subdomains under the <code>is‑pro.dev</code> namespace using Terraform and AWS Route 53. You will see how to structure modules, manage state securely, integrate the workflow with CI/CD, and verify that each new subdomain resolves correctly. By the end, you will be able to spin up a record such as <code>api.myproject.is-pro.dev</code> with a single <code>terraform apply</code> and have confidence that the DNS entry is correctly created, validated, and tracked.</p>
+
+<p>---</p>
+
+<p><strong>Prerequisites</strong></p>
+
+<p>Before you start, ensure the following items are in place:</p>
+
+<ol>
+<li><strong>AWS account</strong> – An IAM user or role with <code>route53:*</code> permissions on the hosted zone that owns <code>is-pro.dev</code>. The policy should include <code>route53:ChangeResourceRecordSets</code>, <code>route53:ListHostedZones</code>, and <code>route53:GetChange</code>.</li>
+<li><strong>Hosted zone</strong> – A public Route 53 hosted zone named <code>is-pro.dev</code>. In the <strong>is‑cool‑me</strong> environment this zone is typically created by the platform team; you only need read/write access.</li>
+<li><strong>Terraform CLI</strong> – Version 1.5 or newer installed locally or in your CI runner. Verify with <code>terraform version</code>.</li>
+<li><strong>AWS CLI</strong> – Configured with <code>aws configure</code> or environment variables (<code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>, <code>AWS_DEFAULT_REGION</code>).</li>
+<li><strong>Git repository</strong> – A repository that will store the Terraform code (e.g., <code>github.com/yourorg/is-cool-me-dns</code>).</li>
+<li><strong>Domain naming convention</strong> – Decide on a pattern such as <code>&lt;environment&gt;.&lt;project&gt;.is-pro.dev</code> (e.g., <code>dev.myproject.is-pro.dev</code>, <code>staging.myproject.is-pro.dev</code>). Consistency is essential for automated scripts.</li>
+<li><strong>Optional but recommended</strong> – A remote state backend (S3 with DynamoDB locking) so that multiple developers or CI jobs never step on each other’s changes.</li>
+</ol>
+
+<p>If any of these items are missing, pause and provision them before proceeding. Skipping the remote backend, for example, can lead to state corruption when two pipelines run concurrently.</p>
+
+<p>---</p>
+
+<p><strong>Step‑by‑step instructions</strong></p>
+
+<p>Below is a numbered walk‑through that you can copy‑paste into a fresh directory called <code>dns‑automation</code>. The example creates a reusable module, configures a remote backend, and provisions a single subdomain <code>api.myproject.is-pro.dev</code>.</p>
+
+<ol>
+<li><strong>Create the project directory</strong></li>
+</ol>
+
+<p>``<code>bash</p>
+<p>mkdir -p ~/work/dns-automation</p>
+<p>cd ~/work/dns-automation</p>
+</code>`<code>
+
+<ol>
+<li><strong>Initialize a Git repository</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>git init .</p>
+<p>git remote add origin git@github.com:yourorg/is-cool-me-dns.git</p>
+</code>`<code>
+
+<ol>
+<li><strong>Add a remote backend configuration</strong> – Create </code>backend.tf<code></li>
+</ol>
+
+</code>`<code>hcl
+<p>terraform {</p>
+<p>backend "s3" {</p>
+<p>bucket         = "is-cool-me-terraform-state"</p>
+<p>key            = "dns/terraform.tfstate"</p>
+<p>region         = "us-east-1"</p>
+<p>dynamodb_table = "is-cool-me-terraform-locks"</p>
+<p>encrypt        = true</p>
+<p>}</p>
+<p>}</p>
+</code>`<code>
+
+<p>*Explanation*: The S3 bucket stores the state file, while the DynamoDB table provides a lock to prevent concurrent writes.</p>
+
+<ol>
+<li><strong>Create a reusable module for a single subdomain</strong> – Directory </code>modules/subdomain<code></li>
+</ol>
+
+</code>`<code>bash
+<p>mkdir -p modules/subdomain</p>
+</code>`<code>
+
+<p>Inside </code>modules/subdomain/main.tf<code>:</p>
+
+</code>`<code>hcl
+<p>variable "zone_id" {</p>
+<p>description = "Route53 Hosted Zone ID for is-pro.dev"</p>
+<p>type        = string</p>
+<p>}</p>
+
+<p>variable "name" {</p>
+<p>description = "Full subdomain name (e.g., api.myproject.is-pro.dev)"</p>
+<p>type        = string</p>
+<p>}</p>
+
+<p>variable "type" {</p>
+<p>description = "DNS record type (A, CNAME, TXT, etc.)"</p>
+<p>type        = string</p>
+<p>default     = "CNAME"</p>
+<p>}</p>
+
+<p>variable "value" {</p>
+<p>description = "Target value for the DNS record"</p>
+<p>type        = string</p>
+<p>}</p>
+
+<p>resource "aws_route53_record" "subdomain" {</p>
+<p>zone_id = var.zone_id</p>
+<p>name    = var.name</p>
+<p>type    = var.type</p>
+<p>ttl     = 300</p>
+<p>records = [var.value]</p>
+<p>}</p>
+</code>`<code>
+
+<ol>
+<li><strong>Define the root configuration</strong> – Create </code>main.tf<code></li>
+</ol>
+
+</code>`<code>hcl
+<p>provider "aws" {</p>
+<p>region = "us-east-1"</p>
+<p>}</p>
+
+<h1>Fetch the hosted zone ID dynamically</h1>
+<p>data "aws_route53_zone" "is_pro_dev" {</p>
+<p>name = "is-pro.dev."</p>
+<p>}</p>
+
+<p>module "api_subdomain" {</p>
+<p>source   = "./modules/subdomain"</p>
+<p>zone_id  = data.aws_route53_zone.is_pro_dev.zone_id</p>
+<p>name     = "api.myproject.is-pro.dev"</p>
+<p>type     = "CNAME"</p>
+<p>value    = "myproject-api.elb.amazonaws.com"</p>
+<p>}</p>
+</code>`<code>
+
+<ol>
+<li><strong>Initialize Terraform</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>terraform init</p>
+</code>`<code>
+
+<p>Terraform will download the AWS provider, configure the S3 backend, and verify the module source.</p>
+
+<ol>
+<li><strong>Validate the configuration</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>terraform validate</p>
+</code>`<code>
+
+<p>A successful validation prints </code>Success! The configuration is valid.<code></p>
+
+<ol>
+<li><strong>Plan the changes</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>terraform plan -out=tfplan.out</p>
+</code>`<code>
+
+<p>Review the output; you should see a </code>aws_route53_record.api_subdomain<code> creation with the exact name and value.</p>
+
+<ol>
+<li><strong>Apply the plan</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>terraform apply "tfplan.out"</p>
+</code>`<code>
+
+<p>Confirm with </code>yes<code> when prompted. Terraform will call Route 53, create the CNAME record, and store the new state in S3.</p>
+
+<ol>
+<li><strong>Commit the code</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>git add .</p>
+<p>git commit -m "Add Terraform module for api.myproject.is-pro.dev"</p>
+<p>git push origin main</p>
+</code>`<code>
+
+<ol>
+<li><strong>Integrate with CI</strong> – In your CI pipeline (GitHub Actions, GitLab CI, etc.), add a job that runs the same </code>terraform init<code>, </code>plan<code>, and </code>apply<code> steps whenever a new environment branch is merged. Example snippet for GitHub Actions:</li>
+</ol>
+
+</code>`<code>yaml
+<p>name: Deploy DNS</p>
+<p>on:</p>
+<p>push:</p>
+<p>branches:</p>
+<ul>
+<li>'env/**'</li>
+</ul>
+<p>jobs:</p>
+<p>dns:</p>
+<p>runs-on: ubuntu-latest</p>
+<p>steps:</p>
+<ul>
+<li>uses: actions/checkout@v3</li>
+<li>uses: hashicorp/setup-terraform@v2</li>
+</ul>
+<p>with:</p>
+<p>terraform_version: 1.5.0</p>
+<ul>
+<li>run: terraform init</li>
+<li>run: terraform apply -auto-approve</li>
+</ul>
+<p>env:</p>
+<p>AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}</p>
+<p>AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}</p>
+</code>`<code>
+
+<p>You now have a fully automated pipeline that creates a subdomain each time a new environment branch appears. The same module can be reused for </code>dev.myproject.is-pro.dev<code>, </code>staging.myproject.is-pro.dev<code>, or any other project under the shared TLD.</p>
+
+<p>---</p>
+
+<p><strong>Configuration deep‑dive</strong></p>
+
+<p>The Terraform files above expose a small set of variables, but each can be extended to support richer use‑cases.</p>
+
+<p>| Variable | Purpose | Example Value | Typical Options |</p>
+<p>|----------|---------|---------------|-----------------|</p>
+<p>| </code>zone_id<code> | The Route 53 Hosted Zone identifier for </code>is-pro.dev<code>. | </code>Z3P5QSUBK4POTI<code> | Usually fetched via </code>aws_route53_zone<code> data source. |</p>
+<p>| </code>name<code> | Fully qualified domain name (FQDN) of the record. | </code>api.myproject.is-pro.dev<code> | Can be constructed with </code>${var.env}.${var.project}.is-pro.dev<code>. |</p>
+<p>| </code>type<code> | DNS record type. | </code>CNAME<code> | </code>A<code>, </code>AAAA<code>, </code>CNAME<code>, </code>TXT<code>, </code>MX<code>, </code>SRV<code>, </code>NS<code>. |</p>
+<p>| </code>value<code> | Target of the DNS record. | </code>myproject-api.elb.amazonaws.com<code> | For </code>A<code> records, an IP address; for </code>TXT<code>, a quoted string. |</p>
+<p>| </code>ttl<code> (hard‑coded) | Time‑to‑live in seconds. | </code>300<code> | 60–86400; lower TTL speeds up propagation for short‑lived environments. |</p>
+
+<p><strong>Dynamic name generation</strong> – Instead of hard‑coding </code>api.myproject.is-pro.dev<code>, you can parameterize the environment and project:</p>
+
+</code>`<code>hcl
+<p>variable "environment" {</p>
+<p>type    = string</p>
+<p>default = "dev"</p>
+<p>}</p>
+<p>variable "project" {</p>
+<p>type    = string</p>
+<p>default = "myproject"</p>
+<p>}</p>
+<p>locals {</p>
+<p>fqdn = "${var.environment}.${var.project}.is-pro.dev"</p>
+<p>}</p>
+<p>module "subdomain" {</p>
+<p>source   = "./modules/subdomain"</p>
+<p>zone_id  = data.aws_route53_zone.is_pro_dev.zone_id</p>
+<p>name     = local.fqdn</p>
+<p>type     = "CNAME"</p>
+<p>value    = "${var.project}-${var.environment}.elb.amazonaws.com"</p>
+<p>}</p>
+</code>`<code>
+
+<p><strong>Multiple records in one module</strong> – If a service needs both an </code>A<code> record (for IPv4) and a </code>TXT<code> verification record, you can pass a list:</p>
+
+</code>`<code>hcl
+<p>variable "records" {</p>
+<p>description = "Map of record type to values"</p>
+<p>type        = map(list(string))</p>
+<p>}</p>
+<p>resource "aws_route53_record" "multi" {</p>
+<p>for_each = var.records</p>
+<p>zone_id  = var.zone_id</p>
+<p>name     = var.name</p>
+<p>type     = each.key</p>
+<p>ttl      = 300</p>
+<p>records  = each.value</p>
+<p>}</p>
+</code>`<code>
+
+<p>Calling the module:</p>
+
+</code>`<code>hcl
+<p>module "web" {</p>
+<p>source   = "./modules/subdomain"</p>
+<p>zone_id  = data.aws_route53_zone.is_pro_dev.zone_id</p>
+<p>name     = "web.myproject.is-pro.dev"</p>
+<p>records = {</p>
+<p>A    = ["54.231.12.34"]</p>
+<p>TXT  = ["\"v=spf1 include:amazonses.com -all\""]</p>
+<p>}</p>
+<p>}</p>
+</code>`<code>
+
+<p><strong>Backend comparison</strong> – Choosing a backend impacts collaboration and safety.</p>
+
+<p>| Backend | Pros | Cons |</p>
+<p>|--------|------|------|</p>
+<p>| <strong>Local</strong> (</code>terraform.tfstate<code> on disk) | Simple, no extra AWS resources. | No locking; prone to race conditions in teams. |</p>
+<p>| <strong>S3 + DynamoDB</strong> | Durable, versioned, lock support, integrates with IAM. | Requires extra AWS setup; cost is minimal but non‑zero. |</p>
+<p>| <strong>Terraform Cloud/Enterprise</strong> | UI for state, policy checks, team permissions. | Introduces a third‑party service; may need subscription. |</p>
+
+<p>For production on <strong>is‑cool‑me</strong>, the S3 + DynamoDB combo is the sweet spot: it uses only AWS resources you already own and provides the necessary concurrency safety.</p>
+
+<p>---</p>
+
+<p><strong>Common pitfalls and solutions</strong></p>
+
+<ol>
+<li><strong>Incorrect Hosted Zone ID</strong></li>
+</ol>
+<p>*Symptom*: Terraform reports </code>InvalidChangeBatch<code> or the record appears in the wrong zone.</p>
+<p>*Fix*: Always fetch the zone ID with the </code>aws_route53_zone<code> data source and verify the </code>name<code> ends with a trailing dot (</code>.<code>). Example:</p>
+
+</code>`<code>hcl
+<p>data "aws_route53_zone" "is_pro_dev" {</p>
+<p>name = "is-pro.dev."</p>
+<p>}</p>
+</code>`<code>
+
+<ol>
+<li><strong>TTL too high for preview environments</strong></li>
+</ol>
+<p>*Symptom*: After a preview branch is deleted, the DNS entry lingers for minutes or hours, causing stale traffic.</p>
+<p>*Fix*: Set </code>ttl = 60<code> for short‑lived records. Remember that lower TTL can increase query load, but for preview environments the trade‑off is acceptable.</p>
+
+<ol>
+<li><strong>State file lock contention</strong></li>
+</ol>
+<p>*Symptom*: </code>Error acquiring the state lock<code> appears during CI runs.</p>
+<p>*Fix*: Ensure the DynamoDB lock table exists and has a primary key named </code>LockID<code>. If you see repeated lock failures, add a back‑off retry in your CI script (e.g., </code>terraform apply -lock-timeout=5m<code>).</p>
+
+<ol>
+<li><strong>Missing permissions for IAM role</strong></li>
+</ol>
+<p>*Symptom*: </code>AccessDenied<code> errors from the AWS provider.</p>
+<p>*Fix*: Attach a policy similar to:</p>
+
+</code>`<code>json
+<p>{</p>
+<p>"Version": "2012-10-17",</p>
+<p>"Statement": [</p>
+<p>{</p>
+<p>"Effect": "Allow",</p>
+<p>"Action": [</p>
+<p>"route53:ChangeResourceRecordSets",</p>
+<p>"route53:ListHostedZones",</p>
+<p>"route53:GetChange"</p>
+<p>],</p>
+<p>"Resource": "*"</p>
+<p>}</p>
+<p>]</p>
+<p>}</p>
+</code>`<code>
+
+<p>Scope the </code>Resource<code> to the specific hosted zone ARN if you prefer least‑privilege.</p>
+
+<ol>
+<li><strong>Using </code>CNAME<code> at the zone apex</strong></li>
+</ol>
+<p>*Symptom*: Terraform fails with </code>InvalidRecordType<code> when you try to create </code>is-pro.dev<code> as a CNAME.</p>
+<p>*Fix*: The apex can only hold </code>A<code>, </code>AAAA<code>, or </code>ALIAS<code> (AWS‑specific). For root redirects, use an </code>ALIAS<code> record pointing to a CloudFront distribution or an Elastic Load Balancer.</p>
+
+<ol>
+<li><strong>Hard‑coded domain strings</strong></li>
+</ol>
+<p>*Symptom*: When you copy the repo for a new project, you forget to replace </code>myproject<code> and end up with duplicate DNS entries.</p>
+<p>*Fix*: Parameterize </code>project<code> and </code>environment<code> variables, and enforce naming via a CI lint step that checks the generated FQDN against a regex.</p>
+
+<ol>
+<li><strong>Propagation delay causing false‑negative tests</strong></li>
+</ol>
+<p>*Symptom*: Automated tests that </code>dig<code> the new subdomain fail immediately after </code>terraform apply<code>.</p>
+<p>*Fix*: Add a small </code>sleep 30<code> or use the </code>aws route53 wait resource-record-sets-changed<code> command to wait for the change status to become </code>INSYNC<code>.</p>
+
+<p>---</p>
+
+<p><strong>Best practices</strong></p>
+
+<p>* <strong>Version control every record</strong> – Treat DNS as code; commit the Terraform files, not the generated state.</p>
+<p>* <strong>Use a short TTL for ephemeral environments</strong> – A value of 60–300 seconds lets you tear down previews without waiting for DNS caches.</p>
+<p>* <strong>Separate production and preview modules</strong> – Create a </code>modules/subdomain-prod<code> that uses </code>type = "A"<code> and a longer TTL, while the preview module defaults to </code>CNAME<code> with a short TTL.</p>
+<p>* <strong>Enable state encryption and versioning</strong> – Both S3 bucket encryption and DynamoDB point‑in‑time recovery protect against accidental deletions.</p>
+<p>* <strong>Implement policy as code</strong> – Use Sentinel or OPA policies in Terraform Cloud to forbid creating records outside the </code>*.is-pro.dev<code> namespace.</p>
+<p>* <strong>Tag resources</strong> – Add tags like </code>Project=myproject<code>, </code>Environment=preview<code>, </code>ManagedBy=Terraform<code> to the </code>aws_route53_record<code> resources. Tags are not part of the DNS record itself but help with cost allocation and audit.</p>
+
+<p>---</p>
+
+<p><strong>Troubleshooting</strong></p>
+
+<p>When a Terraform run fails, follow this systematic approach:</p>
+
+<ol>
+<li><strong>Inspect the Terraform error message</strong> – Most AWS errors include a request ID. Copy it for AWS support if needed.</li>
+<li><strong>Check the change status in Route 53</strong> – Run:</li>
+</ol>
+
+</code>`<code>bash
+<p>aws route53 get-change --id &lt;change-id&gt;</p>
+</code>`<code>
+
+<p>The output shows </code>Status: PENDING<code> or </code>INSYNC<code>. If it stays </code>PENDING<code> for &gt; 5 minutes, there may be a malformed request.</p>
+
+<ol>
+<li><strong>Validate the hosted zone ID</strong> – Run:</li>
+</ol>
+
+</code>`<code>bash
+<p>aws route53 list-hosted-zones-by-name --dns-name is-pro.dev</p>
+</code>`<code>
+
+<p>Confirm that the returned </code>Id<code> matches the one Terraform used.</p>
+
+<ol>
+<li><strong>Confirm record existence via </code>dig<code></strong> – Before and after apply:</li>
+</ol>
+
+</code>`<code>bash
+<p>dig +short api.myproject.is-pro.dev</p>
+</code>``
+
+<p>If you get an answer before apply, the record already exists (perhaps created manually).</p>
+
+<ol>
+<li><strong>Review IAM permissions</strong> – Enable AWS</li>
+</ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<div style="display:flex;gap:.75rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);margin-top:2rem;">
+    <span style="font-size:.9rem;color:var(--color-text-muted);font-weight:600;">Share this article</span>
+    <a href="https://twitter.com/intent/tweet?text=How%20to%20automate%20subdomain%20provisioning%20with%20Terraform%20and%20Route53&url=https%3A%2F%2Fis-pro.dev%2Fguides%2Fautomate-subdomain-provisioning-terraform-route53%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Share on X
+    </a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fis-pro.dev%2Fguides%2Fautomate-subdomain-provisioning-terraform-route53%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Share on LinkedIn
+    </a>
+  </div>
+<div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
+    <a href="https://is-pro.dev/guides/configure-dnssec-for-custom-subdomain-cloudflare/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">Step-by-step: Configure DNSSEC for a custom subdomain on Cloudflare</span>
+    </a>
+  </div>
+<section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
+    <div class="container">
+      <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Explore More</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Deployment Guides</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/free-hosting-with-github-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">GitHub Pages Hosting</a></li>
+        <li><a href="/guides/deploy-react-app-to-vercel/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Deploy to Vercel</a></li>
+        <li><a href="/guides/netlify-custom-domain-setup/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Netlify Setup</a></li>
+        <li><a href="/guides/nextjs-hosting-on-cloudflare-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Cloudflare Pages</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">DNS & Security</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/dns-records-explained/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">DNS Records Guide</a></li>
+        <li><a href="/guides/ssl-certificate-setup-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">SSL Setup</a></li>
+        <li><a href="/guides/subdomain-registry-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Subdomain Registry</a></li>
+        <li><a href="/guides/redirect-old-domain-to-new/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Domain Redirects</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Platform Resources</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/showcase/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Project Showcase</a></li>
+        <li><a href="/trending/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Trending</a></li>
+        <li><a href="/blog/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Blog</a></li>
+        <li><a href="/tools/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Free Tools</a></li>
+        <li><a href="/compare/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Compare Hosting</a></li>
+        <li><a href="/tutorials/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Tutorials</a></li>
+      </ul>
+    </div>
+      </div>
+    </div>
+  </section>
+</main>
+      <!-- Native Banner Ad - 4:1 -->
+      <div style="text-align:center;padding:var(--space-8) 0;">
+        <div class="container">
+          <script async src="https://behavecurlescalator.com/4ca1e991eb7b08bcad5807536453d0cd/invoke.js" data-cfasync="false"></script>
+          <div id="container-4ca1e991eb7b08bcad5807536453d0cd"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-migration-note">
+          &#x1F504; <strong>Migration note:</strong> is-cool-me is the project
+          operating subdomains on <code>is-pro.dev</code> and
+          <code>is-into.tech</code>. <code>is-cool.me</code> subdomains migrated
+          to <code>is-pro.dev</code>, and <code>is-app.tech</code> migrated to
+          <code>is-into.tech</code>.
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo-link">
+              <img src="/dist/images/logo.png" alt="is-cool-me logo" width="28" height="28" />
+              <span class="mono">is-cool-me</span>
+            </a>
+            <p class="footer-tagline">Free subdomains for developers with GitHub sign-in, DNS management, and community support.</p>
+            <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Discord</a>
+          </div>
+          <div class="footer-col">
+            <h4>Service</h4>
+            <nav class="footer-links" aria-label="Service links">
+              <a href="https://dash.is-pro.dev" class="footer-link" target="_blank" rel="noopener noreferrer">Dashboard</a>
+              <a href="/domains/" class="footer-link">Domains</a>
+              <a href="/blog/" class="footer-link">Blog</a>
+              <a href="/guides/" class="footer-link">Guides</a>
+              <a href="/showcase/" class="footer-link">Showcase</a>
+              <a href="/trending/" class="footer-link">Trending</a>
+              <a href="/tools/" class="footer-link">Tools</a>
+              <a href="/compare/" class="footer-link">Compare</a>
+              <a href="/tutorials/" class="footer-link">Tutorials</a>
+              <a href="/about/" class="footer-link">About</a>
+              <a href="/contact/" class="footer-link">Contact</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <nav class="footer-links" aria-label="Legal links">
+              <a href="/terms/" class="footer-link">Terms of Service</a>
+              <a href="/privacy/" class="footer-link">Privacy Policy</a>
+              <a href="/editorial-standards/" class="footer-link">Editorial Standards</a>
+              <a href="/abuse-report/" class="footer-link">Abuse Report</a>
+            </nav>
+          </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <nav class="footer-links" aria-label="Community links">
+          <a href="https://discord.gg/N8YzrkJxYy" class="footer-link" target="_blank" rel="noopener noreferrer">Discord Server</a>
+          <a href="https://github.com/is-cool-me" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:.75rem;">Get notified about new guides, blog posts, and platform updates.</p>
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Newsletter on Discord</a>
+      </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 is-cool-me. All rights reserved.</span>
+          <div class="footer-inline-links">
+            <a href="/about/">About</a>
+            <a href="/terms/">Terms</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/editorial-standards/">Editorial Standards</a>
+            <a href="/abuse-report/">Abuse Report</a>
+            <a href="/blog/">Blog</a>
+            <a href="/guides/">Guides</a>
+            <a href="/tools/">Tools</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

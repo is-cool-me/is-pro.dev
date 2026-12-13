@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal — is-cool-me</title>
+  <meta name="description" content="A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup." />
+  <meta name="keywords" content="free ssl subdomains vercel, vercel automatic ssl renewal, setup https subdomain vercel, vercel free hosting ssl, subdomain https certificate vercel" />
+  <link rel="canonical" href="https://is-pro.dev/guides/free-ssl-subdomains-vercel-automatic-renewal/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://is-pro.dev/guides/free-ssl-subdomains-vercel-automatic-renewal/" />
+  <meta property="og:title" content="How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal — is-cool-me" />
+  <meta property="og:description" content="A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup." />
+  <meta property="og:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal — is-cool-me" />
+  <meta name="twitter:description" content="A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup." />
+  <meta name="twitter:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="theme-color" content="#08080f" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="/dist/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/css/main.css" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://is-pro.dev/#website",
+      "url": "https://is-pro.dev",
+      "name": "How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal — is-cool-me",
+      "description": "A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal",
+      "description": "A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup.",
+      "author": {
+        "@type": "Person",
+        "name": "Mayank Baswal",
+        "url": "https://is-pro.dev/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      },
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://is-pro.dev/guides/free-ssl-subdomains-vercel-automatic-renewal/"
+      },
+      "url": "https://is-pro.dev/guides/free-ssl-subdomains-vercel-automatic-renewal/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://is-pro.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://is-pro.dev/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal",
+          "item": "https://is-pro.dev/guides/free-ssl-subdomains-vercel-automatic-renewal/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="is-cool-me home">
+        <img src="/dist/images/logo.png" alt="is-cool-me logo" width="32" height="32" />
+        <span class="logo-text">is-cool-me</span>
+      </a>
+      <nav class="header-nav" id="header-nav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/domains/" class="nav-link">Domains</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/guides/" class="nav-link active">Guides</a>
+        <a href="/showcase/" class="nav-link">Showcase</a>
+        <a href="/trending/" class="nav-link">Trending</a>
+        <a href="/tools/" class="nav-link">Tools</a>
+        <a href="/compare/" class="nav-link">Compare</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/terms/" class="nav-link">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">Discord</a>
+        <a href="https://dash.is-pro.dev" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="header-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
+  <header class="article-hero">
+    <div class="container">
+      <div class="article-hero-inner">
+        <div class="article-meta">
+          <span class="article-category">Hosting</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>13 min read</span>
+          <span class="article-meta-item">Published December 2026</span>
+          <span class="article-meta-item" style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.2);color:#4ade80;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Beginner</span>
+        </div>
+        <h1>How to Set Up Free SSL for Subdomains on Vercel with Automatic Renewal</h1>
+        <p class="article-summary">A beginner‑friendly walkthrough that shows you how to enable free HTTPS on any subdomain hosted on Vercel, configure automatic certificate renewal, and verify the setup.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="author-section" aria-label="Article authorship">
+    <div class="container">
+      <div class="author-card" data-reveal>
+        <div class="author-card-main">
+          <h2 class="author-card-title">Written by Mayank Baswal</h2>
+          <p class="author-card-role">Founder of is-cool-me · DNS & Platform Infrastructure</p>
+          <p class="author-card-bio">Mayank Baswal maintains the is-cool-me platform and writes technical guides focused on DNS configuration, subdomain infrastructure, SSL troubleshooting, deployment workflows, and platform reliability.</p>
+          <div class="author-card-links">
+            <a href="https://github.com/LightHostingFree" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div class="author-card-review">
+          <span class="author-card-review-label">Reviewed by</span>
+          <span class="author-card-reviewer">is-cool-me Technical Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#introduction">Introduction  </a></li><li class="toc-item"><a href="#prerequisites">Prerequisites  </a></li><li class="toc-item"><a href="#step-by-step-instructions">Step‑by‑step instructions  </a></li><li class="toc-item"><a href="#configuration-deep-dive">Configuration deep‑dive  </a></li><li class="toc-item"><a href="#common-pitfalls-and-solutions">Common pitfalls and solutions  </a></li><li class="toc-item"><a href="#best-practices">Best practices  </a></li><li class="toc-item"><a href="#troubleshooting">Troubleshooting  </a></li><li class="toc-item pl-4"><a href="#domain-verification-flow">Domain verification flow  </a></li><li class="toc-item pl-4"><a href="#customizing-the-certificate-lifecycle">Customizing the certificate lifecycle  </a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+<h2 id="introduction">Introduction  </h2>
+
+<p>Modern web applications are expected to be served over HTTPS from day one. Users, browsers, and search engines all treat a valid TLS certificate as a baseline security guarantee. For developers on <strong>is‑cool‑me</strong>, the platform provides free subdomains such as <code>myproject.is-pro.dev</code>. Coupling those subdomains with Vercel’s free hosting gives you a zero‑cost, production‑ready deployment pipeline—*provided you also secure the connection*.</p>
+
+<p>Vercel automatically provisions SSL certificates for every custom domain you attach, but the process is not completely “set‑and‑forget” for subdomains that live under a shared parent domain like <code>is-pro.dev</code>. Understanding how Vercel’s automatic SSL works, how to trigger the initial issuance, and how to guarantee seamless renewal is essential for keeping your APIs, static sites, and server‑less functions accessible without interruption.</p>
+
+<p>In this guide we will walk through every step required to:</p>
+
+<p>* Register a subdomain (<code>api.myproject.is-pro.dev</code>) on Vercel.</p>
+<p>* Obtain a free, trusted TLS certificate from Let’s Encrypt via Vercel’s built‑in automation.</p>
+<p>* Verify that the certificate renews automatically every 90 days without manual intervention.</p>
+
+<p>The instructions are written for developers who already use <strong>is‑cool‑me</strong> subdomains and want to add HTTPS with zero cost and zero ongoing maintenance. By the end you’ll have a reproducible workflow that can be scripted for CI/CD pipelines, and you’ll know exactly where to look when something goes wrong.</p>
+
+<p>---</p>
+
+<h2 id="prerequisites">Prerequisites  </h2>
+
+<p>Before you start, make sure the following items are in place. Skipping any of them will cause the later steps to fail or produce confusing error messages.</p>
+
+<p>| Requirement | Why it matters | How to verify |</p>
+<p>|-------------|----------------|----------------|</p>
+<p>| <strong>Vercel account</strong> (free tier is sufficient) | Vercel is the host that will issue and renew the certificate. | Log in to &lt;https://vercel.com/dashboard&gt;. |</p>
+<p>| <strong>Access to the is‑cool‑me DNS console</strong> (or ability to edit CNAME records) | Vercel validates domain ownership via DNS; you must point a CNAME to <code>cname.vercel-dns.com</code>. | Open the DNS management UI for <code>is-pro.dev</code> and confirm you can add/modify records. |</p>
+<p>| <strong>Node.js ≥ 16</strong> and <strong>npm ≥ 8</strong> installed locally | The Vercel CLI (<code>vercel</code>) requires a recent Node runtime. | Run <code>node -v &amp;&amp; npm -v</code>. |</p>
+<p>| <strong>Vercel CLI installed globally</strong> | The CLI simplifies project linking, domain addition, and deployment. | Run <code>vercel -v</code>; you should see a version number. |</p>
+<p>| <strong>Git repository</strong> containing the project you want to deploy | Vercel deploys from Git; the CLI will create a deployment from the current commit. | <code>git status</code> should show a clean working tree. |</p>
+<p>| <strong>A valid email address</strong> associated with your Vercel account | Let’s Encrypt sends renewal notices to the account email if something goes wrong. | Check in Vercel dashboard → Settings → Account. |</p>
+
+<p>If any of these items are missing, pause and resolve them now. The guide assumes you have a working project ready to be pushed to Vercel, such as a Next.js app located in a folder called <code>myproject</code>.</p>
+
+<p>---</p>
+
+<h2 id="step-by-step-instructions">Step‑by‑step instructions  </h2>
+
+<p>Below is a linear, numbered walkthrough that you can copy‑paste into a terminal. Each command is complete and ready to run, assuming you have satisfied the prerequisites.</p>
+
+<ol>
+<li><strong>Log in to Vercel via the CLI</strong></li>
+</ol>
+
+<p>``<code>bash</p>
+<h1>This will open a browser window for authentication</h1>
+<p>vercel login</p>
+</code>`<code>
+
+<p>After you approve the login, the CLI stores an auth token in </code>~/.vercel<code>.</p>
+
+<ol>
+<li><strong>Initialize the Vercel project</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>cd myproject</p>
+<h1>The first time you run this, Vercel will ask a few questions.</h1>
+<p>vercel init</p>
+</code>`<code>
+
+<p>* When prompted for “Link to existing project?”, answer <strong>No</strong> to create a fresh Vercel project.</p>
+<p>* Choose the default framework detection (e.g., Next.js) unless you have a custom build step.</p>
+<p>* Accept the suggested project name (</code>myproject<code>) or type a custom one.</p>
+
+<ol>
+<li><strong>Add the custom subdomain to the Vercel project</strong></li>
+</ol>
+
+</code>`<code>bash
+<h1>Replace the placeholder with the exact subdomain you own.</h1>
+<p>vercel domain add myproject.is-pro.dev</p>
+</code>`<code>
+
+<p>Vercel will respond with:</p>
+
+</code>`<code>
+<p>✅  Domain myproject.is-pro.dev added to project myproject</p>
+</code>`<code>
+
+<p>At this point the domain is *registered* with Vercel but not yet verified.</p>
+
+<ol>
+<li><strong>Create the required DNS CNAME record</strong></li>
+</ol>
+
+<p>In the <strong>is‑cool‑me</strong> DNS console, add a CNAME entry:</p>
+
+<p>| Record Type | Host (Name)                     | Value (Target)                | TTL |</p>
+<p>|-------------|--------------------------------|------------------------------|-----|</p>
+<p>| CNAME       | </code>myproject.is-pro.dev<code>         | </code>cname.vercel-dns.com<code>       | Auto |</p>
+
+<p><strong>Important:</strong> Do <strong>not</strong> add an A record; Vercel’s edge network only works with CNAME for subdomains under a shared parent.</p>
+
+<ol>
+<li><strong>Verify DNS propagation</strong></li>
+</ol>
+
+<p>From your terminal, run:</p>
+
+</code>`<code>bash
+<p>dig CNAME myproject.is-pro.dev +short</p>
+</code>`<code>
+
+<p>Expected output:</p>
+
+</code>`<code>
+<p>cname.vercel-dns.com.</p>
+</code>`<code>
+
+<p>If you see a different target, wait a few minutes and retry. DNS propagation is usually under 60 seconds for Vercel’s DNS.</p>
+
+<ol>
+<li><strong>Trigger a deployment</strong></li>
+</ol>
+
+</code>`<code>bash
+<h1>This will push the current commit and create a production deployment.</h1>
+<p>vercel --prod</p>
+</code>`<code>
+
+<p>The CLI prints a URL like </code>https://myproject.is-pro.dev<code>. Vercel automatically starts the SSL issuance process as soon as the domain is verified.</p>
+
+<ol>
+<li><strong>Confirm that the SSL certificate is active</strong></li>
+</ol>
+
+<p>Open a browser and navigate to </code>https://myproject.is-pro.dev<code>. You should see a green padlock. For a programmatic check, run:</p>
+
+</code>`<code>bash
+<p>curl -I https://myproject.is-pro.dev</p>
+</code>`<code>
+
+<p>Look for the header:</p>
+
+</code>`<code>
+<p>HTTP/2 200</p>
+</code>`<code>
+
+<p>and a line similar to:</p>
+
+</code>`<code>
+<p>strict-transport-security: max-age=31536000; includeSubDomains; preload</p>
+</code>`<code>
+
+<ol>
+<li><strong>Enable automatic renewal monitoring (optional but recommended)</strong></li>
+</ol>
+
+<p>Vercel renews certificates automatically, but you can add a webhook to be notified of renewal events. In the Vercel dashboard:</p>
+
+<ol>
+<li>Go to <strong>Settings → Git Integration → Webhooks</strong>.</li>
+<li>Click <strong>Add Webhook</strong>, set <strong>Event</strong> to </code>certificate:renewed<code>, and provide a URL (e.g., a Slack incoming webhook).</li>
+</ol>
+
+<p>This step is not required for the certificate to renew, but it gives you visibility.</p>
+
+<ol>
+<li><strong>Commit the domain configuration to version control</strong></li>
+</ol>
+
+<p>Vercel stores domain settings in a hidden file </code>.vercel/project.json<code>. Add it to Git so future collaborators see the domain mapping:</p>
+
+</code>`<code>bash
+<p>git add .vercel/project.json</p>
+<p>git commit -m "Add myproject.is-pro.dev domain configuration"</p>
+<p>git push origin main</p>
+</code>`<code>
+
+<ol>
+<li><strong>Set up a CI/CD pipeline (optional)</strong></li>
+</ol>
+
+<p>If you use GitHub Actions, add a step that runs </code>vercel --prod<code> on each merge to </code>main<code>. Example snippet:</p>
+
+</code>`<code>yaml
+<p>name: Deploy to Vercel</p>
+<p>on:</p>
+<p>push:</p>
+<p>branches: [ main ]</p>
+<p>jobs:</p>
+<p>deploy:</p>
+<p>runs-on: ubuntu-latest</p>
+<p>steps:</p>
+<ul>
+<li>uses: actions/checkout@v3</li>
+<li>name: Install Node</li>
+</ul>
+<p>uses: actions/setup-node@v3</p>
+<p>with:</p>
+<p>node-version: '18'</p>
+<ul>
+<li>name: Install Vercel CLI</li>
+</ul>
+<p>run: npm i -g vercel</p>
+<ul>
+<li>name: Deploy</li>
+</ul>
+<p>env:</p>
+<p>VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}</p>
+<p>run: vercel --prod --token $VERCEL_TOKEN</p>
+</code>`<code>
+
+<p>The CI job ensures every new commit is automatically deployed to the same subdomain, and the SSL certificate stays in sync.</p>
+
+<p>You have now completed the full setup: the subdomain is pointing at Vercel, a free Let’s Encrypt certificate is issued, and the renewal process is fully automated.</p>
+
+<p>---</p>
+
+<h2 id="configuration-deep-dive">Configuration deep‑dive  </h2>
+
+<p>Vercel’s domain handling revolves around a few key concepts: <strong>domains</strong>, <strong>aliases</strong>, and <strong>custom routes</strong>. Below we dissect each configuration option using concrete values from our example.</p>
+
+<p>| Setting | Where it lives | Example value | Description |</p>
+<p>|---------|----------------|---------------|-------------|</p>
+<p>| </code>domains<code> | </code>.vercel/project.json<code> (auto‑generated) | </code>["myproject.is-pro.dev"]<code> | List of all custom domains attached to the project. |</p>
+<p>| </code>alias<code> | Vercel dashboard → <strong>Domain</strong> tab | </code>myproject.is-pro.dev → myproject<code> | The human‑readable mapping that tells Vercel which deployment serves the domain. |</p>
+<p>| </code>redirects<code> | </code>vercel.json<code> (optional) | </code>[{ "source": "/old", "destination": "/new", "permanent": true }]<code> | HTTP 301/302 redirects for legacy URLs. |</p>
+<p>| </code>rewrites<code> | </code>vercel.json<code> | </code>[{ "source": "/api/:slug*", "destination": "/api/index.js" }]<code> | Internal path rewrites, useful for serverless functions. |</p>
+<p>| </code>headers<code> | </code>vercel.json<code> | </code>[{ "source": "/(.*)", "headers": [{ "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }] }]<code> | Security headers that are added to every response. |</p>
+<p>| </code>cleanUrls<code> | </code>vercel.json<code> | </code>true<code> | Removes trailing </code>.html<code> from URLs. |</p>
+<p>| </code>trailingSlash<code> | </code>vercel.json<code> | </code>false<code> | Controls whether URLs end with a slash. |</p>
+
+<h3 id="domain-verification-flow">Domain verification flow  </h3>
+
+<ol>
+<li><strong>CNAME record</strong> – Vercel checks that </code>myproject.is-pro.dev<code> resolves to </code>cname.vercel-dns.com<code>.</li>
+<li><strong>Ownership challenge</strong> – Let’s Encrypt issues an ACME HTTP‑01 challenge; Vercel automatically serves the challenge file from a hidden path (</code>/.well-known/acme-challenge/...<code>).</li>
+<li><strong>Certificate issuance</strong> – Once the challenge passes, Let’s Encrypt signs a certificate for </code>myproject.is-pro.dev<code> (and any SANs you add).</li>
+<li><strong>Propagation</strong> – Vercel distributes the cert across its global edge network (≈ 30 seconds).</li>
+</ol>
+
+<p>You can add <strong>additional SAN entries</strong> (Subject Alternative Names) by attaching more subdomains to the same project:</p>
+
+</code>`<code>bash
+<p>vercel domain add api.myproject.is-pro.dev</p>
+<p>vercel domain add docs.myproject.is-pro.dev</p>
+</code>`<code>
+
+<p>All three subdomains will share a single wildcard‑style certificate if they belong to the same root domain (</code>*.myproject.is-pro.dev<code>). Vercel automatically groups them, which reduces the number of renewal cycles.</p>
+
+<h3 id="customizing-the-certificate-lifecycle">Customizing the certificate lifecycle  </h3>
+
+<p>Vercel does not expose a direct “renew now” button, but you can force a renewal by <strong>removing</strong> and <strong>re‑adding</strong> the domain:</p>
+
+</code>`<code>bash
+<p>vercel domain rm myproject.is-pro.dev</p>
+<p>vercel domain add myproject.is-pro.dev</p>
+</code>`<code>
+
+<p>This is useful only for debugging; in production you should rely on the automatic 90‑day renewal.</p>
+
+<p>---</p>
+
+<h2 id="common-pitfalls-and-solutions">Common pitfalls and solutions  </h2>
+
+<ol>
+<li><strong>CNAME points to an IP address instead of </code>cname.vercel-dns.com<code></strong></li>
+</ol>
+<p>*Symptom*: Vercel shows “Domain verification failed”.</p>
+<p>*Fix*: Edit the DNS record so the <strong>value</strong> is exactly </code>cname.vercel-dns.com<code>. Remove any stray A or AAAA records for the same host.</p>
+
+<ol>
+<li><strong>TTL set to a very high value (e.g., 86400 seconds)</strong></li>
+</ol>
+<p>*Symptom*: After fixing a DNS mistake, the change takes hours to propagate, and Vercel keeps reporting “Pending verification”.</p>
+<p>*Fix*: Set TTL to <strong>Auto</strong> or a low value (300 seconds) while you are configuring the domain. Once verified, you may increase it.</p>
+
+<ol>
+<li><strong>Using a root domain (</code>is-pro.dev<code>) instead of a subdomain</strong></li>
+</ol>
+<p>*Symptom*: Let’s Encrypt refuses to issue a certificate because the root domain is managed by is‑cool‑me and is not delegated to Vercel.</p>
+<p>*Fix*: Always create a sub‑domain under </code>is-pro.dev<code> (e.g., </code>myproject.is-pro.dev<code>). If you need a root domain, you must transfer DNS control to Vercel or use a separate provider that supports ALIAS/ANAME records.</p>
+
+<ol>
+<li><strong>Deploying from a branch that does not have the domain linked</strong></li>
+</ol>
+<p>*Symptom*: The preview URL (</code>https://myproject-git-branch.vercel.app<code>) works, but </code>https://myproject.is-pro.dev<code> returns a 404.</p>
+<p>*Fix*: Ensure the <strong>production</strong> deployment (</code>vercel --prod<code>) is the one that the alias points to. Preview deployments do not inherit custom domain aliases unless you explicitly set </code>vercel alias<code>.</p>
+
+<ol>
+<li><strong>Exceeding Vercel’s free plan rate limits during renewal</strong></li>
+</ol>
+<p>*Symptom*: Renewal attempts fail with “429 Too Many Requests”.</p>
+<p>*Fix*: Vercel bundles renewal into its internal schedule; the limit only appears if you manually trigger many renewals. Avoid the “remove‑and‑add” loop; let the platform handle it. If you truly need more frequent certs, upgrade to a Pro plan.</p>
+
+<ol>
+<li><strong>Mixed‑content warnings after adding HSTS</strong></li>
+</ol>
+<p>*Symptom*: Browser console shows “Blocked loading insecure resource”.</p>
+<p>*Fix*: Audit all asset URLs (images, fonts, API calls) to ensure they use </code>https://<code>. You can use the </code>next-secure-headers<code> package (for Next.js) to enforce HTTPS on the client side.</p>
+
+<ol>
+<li><strong>Certificate not renewing after domain transfer</strong></li>
+</ol>
+<p>*Symptom*: After moving the DNS provider, the certificate stays at its old expiration date.</p>
+<p>*Fix*: Re‑add the domain in Vercel (</code>vercel domain rm … &amp;&amp; vercel domain add …<code>). This forces Vercel to re‑run the ACME challenge against the new DNS configuration.</p>
+
+<p>---</p>
+
+<h2 id="best-practices">Best practices  </h2>
+
+<p>| Area | Recommendation | Rationale |</p>
+<p>|------|----------------|-----------|</p>
+<p>| <strong>DNS TTL</strong> | Keep TTL ≤ 300 seconds during initial setup, then ≤ 3600 seconds for production. | Faster propagation for changes, minimal downtime during certificate renewal. |</p>
+<p>| <strong>Security headers</strong> | Add </code>Strict-Transport-Security<code>, </code>X-Content-Type-Options<code>, </code>X-Frame-Options<code>, and </code>Referrer-Policy<code>. | Hardens the site against click‑jacking, MIME sniffing, and downgrade attacks. |</p>
+<p>| <strong>Domain naming</strong> | Use a clear hierarchy: </code>api.myproject.is-pro.dev<code>, </code>admin.myproject.is-pro.dev<code>. | Simplifies routing and future certificate management (wildcard grouping). |</p>
+<p>| <strong>CI/CD integration</strong> | Store the Vercel token in a secret manager (GitHub Secrets, GitLab CI variables). | Prevents accidental exposure of credentials. |</p>
+<p>| <strong>Monitoring</strong> | Enable Vercel’s <strong>Edge Functions logs</strong> and set up a webhook for </code>certificate:renewed<code>. | Gives early warning if renewal fails. |</p>
+<p>| <strong>Rollback strategy</strong> | Keep a previous production deployment ID (</code>vercel alias rm … &amp;&amp; vercel alias &lt;old-id&gt;<code>) ready. | Allows instant revert if a new deployment breaks HTTPS. |</p>
+<p>| <strong>Testing</strong> | Run </code>curl -v https://myproject.is-pro.dev<code> in a CI job after each deploy. | Guarantees that the TLS handshake succeeds in a non‑interactive environment. |</p>
+
+<p>Following these practices reduces the chance of downtime, keeps the security posture high, and makes the system easier to maintain as your team grows.</p>
+
+<p>---</p>
+
+<h2 id="troubleshooting">Troubleshooting  </h2>
+
+<p>When something goes wrong, follow this systematic checklist.</p>
+
+<ol>
+<li><strong>Check DNS resolution</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>dig +short CNAME myproject.is-pro.dev</p>
+</code>`<code>
+
+<ul>
+<li>Expected: </code>cname.vercel-dns.com.<code></li>
+<li>If you see an IP address or a different hostname, edit the DNS record.</li>
+</ul>
+
+<ol>
+<li><strong>Validate Vercel’s domain status</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>vercel domains ls</p>
+</code>`<code>
+
+<p>Look for the line:</p>
+
+</code>`<code>
+<p>myproject.is-pro.dev   ✅  Verified</p>
+</code>`<code>
+
+<ul>
+<li>If it shows <strong>Pending</strong> or <strong>Error</strong>, click the domain in the Vercel dashboard for details.</li>
+</ul>
+
+<ol>
+<li><strong>Inspect the ACME challenge endpoint</strong></li>
+</ol>
+
+</code>`<code>bash
+<p>curl -I https://myproject.is-pro.dev/.well-known/acme-challenge/test</p>
+</code>`<code>
+
+<ul>
+<li>Should return </code>404 Not Found</li>
+</ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<div style="display:flex;gap:.75rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);margin-top:2rem;">
+    <span style="font-size:.9rem;color:var(--color-text-muted);font-weight:600;">Share this article</span>
+    <a href="https://twitter.com/intent/tweet?text=How%20to%20Set%20Up%20Free%20SSL%20for%20Subdomains%20on%20Vercel%20with%20Automatic%20Renewal&url=https%3A%2F%2Fis-pro.dev%2Fguides%2Ffree-ssl-subdomains-vercel-automatic-renewal%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Share on X
+    </a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fis-pro.dev%2Fguides%2Ffree-ssl-subdomains-vercel-automatic-renewal%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Share on LinkedIn
+    </a>
+  </div>
+<div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
+    <a href="https://is-pro.dev/guides/wildcard-subdomains-aws-route53-step-by-step/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">Step‑By‑Step: Configure Wildcard Subdomains on AWS Route 53 for Multi‑Tenant SaaS</span>
+    </a>
+  </div>
+<section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
+    <div class="container">
+      <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Explore More</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Deployment Guides</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/free-hosting-with-github-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">GitHub Pages Hosting</a></li>
+        <li><a href="/guides/deploy-react-app-to-vercel/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Deploy to Vercel</a></li>
+        <li><a href="/guides/netlify-custom-domain-setup/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Netlify Setup</a></li>
+        <li><a href="/guides/nextjs-hosting-on-cloudflare-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Cloudflare Pages</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">DNS & Security</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/dns-records-explained/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">DNS Records Guide</a></li>
+        <li><a href="/guides/ssl-certificate-setup-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">SSL Setup</a></li>
+        <li><a href="/guides/subdomain-registry-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Subdomain Registry</a></li>
+        <li><a href="/guides/redirect-old-domain-to-new/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Domain Redirects</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Platform Resources</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/showcase/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Project Showcase</a></li>
+        <li><a href="/trending/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Trending</a></li>
+        <li><a href="/blog/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Blog</a></li>
+        <li><a href="/tools/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Free Tools</a></li>
+        <li><a href="/compare/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Compare Hosting</a></li>
+        <li><a href="/tutorials/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Tutorials</a></li>
+      </ul>
+    </div>
+      </div>
+    </div>
+  </section>
+</main>
+      <!-- Native Banner Ad - 4:1 -->
+      <div style="text-align:center;padding:var(--space-8) 0;">
+        <div class="container">
+          <script async src="https://behavecurlescalator.com/4ca1e991eb7b08bcad5807536453d0cd/invoke.js" data-cfasync="false"></script>
+          <div id="container-4ca1e991eb7b08bcad5807536453d0cd"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-migration-note">
+          &#x1F504; <strong>Migration note:</strong> is-cool-me is the project
+          operating subdomains on <code>is-pro.dev</code> and
+          <code>is-into.tech</code>. <code>is-cool.me</code> subdomains migrated
+          to <code>is-pro.dev</code>, and <code>is-app.tech</code> migrated to
+          <code>is-into.tech</code>.
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo-link">
+              <img src="/dist/images/logo.png" alt="is-cool-me logo" width="28" height="28" />
+              <span class="mono">is-cool-me</span>
+            </a>
+            <p class="footer-tagline">Free subdomains for developers with GitHub sign-in, DNS management, and community support.</p>
+            <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Discord</a>
+          </div>
+          <div class="footer-col">
+            <h4>Service</h4>
+            <nav class="footer-links" aria-label="Service links">
+              <a href="https://dash.is-pro.dev" class="footer-link" target="_blank" rel="noopener noreferrer">Dashboard</a>
+              <a href="/domains/" class="footer-link">Domains</a>
+              <a href="/blog/" class="footer-link">Blog</a>
+              <a href="/guides/" class="footer-link">Guides</a>
+              <a href="/showcase/" class="footer-link">Showcase</a>
+              <a href="/trending/" class="footer-link">Trending</a>
+              <a href="/tools/" class="footer-link">Tools</a>
+              <a href="/compare/" class="footer-link">Compare</a>
+              <a href="/tutorials/" class="footer-link">Tutorials</a>
+              <a href="/about/" class="footer-link">About</a>
+              <a href="/contact/" class="footer-link">Contact</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <nav class="footer-links" aria-label="Legal links">
+              <a href="/terms/" class="footer-link">Terms of Service</a>
+              <a href="/privacy/" class="footer-link">Privacy Policy</a>
+              <a href="/editorial-standards/" class="footer-link">Editorial Standards</a>
+              <a href="/abuse-report/" class="footer-link">Abuse Report</a>
+            </nav>
+          </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <nav class="footer-links" aria-label="Community links">
+          <a href="https://discord.gg/N8YzrkJxYy" class="footer-link" target="_blank" rel="noopener noreferrer">Discord Server</a>
+          <a href="https://github.com/is-cool-me" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:.75rem;">Get notified about new guides, blog posts, and platform updates.</p>
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Newsletter on Discord</a>
+      </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 is-cool-me. All rights reserved.</span>
+          <div class="footer-inline-links">
+            <a href="/about/">About</a>
+            <a href="/terms/">Terms</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/editorial-standards/">Editorial Standards</a>
+            <a href="/abuse-report/">Abuse Report</a>
+            <a href="/blog/">Blog</a>
+            <a href="/guides/">Guides</a>
+            <a href="/tools/">Tools</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

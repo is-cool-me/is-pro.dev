@@ -81,6 +81,14 @@ class TextOutput {
     console.error(`Error: no target specified for attach command; use one of [name], --cdp, --endpoint, or --extension to specify the target to attach to.`);
     return (0, import_bootstrap.processExit)(1);
   }
+  errorAttachToChannel(message, channelSessions) {
+    console.error(`Error: ${message.trimEnd()}`);
+    if (channelSessions.length) {
+      console.error("");
+      console.error(renderChannelSessions(channelSessions));
+    }
+    return (0, import_bootstrap.processExit)(1);
+  }
   errorInstallGlobalRequiresSkills() {
     console.error(`Error: --global requires --skills`);
     return (0, import_bootstrap.processExit)(1);
@@ -135,9 +143,7 @@ class TextOutput {
       console.log("  (no browsers)");
     if (channelSessions?.length) {
       console.log("");
-      console.log("### Browsers available to attach via CDP");
-      for (const session of channelSessions)
-        console.log(renderChannelSession(session));
+      console.log(renderChannelSessions(channelSessions));
     }
   }
   closeAll(_sessions) {
@@ -241,6 +247,10 @@ class JsonOutput {
     this._emit({ isError: true, error: `no target specified for attach command; use one of [name], --cdp, --endpoint, or --extension to specify the target to attach to.` });
     return (0, import_bootstrap.processExit)(1);
   }
+  errorAttachToChannel(message, channelSessions) {
+    this._emit({ isError: true, error: message, channelSessions });
+    return (0, import_bootstrap.processExit)(1);
+  }
   errorInstallGlobalRequiresSkills() {
     this._emit({ isError: true, error: `--global requires --skills` });
     return (0, import_bootstrap.processExit)(1);
@@ -330,19 +340,31 @@ function renderServer(server) {
   lines.push(`  - run \`playwright-cli attach "${server.title}"\` to attach`);
   return lines.join("\n");
 }
+function renderChannelSessions(channelSessions) {
+  const lines = ["### Browsers available to attach", ...channelSessions.map(renderChannelSession)];
+  const profiles = channelSessions.flatMap((session) => session.profiles.map((profile) => renderChannelProfile(session, profile)));
+  if (profiles.length)
+    lines.push("", "### Browser profiles available to attach", profiles.join("\n\n"));
+  return lines.join("\n");
+}
 function renderChannelSession(session) {
   const lines = [`- ${session.channel}:`];
   lines.push(`  - data-dir: ${session.userDataDir}`);
-  if (session.extensionInstalled)
-    lines.push(`  - attach (extension): \`playwright-cli attach --extension=${session.channel}\``);
-  else
-    lines.push(`  - attach (extension): install at ${import_extension.playwrightExtensionInstallUrl}`);
   if (session.endpoint) {
-    lines.push(`  - attach (remote debugging): \`playwright-cli attach --cdp=${session.channel}\``);
+    lines.push(`  - attach (remote debugging): \`playwright-cli attach --cdp=remote-debugging://${session.channel}\``);
   } else {
     const inspectScheme = session.channel.startsWith("msedge") ? "edge" : "chrome";
     lines.push(`  - attach (remote debugging): enable at ${inspectScheme}://inspect/#remote-debugging`);
   }
+  return lines.join("\n");
+}
+function renderChannelProfile(session, profile) {
+  const lines = [`- ${session.channel} - ${profile.name}:`];
+  lines.push(`  - profile-dir: ${import_path.default.join(session.userDataDir, profile.dirName)}`);
+  if (profile.extensionInstalled)
+    lines.push(`  - attach (extension): \`playwright-cli attach --cdp="extension://${session.channel}/${profile.dirName}"\``);
+  else
+    lines.push(`  - attach (extension): install at ${import_extension.playwrightExtensionInstallUrl}`);
   return lines.join("\n");
 }
 // Annotate the CommonJS export names for ESM import in node:

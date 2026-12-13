@@ -29,6 +29,7 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var program_exports = {};
 __export(program_exports, {
   calculateSha1: () => calculateSha1,
+  parseArgs: () => parseArgs,
   program: () => program
 });
 module.exports = __toCommonJS(program_exports);
@@ -57,10 +58,8 @@ const booleanOptions = [
   "raw",
   "version"
 ];
-async function program(options) {
-  const clientInfo = (0, import_registry.createClientInfo)();
+function parseArgs(argv) {
   const help = require((0, import_package.libPath)("tools", "cli-client", "help.json"));
-  const argv = process.argv.slice(2);
   const boolean = [...help.booleanOptions, ...booleanOptions];
   const args = (0, import_minimist.minimist)(argv, { boolean, string: ["_"] });
   if (args.s) {
@@ -71,6 +70,12 @@ async function program(options) {
     args.global = true;
     delete args.g;
   }
+  return args;
+}
+async function program(options) {
+  const clientInfo = (0, import_registry.createClientInfo)();
+  const help = require((0, import_package.libPath)("tools", "cli-client", "help.json"));
+  const args = options?.args ?? parseArgs(process.argv.slice(2));
   const output = args.json ? new import_output.JsonOutput() : new import_output.TextOutput();
   const commandName = args._?.[0];
   if (args.version || args.v) {
@@ -147,13 +152,17 @@ async function program(options) {
         args.browser = extensionChannel;
         args.extension = true;
       }
-      const cdpChannel = typeof args.cdp === "string" && (0, import_channelSessions.isKnownChannel)(args.cdp) ? args.cdp : void 0;
+      const cdpChannel = typeof args.cdp === "string" ? (0, import_channelSessions.attachTargetChannel)(args.cdp) : void 0;
       const targetName = attachTarget ?? cdpChannel ?? extensionChannel ?? args.endpoint ?? args.cdp;
       if (!targetName)
         output.errorAttachNoTarget();
       const attachSessionName = (0, import_registry.explicitSessionName)(args.session) ?? attachTarget ?? cdpChannel ?? extensionChannel ?? sessionName;
       args.session = attachSessionName;
-      const { pid } = await startSession(attachSessionName, registry, clientInfo, args, "attach");
+      const { pid } = await startSession(attachSessionName, registry, clientInfo, args, "attach").catch(async (e) => {
+        if (!cdpChannel && !args.extension)
+          throw e;
+        return output.errorAttachToChannel(e.message, await (0, import_channelSessions.listChannelSessions)());
+      });
       const newEntry = await registry.loadEntry(clientInfo, attachSessionName);
       const toolText = await runInSessionOrStop(newEntry, clientInfo, { _: ["snapshot"], filename: "<auto>" }, output);
       output.attach(attachSessionName, pid, targetName, toolText);
@@ -169,7 +178,7 @@ async function program(options) {
       const detachEntry = registry.entry(clientInfo, sessionName);
       if (detachEntry && !detachEntry.config.attached)
         output.errorDetachNotAttached(sessionName);
-      const { wasOpen } = detachEntry ? await new import_session.Session(detachEntry).stop() : { wasOpen: false };
+      const { wasOpen } = detachEntry ? await new import_session.Session(detachEntry).stop({ closeTabs: !!args["close-tabs"] }) : { wasOpen: false };
       output.detach(sessionName, wasOpen);
       return;
     }
@@ -318,14 +327,19 @@ async function killAllDaemons() {
   const killed = [];
   try {
     if (platform === "win32") {
-      const clauses = [`(${daemonProcessPatterns.map((p) => `$_.CommandLine -like '*${p}*'`).join(" -or ")})`];
+      const clauses = [
+        "$_.ProcessId -ne $PID",
+        `(${daemonProcessPatterns.map((p) => `$_.CommandLine -like '*${p}*'`).join(" -or ")})`
+      ];
       if (pidFilter)
         clauses.push(`(${[...pidFilter].map((p) => `$_.ProcessId -eq ${p}`).join(" -or ")})`);
       const whereClause = clauses.join(" -and ");
-      const result = (0, import_child_process.execSync)(
-        `powershell -NoProfile -NonInteractive -Command "Get-CimInstance Win32_Process | Where-Object { ${whereClause} } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }"`,
-        { encoding: "utf-8" }
-      );
+      const result = (0, import_child_process.execFileSync)("powershell", [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        `Get-CimInstance Win32_Process | Where-Object { ${whereClause} } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $_.ProcessId }`
+      ], { encoding: "utf-8" });
       const pids = result.split("\n").map((line) => line.trim()).filter((line) => /^\d+$/.test(line));
       for (const pid of pids)
         killed.push(parseInt(pid, 10));
@@ -418,5 +432,6 @@ function calculateSha1(buffer) {
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   calculateSha1,
+  parseArgs,
   program
 });

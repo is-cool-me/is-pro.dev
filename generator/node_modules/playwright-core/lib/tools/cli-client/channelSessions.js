@@ -28,7 +28,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var channelSessions_exports = {};
 __export(channelSessions_exports, {
-  isKnownChannel: () => isKnownChannel,
+  attachTargetChannel: () => attachTargetChannel,
   listChannelSessions: () => listChannelSessions
 });
 module.exports = __toCommonJS(channelSessions_exports);
@@ -37,8 +37,10 @@ var import_net = __toESM(require("net"));
 var import_os = __toESM(require("os"));
 var import_path = __toESM(require("path"));
 var import_extension = require("../utils/extension");
-function isKnownChannel(name) {
-  return channelToUserDataDir.has(name);
+function attachTargetChannel(target) {
+  if (channelToUserDataDir.has(target))
+    return target;
+  return target.match(/^(?:remote-debugging|extension):\/\/([^/?]+)/)?.[1];
 }
 async function listChannelSessions() {
   if (process.env.PWTEST_CLI_CHANNEL_SCAN_DISABLED_FOR_TEST)
@@ -50,11 +52,11 @@ async function listChannelSessions() {
       continue;
     if (!await pathExists(userDataDir))
       continue;
-    const [endpoint, extensionInstalled] = await Promise.all([
+    const [endpoint, profiles] = await Promise.all([
       readEndpoint(userDataDir),
-      (0, import_extension.isPlaywrightExtensionInstalled)(userDataDir)
+      (0, import_extension.listBrowserProfiles)(userDataDir)
     ]);
-    result.push({ channel, userDataDir, endpoint, extensionInstalled });
+    result.push({ channel, userDataDir, endpoint, profiles });
   }
   return result;
 }
@@ -138,6 +140,6 @@ const channelToUserDataDir = /* @__PURE__ */ new Map([
 ]);
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
-  isKnownChannel,
+  attachTargetChannel,
   listChannelSessions
 });

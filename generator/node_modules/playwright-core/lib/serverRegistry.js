@@ -1768,37 +1768,34 @@ var ServerRegistry = class extends import_events2.EventEmitter {
     return this._ready ?? Promise.resolve();
   }
   async list() {
-    const ownWatcher = !this._watcher;
-    let dispose;
-    if (ownWatcher)
-      dispose = this.watch();
-    try {
-      await this._ready;
-      const statuses = await Promise.all(
-        [...this._descriptors.values()].map(async (descriptor) => {
-          const canConnect = await canConnectTo(descriptor);
-          return { descriptor, canConnect };
-        })
-      );
-      const result = /* @__PURE__ */ new Map();
-      for (const { descriptor, canConnect } of statuses) {
-        if (!canConnect) {
-          await import_fs3.default.promises.unlink(import_path2.default.join(this._browsersDir(), descriptor.browser.guid)).catch(() => {
-          });
-          continue;
-        }
-        const key = descriptor.workspaceDir ?? "";
-        let list = result.get(key);
-        if (!list) {
-          list = [];
-          result.set(key, list);
-        }
-        list.push(descriptor);
+    const dir = this._browsersDir();
+    const guids = await import_fs3.default.promises.readdir(dir).catch(() => []);
+    const statuses = await Promise.all(guids.map(async (guid) => {
+      let descriptor;
+      try {
+        descriptor = JSON.parse(await import_fs3.default.promises.readFile(import_path2.default.join(dir, guid), "utf-8"));
+      } catch {
+        return void 0;
       }
-      return result;
-    } finally {
-      dispose?.();
+      return { guid, descriptor, canConnect: await canConnectTo(descriptor) };
+    }));
+    const result = /* @__PURE__ */ new Map();
+    for (const status of statuses) {
+      if (!status)
+        continue;
+      if (!status.canConnect) {
+        await this.delete(status.guid);
+        continue;
+      }
+      const key = status.descriptor.workspaceDir ?? "";
+      let list = result.get(key);
+      if (!list) {
+        list = [];
+        result.set(key, list);
+      }
+      list.push(status.descriptor);
     }
+    return result;
   }
   async create(browser, endpoint) {
     const file = import_path2.default.join(this._browsersDir(), browser.guid);

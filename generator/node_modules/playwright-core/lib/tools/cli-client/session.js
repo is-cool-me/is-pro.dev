@@ -64,16 +64,17 @@ to restart the browser session.`);
 to start the browser session.`);
     return await SocketConnectionClient.sendAndClose(socket, "run", { args, cwd: process.cwd(), raw: options?.raw, json: options?.json });
   }
-  async stop() {
+  async stop(options = {}) {
     if (!await this.canConnect())
       return { wasOpen: false };
-    await this._stopDaemon();
+    await this._stopDaemon(options);
     return { wasOpen: true };
   }
   async deleteData() {
     await this.stop();
+    const browserToken = this.config.browser.launchOptions.channel ?? this.config.browser.browserName;
     const dataDirs = await import_fs.default.promises.readdir(this._sessionFile.daemonDir).catch(() => []);
-    const matchingEntries = dataDirs.filter((file) => file === `${this.name}.session` || file.startsWith(`ud-${this.name}-`));
+    const matchingEntries = dataDirs.filter((file) => file === `${this.name}.session` || file === `ud-${this.name}-${browserToken}`);
     if (matchingEntries.length === 0)
       return { existed: false, deletedUserDataDir: false };
     let deletedUserDataDir = false;
@@ -146,7 +147,13 @@ to start the browser session.`);
       args.push(`--idle-timeout=${cliArgs["idle-timeout"]}`);
     if (cliArgs.extension)
       args.push("--extension");
-    else if (cliArgs.cdp)
+    if (cliArgs["profile-dir-name"])
+      args.push(`--profile-dir-name=${cliArgs["profile-dir-name"]}`);
+    if (cliArgs["tab-group"] === false)
+      args.push("--no-tab-group");
+    if (cliArgs["session-color"])
+      args.push(`--session-color=${cliArgs["session-color"]}`);
+    if (cliArgs.cdp)
       args.push(`--cdp=${cliArgs.cdp}`);
     else if (cliArgs.endpoint)
       args.push(`--endpoint=${cliArgs.endpoint}`);
@@ -189,12 +196,12 @@ to start the browser session.`);
     child.unref();
     return { pid: child.pid, sessionName, endpoint: cliArgs.endpoint };
   }
-  async _stopDaemon() {
+  async _stopDaemon(options) {
     const { socket } = await this._connect();
     if (!socket)
       return;
     let error;
-    await SocketConnectionClient.sendAndClose(socket, "stop", {}).catch((e) => error = e);
+    await SocketConnectionClient.sendAndClose(socket, "stop", options).catch((e) => error = e);
     if (error && !error?.message?.includes("Session closed"))
       throw error;
   }

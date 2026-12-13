@@ -1041,7 +1041,8 @@ export interface Page {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   on(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -1356,7 +1357,8 @@ export interface Page {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   addListener(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -1771,7 +1773,8 @@ export interface Page {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   prependListener(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -3099,6 +3102,8 @@ export interface Page {
   /**
    * Allows locating input elements by the text of the associated `<label>` or `aria-labelledby` element, or by the
    * `aria-label` attribute.
+   *
+   * Associated `<label>` elements are also supported for form-associated custom elements.
    *
    * **Usage**
    *
@@ -4613,13 +4618,13 @@ export interface Page {
    *
    * ```js
    * // Single selection matching the value or label
-   * page.selectOption('select#colors', 'blue');
+   * await page.selectOption('select#colors', 'blue');
    *
    * // single selection matching the label
-   * page.selectOption('select#colors', { label: 'Blue' });
+   * await page.selectOption('select#colors', { label: 'Blue' });
    *
    * // multiple selection
-   * page.selectOption('select#colors', ['red', 'green', 'blue']);
+   * await page.selectOption('select#colors', ['red', 'green', 'blue']);
    *
    * ```
    *
@@ -5389,7 +5394,8 @@ export interface Page {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   waitForEvent(event: 'dialog', optionsOrPredicate?: { predicate?: (dialog: Dialog) => boolean | Promise<boolean>, timeout?: number, signal?: AbortSignal } | ((dialog: Dialog) => boolean | Promise<boolean>)): Promise<Dialog>;
@@ -7483,6 +7489,8 @@ export interface Frame {
    * Allows locating input elements by the text of the associated `<label>` or `aria-labelledby` element, or by the
    * `aria-label` attribute.
    *
+   * Associated `<label>` elements are also supported for form-associated custom elements.
+   *
    * **Usage**
    *
    * For example, this method will find inputs by label "Username" and "Password" in the following DOM:
@@ -8415,13 +8423,13 @@ export interface Frame {
    *
    * ```js
    * // Single selection matching the value or label
-   * frame.selectOption('select#colors', 'blue');
+   * await frame.selectOption('select#colors', 'blue');
    *
    * // single selection matching both the value and the label
-   * frame.selectOption('select#colors', { label: 'Blue' });
+   * await frame.selectOption('select#colors', { label: 'Blue' });
    *
    * // multiple selection
-   * frame.selectOption('select#colors', ['red', 'green', 'blue']);
+   * await frame.selectOption('select#colors', ['red', 'green', 'blue']);
    * ```
    *
    * @param selector A selector to query for.
@@ -9360,7 +9368,8 @@ export interface BrowserContext {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   on(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -9639,7 +9648,8 @@ export interface BrowserContext {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   addListener(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -10008,7 +10018,8 @@ export interface BrowserContext {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   prependListener(event: 'dialog', listener: (dialog: Dialog) => any): this;
@@ -10262,7 +10273,7 @@ export interface BrowserContext {
    * const context = await browser.newContext();
    * await context.grantPermissions(['clipboard-read']);
    * // do stuff ..
-   * context.clearPermissions();
+   * await context.clearPermissions();
    * ```
    *
    */
@@ -10389,8 +10400,14 @@ export interface BrowserContext {
 
   /**
    * Creates a new page in the browser context.
+   * @param options
    */
-  newPage(): Promise<Page>;
+  newPage(options?: {
+    /**
+     * Whether to open the page in the background, without selecting it and bringing it to front. Defaults to `false`.
+     */
+    background?: boolean;
+  }): Promise<Page>;
 
   /**
    * Returns all open pages in the context.
@@ -10665,10 +10682,17 @@ export interface BrowserContext {
   /**
    * @param offline Whether to emulate network being offline for the browser context.
    *
-   * **NOTE** Offline emulation only affects requests that go through the browser's regular network stack, such as page
-   * navigations, `fetch()`, `XMLHttpRequest` and WebSockets. It does not affect WebRTC traffic: established
-   * `RTCPeerConnection`s keep sending and receiving media over UDP. To test WebRTC connection loss, interrupt the
-   * connection outside the browser, for example by stopping the TURN server or using an OS-level firewall.
+   * **NOTE** Offline emulation affects HTTP requests, such as page navigations, `fetch()` and `XMLHttpRequest`.
+   *
+   * WebSocket behavior depends on the browser and whether the connection is already established. Chromium and Firefox
+   * fail new WebSocket connections while offline, but do not close already-open connections. Chromium can defer
+   * incoming messages until the context goes back online, rather than lose them; Firefox can continue delivering
+   * messages while offline. WebKit can allow both new WebSocket connections and traffic on established connections
+   * while offline. Do not rely on offline emulation to test WebSocket message loss or connection closure.
+   *
+   * Offline emulation does not affect WebRTC traffic: established `RTCPeerConnection`s keep sending and receiving media
+   * over UDP. To test WebRTC connection loss, interrupt the connection outside the browser, for example by stopping the
+   * TURN server or using an OS-level firewall.
    *
    */
   setOffline(offline: boolean): Promise<void>;
@@ -10901,7 +10925,8 @@ export interface BrowserContext {
    *
    * **NOTE** When no [page.on('dialog')](https://playwright.dev/docs/api/class-page#page-event-dialog) or
    * [browserContext.on('dialog')](https://playwright.dev/docs/api/class-browsercontext#browser-context-event-dialog)
-   * listeners are present, all dialogs are automatically dismissed.
+   * listeners are present, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are
+   * automatically accepted.
    *
    */
   waitForEvent(event: 'dialog', optionsOrPredicate?: { predicate?: (dialog: Dialog) => boolean | Promise<boolean>, timeout?: number, signal?: AbortSignal } | ((dialog: Dialog) => boolean | Promise<boolean>)): Promise<Dialog>;
@@ -11303,8 +11328,8 @@ export interface Browser {
    * This is a convenience API that should only be used for the single-page scenarios and short snippets. Production
    * code and testing frameworks should explicitly create
    * [browser.newContext([options])](https://playwright.dev/docs/api/class-browser#browser-new-context) followed by the
-   * [browserContext.newPage()](https://playwright.dev/docs/api/class-browsercontext#browser-context-new-page) to
-   * control their exact life times.
+   * [browserContext.newPage([options])](https://playwright.dev/docs/api/class-browsercontext#browser-context-new-page)
+   * to control their exact life times.
    * @param options
    */
   newPage(options?: {
@@ -11521,6 +11546,47 @@ export interface Browser {
      * locale. Learn more about emulation in our [emulation guide](https://playwright.dev/docs/emulation#locale--timezone).
      */
     locale?: string;
+
+    /**
+     * Whether locators in this context find only [visible](https://playwright.dev/docs/actionability#visible) elements. Defaults to `false`.
+     *
+     * When enabled, Playwright applies two rules:
+     * 1. The element that a locator finds must be visible. Actions, assertions and queries behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called at the end of
+     *    the locator chain.
+     * 1. [locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),
+     *    [locator.last()](https://playwright.dev/docs/api/class-locator#locator-last) and
+     *    [locator.nth(index)](https://playwright.dev/docs/api/class-locator#locator-nth) select among visible
+     *    elements. They behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called immediately
+     *    before them.
+     *
+     * ```js
+     * // <div hidden>One</div> <div>Two</div> <div>Three</div>
+     * await expect(page.locator('div')).toHaveCount(2);
+     * await expect(page.locator('div').first()).toHaveText('Two');
+     * await expect(page.locator('div').last()).toHaveText('Three');
+     * ```
+     *
+     * An explicit visibility filter always has priority. Playwright does not add its own filter in a position that
+     * already has one. For example, `page.locator('div').filter({ visible: false }).first()` finds the first hidden
+     * element.
+     *
+     * All other parts of the locator chain are not filtered. In `page.locator('section').getByRole('button')`, the button
+     * must be visible, but the section can be hidden by the [visibility](https://playwright.dev/docs/actionability#visible) rules, for example
+     * because it has zero size. The same applies to the inner locators of
+     * [locator.filter([options])](https://playwright.dev/docs/api/class-locator#locator-filter),
+     *
+     * [locator.and(locator)](https://playwright.dev/docs/api/class-locator#locator-and) and
+     * [locator.or(locator)](https://playwright.dev/docs/api/class-locator#locator-or): only the second rule applies to
+     * them.
+     *
+     * This option does not change the accessibility rules of
+     * [page.getByRole(role[, options])](https://playwright.dev/docs/api/class-page#page-get-by-role) or the behavior of
+     * selector-based methods such as
+     * [page.$(selector[, options])](https://playwright.dev/docs/api/class-page#page-query-selector).
+     */
+    locateOnlyVisible?: boolean;
 
     /**
      * Logger sink for Playwright logging.
@@ -13794,13 +13860,13 @@ export interface ElementHandle<T=Node> extends JSHandle<T> {
    *
    * ```js
    * // Single selection matching the value or label
-   * handle.selectOption('blue');
+   * await handle.selectOption('blue');
    *
    * // single selection matching the label
-   * handle.selectOption({ label: 'Blue' });
+   * await handle.selectOption({ label: 'Blue' });
    *
    * // multiple selection
-   * handle.selectOption(['red', 'green', 'blue']);
+   * await handle.selectOption(['red', 'green', 'blue']);
    * ```
    *
    * @param values Options to select. If the `<select>` has the `multiple` attribute, all matching options are selected, otherwise
@@ -14608,7 +14674,11 @@ export interface Locator {
    * 1. Includes element references `[ref=e2]`. 2. Does not wait for an element matching the locator, and throws when
    *    no elements match. 3. Includes snapshots of `<iframe>`s inside the target. 4. Can omit names that repeat
    *    printed descendants, such as a heading containing a link. Names that identify dialogs, landmarks, groups,
-   *    tables and table headers are retained.
+   *    tables and table headers are retained. 5. Shortens link URLs relative to `document.baseURI` when possible,
+   *    otherwise uses a path starting with `/` for links on the same origin, or a full URL. Query strings and
+   *    fragments are preserved, so resolving the printed URL against `document.baseURI` gives the original target.
+   *    6. Includes `/baseURI` on iframe nodes for resolving links inside each iframe. For the top-level document,
+   *    the base URI is normally the page URL.
    * @param options
    */
   ariaSnapshot(options?: {
@@ -14671,8 +14741,9 @@ export interface Locator {
    * - `text` Text content of the element when it is the only child, or the content of a static text fragment.
    * - `children` Child nodes and text fragments.
    * - Boolean and value properties for element state flags: `checked`, `disabled`, `expanded`, `active`, `invalid`,
-   *   `level`, `pressed` and `selected`.
+   *   `level`, `pressed`, `required` and `selected`.
    * - Additional element properties, for example `url` for links and `placeholder` for text boxes.
+   * - `baseURI` Base URI of an iframe document in AI-optimized snapshots, used to resolve links in its children.
    * - `ref` Element reference for AI-optimized snapshots.
    * - `cursor` Set to `"pointer"` for clickable elements in AI-optimized snapshots.
    * - `box` Bounding box of the element when
@@ -15753,6 +15824,8 @@ export interface Locator {
    * Allows locating input elements by the text of the associated `<label>` or `aria-labelledby` element, or by the
    * `aria-label` attribute.
    *
+   * Associated `<label>` elements are also supported for form-associated custom elements.
+   *
    * **Usage**
    *
    * For example, this method will find inputs by label "Username" and "Password" in the following DOM:
@@ -16444,7 +16517,7 @@ export interface Locator {
    * **Usage**
    *
    * ```js
-   * const banana = await page.getByRole('listitem').last();
+   * const banana = page.getByRole('listitem').last();
    * ```
    *
    */
@@ -16528,7 +16601,7 @@ export interface Locator {
    * **Usage**
    *
    * ```js
-   * const banana = await page.getByRole('listitem').nth(2);
+   * const banana = page.getByRole('listitem').nth(2);
    * ```
    *
    * @param index
@@ -16789,13 +16862,13 @@ export interface Locator {
    *
    * ```js
    * // single selection matching the value or label
-   * element.selectOption('blue');
+   * await element.selectOption('blue');
    *
    * // single selection matching the label
-   * element.selectOption({ label: 'Blue' });
+   * await element.selectOption({ label: 'Blue' });
    *
    * // multiple selection for red, green and blue options
-   * element.selectOption(['red', 'green', 'blue']);
+   * await element.selectOption(['red', 'green', 'blue']);
    * ```
    *
    * @param values Options to select. If the `<select>` has the `multiple` attribute, all matching options are selected, otherwise
@@ -17478,9 +17551,26 @@ export interface BrowserType<Unused = {}> {
    * @param endpointURL A CDP websocket endpoint or http url to connect to. For example `http://localhost:9222/` or
    * `ws://127.0.0.1:9222/devtools/browser/387adf4c-243f-4051-a181-46798f4a46f4`.
    *
-   * Alternatively, a browser channel name such as `chrome` or `msedge` to connect to a browser with remote debugging
-   * enabled in its default user data directory. On Linux, Playwright uses `CHROME_USER_DATA_DIR` when set. Otherwise,
-   * it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config` to locate that directory.
+   * Alternatively, a URL that tells which running browser to connect to:
+   * - `remote-debugging://<channel>` - a browser with remote debugging enabled, for example
+   * `remote-debugging://msedge`. The optional `userDataDir` parameter is the user data directory of the browser,
+   * when it is not the default one: `remote-debugging://chrome?userDataDir=/path/to/data`. A bare channel name such
+   * as `chrome` is the same as `remote-debugging://chrome`.
+   * - `extension://<channel>/<profile directory>` - the tabs of a browser profile, through the
+   * [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm),
+   * for example `extension://chrome/Profile 1`. Playwright opens the connect page of the extension in that profile,
+   * and the user selects the tabs to share. Without the profile directory, Playwright uses the `Default` profile.
+   * The optional parameters are `userDataDir`, the user data directory of the browser when it is not the default
+   * one, and `executablePath`, the path to the browser executable when it is not at the standard location:
+   * `extension://chromium?executablePath=/path/to/chrome&userDataDir=/path/to/data`. Pass the other options of this
+   * connection in
+   * [`headers`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp-option-headers).
+   *
+   * The values of `userDataDir` and `executablePath` must be URL-encoded, for example with `encodeURIComponent` or
+   * `URLSearchParams`. The channel is a browser channel name such as `chrome`, `chrome-beta` or `msedge`. The default
+   * user data directory of the channel is where the browser keeps its data. On Linux, Playwright uses
+   * `CHROME_USER_DATA_DIR` when set. Otherwise, it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config`
+   * to locate that directory.
    * @param options
    */
   connectOverCDP(endpointURL: string, options?: ConnectOverCDPOptions): Promise<Browser>;
@@ -17512,9 +17602,26 @@ export interface BrowserType<Unused = {}> {
    * @param endpointURL A CDP websocket endpoint or http url to connect to. For example `http://localhost:9222/` or
    * `ws://127.0.0.1:9222/devtools/browser/387adf4c-243f-4051-a181-46798f4a46f4`.
    *
-   * Alternatively, a browser channel name such as `chrome` or `msedge` to connect to a browser with remote debugging
-   * enabled in its default user data directory. On Linux, Playwright uses `CHROME_USER_DATA_DIR` when set. Otherwise,
-   * it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config` to locate that directory.
+   * Alternatively, a URL that tells which running browser to connect to:
+   * - `remote-debugging://<channel>` - a browser with remote debugging enabled, for example
+   * `remote-debugging://msedge`. The optional `userDataDir` parameter is the user data directory of the browser,
+   * when it is not the default one: `remote-debugging://chrome?userDataDir=/path/to/data`. A bare channel name such
+   * as `chrome` is the same as `remote-debugging://chrome`.
+   * - `extension://<channel>/<profile directory>` - the tabs of a browser profile, through the
+   * [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm),
+   * for example `extension://chrome/Profile 1`. Playwright opens the connect page of the extension in that profile,
+   * and the user selects the tabs to share. Without the profile directory, Playwright uses the `Default` profile.
+   * The optional parameters are `userDataDir`, the user data directory of the browser when it is not the default
+   * one, and `executablePath`, the path to the browser executable when it is not at the standard location:
+   * `extension://chromium?executablePath=/path/to/chrome&userDataDir=/path/to/data`. Pass the other options of this
+   * connection in
+   * [`headers`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp-option-headers).
+   *
+   * The values of `userDataDir` and `executablePath` must be URL-encoded, for example with `encodeURIComponent` or
+   * `URLSearchParams`. The channel is a browser channel name such as `chrome`, `chrome-beta` or `msedge`. The default
+   * user data directory of the channel is where the browser keeps its data. On Linux, Playwright uses
+   * `CHROME_USER_DATA_DIR` when set. Otherwise, it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config`
+   * to locate that directory.
    * @param options
    */
   connectOverCDP(transport: ConnectOverCDPTransport, options?: ConnectOverCDPOptions): Promise<Browser>;
@@ -17550,9 +17657,26 @@ export interface BrowserType<Unused = {}> {
    * @param endpointURL A CDP websocket endpoint or http url to connect to. For example `http://localhost:9222/` or
    * `ws://127.0.0.1:9222/devtools/browser/387adf4c-243f-4051-a181-46798f4a46f4`.
    *
-   * Alternatively, a browser channel name such as `chrome` or `msedge` to connect to a browser with remote debugging
-   * enabled in its default user data directory. On Linux, Playwright uses `CHROME_USER_DATA_DIR` when set. Otherwise,
-   * it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config` to locate that directory.
+   * Alternatively, a URL that tells which running browser to connect to:
+   * - `remote-debugging://<channel>` - a browser with remote debugging enabled, for example
+   * `remote-debugging://msedge`. The optional `userDataDir` parameter is the user data directory of the browser,
+   * when it is not the default one: `remote-debugging://chrome?userDataDir=/path/to/data`. A bare channel name such
+   * as `chrome` is the same as `remote-debugging://chrome`.
+   * - `extension://<channel>/<profile directory>` - the tabs of a browser profile, through the
+   * [Playwright Extension](https://chromewebstore.google.com/detail/playwright-extension/mmlmfjhmonkocbjadbfplnigmagldckm),
+   * for example `extension://chrome/Profile 1`. Playwright opens the connect page of the extension in that profile,
+   * and the user selects the tabs to share. Without the profile directory, Playwright uses the `Default` profile.
+   * The optional parameters are `userDataDir`, the user data directory of the browser when it is not the default
+   * one, and `executablePath`, the path to the browser executable when it is not at the standard location:
+   * `extension://chromium?executablePath=/path/to/chrome&userDataDir=/path/to/data`. Pass the other options of this
+   * connection in
+   * [`headers`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp-option-headers).
+   *
+   * The values of `userDataDir` and `executablePath` must be URL-encoded, for example with `encodeURIComponent` or
+   * `URLSearchParams`. The channel is a browser channel name such as `chrome`, `chrome-beta` or `msedge`. The default
+   * user data directory of the channel is where the browser keeps its data. On Linux, Playwright uses
+   * `CHROME_USER_DATA_DIR` when set. Otherwise, it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config`
+   * to locate that directory.
    * @param options
    */
   connectOverCDP(options: ConnectOverCDPOptions & { wsEndpoint?: string }): Promise<Browser>;
@@ -17949,6 +18073,47 @@ export interface BrowserType<Unused = {}> {
     locale?: string;
 
     /**
+     * Whether locators in this context find only [visible](https://playwright.dev/docs/actionability#visible) elements. Defaults to `false`.
+     *
+     * When enabled, Playwright applies two rules:
+     * 1. The element that a locator finds must be visible. Actions, assertions and queries behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called at the end of
+     *    the locator chain.
+     * 1. [locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),
+     *    [locator.last()](https://playwright.dev/docs/api/class-locator#locator-last) and
+     *    [locator.nth(index)](https://playwright.dev/docs/api/class-locator#locator-nth) select among visible
+     *    elements. They behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called immediately
+     *    before them.
+     *
+     * ```js
+     * // <div hidden>One</div> <div>Two</div> <div>Three</div>
+     * await expect(page.locator('div')).toHaveCount(2);
+     * await expect(page.locator('div').first()).toHaveText('Two');
+     * await expect(page.locator('div').last()).toHaveText('Three');
+     * ```
+     *
+     * An explicit visibility filter always has priority. Playwright does not add its own filter in a position that
+     * already has one. For example, `page.locator('div').filter({ visible: false }).first()` finds the first hidden
+     * element.
+     *
+     * All other parts of the locator chain are not filtered. In `page.locator('section').getByRole('button')`, the button
+     * must be visible, but the section can be hidden by the [visibility](https://playwright.dev/docs/actionability#visible) rules, for example
+     * because it has zero size. The same applies to the inner locators of
+     * [locator.filter([options])](https://playwright.dev/docs/api/class-locator#locator-filter),
+     *
+     * [locator.and(locator)](https://playwright.dev/docs/api/class-locator#locator-and) and
+     * [locator.or(locator)](https://playwright.dev/docs/api/class-locator#locator-or): only the second rule applies to
+     * them.
+     *
+     * This option does not change the accessibility rules of
+     * [page.getByRole(role[, options])](https://playwright.dev/docs/api/class-page#page-get-by-role) or the behavior of
+     * selector-based methods such as
+     * [page.$(selector[, options])](https://playwright.dev/docs/api/class-page#page-query-selector).
+     */
+    locateOnlyVisible?: boolean;
+
+    /**
      * Logger sink for Playwright logging.
      * @deprecated The logs received by the logger are incomplete. Please use tracing instead.
      */
@@ -18235,6 +18400,17 @@ export interface BrowserType<Unused = {}> {
    */
   launchServer(options?: {
     /**
+     * List of `Host` header values that the server accepts, for example `['playwright:3000']` when clients connect
+     * through a reverse proxy at `ws://playwright:3000/`. Each value must match the `Host` header exactly, with the port
+     * when the header has one. Pass `['*']` to accept any value.
+     *
+     * This list replaces the default one. By default, a server on a loopback address accepts only `localhost`,
+     * `127.0.0.1` and `[::1]` with any port, to protect it from DNS rebinding, and a server on another address accepts
+     * any value.
+     */
+    allowedHosts?: Array<string>;
+
+    /**
      * **NOTE** Use custom browser args at your own risk, as some of them may break Playwright functionality.
      *
      * Additional arguments to pass to the browser instance. The list of Chromium flags can be found
@@ -18314,8 +18490,14 @@ export interface BrowserType<Unused = {}> {
 
     /**
      * Host to use for the web socket. It is optional and defaults to `localhost`, accepting connections only from the
-     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network — be aware
-     * this exposes the browser RPC to anything that can reach the listening port.
+     * loopback interface. Pass an explicit address (e.g. `0.0.0.0`) to accept connections from the network.
+     *
+     * **NOTE** The Browser Server has no authentication. A client that can reach the listening port and knows the
+     * [`wsPath`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-server-option-ws-path) gets full
+     * control of the browser and can act as the OS user that started the server. When you pass an explicit host, restrict
+     * access to the port with your network configuration, for example a firewall, a private network or an authenticating
+     * proxy. Do not rely on the `wsPath` alone.
+     *
      */
     host?: string;
 
@@ -18379,6 +18561,10 @@ export interface BrowserType<Unused = {}> {
      *
      * **NOTE** Any process or web page (including those running in Playwright) with knowledge of the `wsPath` can take
      * control of the OS user. For this reason, you should use an unguessable token when using this option.
+     *
+     * The unguessable path protects a server on the loopback interface from web pages and from other local processes. It
+     * is not a replacement for network access control: the path is a part of the URL and is sent in plain text over
+     * `ws://`. See [`host`](https://playwright.dev/docs/api/class-browsertype#browser-type-launch-server-option-host).
      *
      */
     wsPath?: string;
@@ -19879,9 +20065,16 @@ export interface APIRequestContext {
    */
   delete<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20021,9 +20214,16 @@ export interface APIRequestContext {
    */
   fetch<T = any>(urlOrRequest: string|Request, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20150,9 +20350,16 @@ export interface APIRequestContext {
    */
   get<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20247,9 +20454,16 @@ export interface APIRequestContext {
    */
   head<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20344,9 +20558,16 @@ export interface APIRequestContext {
    */
   patch<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20483,9 +20704,16 @@ export interface APIRequestContext {
    */
   post<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -20580,9 +20808,16 @@ export interface APIRequestContext {
    */
   put<T = any>(url: string, options?: {
     /**
-     * Allows to set post data of the request. If the data parameter is an object, it will be serialized to json string
-     * and `content-type` header will be set to `application/json` if not explicitly set. Otherwise the `content-type`
-     * header will be set to `application/octet-stream` if not explicitly set.
+     * Allows to set post data of the request. If the data parameter is an object other than a [Buffer], it will be
+     * serialized to JSON and the `content-type` header will be set to `application/json` if not explicitly set.
+     *
+     * If the data parameter is a string and the explicitly set `content-type` is `application/json` (case-insensitive,
+     * with optional parameters such as `charset=utf-8`), the string is sent as is if it parses as JSON. Otherwise, it is
+     * JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is.
+     *
+     * Pass a [Buffer], such as `Buffer.from(body, 'utf8')`, to send exact bytes without JSON encoding, for example to
+     * send deliberately malformed JSON or a body used to compute a signature. For strings and buffers, the `content-type`
+     * header defaults to `application/octet-stream` if not explicitly set.
      */
     data?: string|Buffer|Serializable;
 
@@ -21821,6 +22056,8 @@ export interface FrameLocator {
    * Allows locating input elements by the text of the associated `<label>` or `aria-labelledby` element, or by the
    * `aria-label` attribute.
    *
+   * Associated `<label>` elements are also supported for form-associated custom elements.
+   *
    * **Usage**
    *
    * For example, this method will find inputs by label "Username" and "Password" in the following DOM:
@@ -22212,6 +22449,11 @@ export interface FrameLocator {
  * [keyboard.up(key)](https://playwright.dev/docs/api/class-keyboard#keyboard-up), and
  * [keyboard.insertText(text)](https://playwright.dev/docs/api/class-keyboard#keyboard-insert-text) to manually fire
  * events as if they were generated from a real keyboard.
+ *
+ * **NOTE** Caps Lock state emulation is not supported. Pressing `CapsLock` dispatches keyboard events, but does not
+ * make subsequent lowercase input uppercase. To type uppercase text, pass uppercase characters to
+ * [locator.pressSequentially(text[, options])](https://playwright.dev/docs/api/class-locator#locator-press-sequentially)
+ * or [keyboard.type(text[, options])](https://playwright.dev/docs/api/class-keyboard#keyboard-type).
  *
  * An example of holding down `Shift` in order to select and delete some text:
  *
@@ -24305,7 +24547,7 @@ export interface WebStorage {
  * ```
  *
  * **Supported Electron versions are:**
- * - v21+
+ * - v32+
  *
  * **Known issues:**
  *
@@ -24682,7 +24924,7 @@ export interface Electron {
  *
  *     // Work with WebView's page as usual.
  *     const page = await webview.page();
- *     await page.waitForNavigation({ url: /.*microsoft\/playwright.*\/ });
+ *     await page.waitForURL(/.*microsoft\/playwright.*\/);
  *     console.log(await page.title());
  *   }
  *
@@ -25176,6 +25418,47 @@ export interface AndroidDevice {
      * locale. Learn more about emulation in our [emulation guide](https://playwright.dev/docs/emulation#locale--timezone).
      */
     locale?: string;
+
+    /**
+     * Whether locators in this context find only [visible](https://playwright.dev/docs/actionability#visible) elements. Defaults to `false`.
+     *
+     * When enabled, Playwright applies two rules:
+     * 1. The element that a locator finds must be visible. Actions, assertions and queries behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called at the end of
+     *    the locator chain.
+     * 1. [locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),
+     *    [locator.last()](https://playwright.dev/docs/api/class-locator#locator-last) and
+     *    [locator.nth(index)](https://playwright.dev/docs/api/class-locator#locator-nth) select among visible
+     *    elements. They behave as if
+     *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called immediately
+     *    before them.
+     *
+     * ```js
+     * // <div hidden>One</div> <div>Two</div> <div>Three</div>
+     * await expect(page.locator('div')).toHaveCount(2);
+     * await expect(page.locator('div').first()).toHaveText('Two');
+     * await expect(page.locator('div').last()).toHaveText('Three');
+     * ```
+     *
+     * An explicit visibility filter always has priority. Playwright does not add its own filter in a position that
+     * already has one. For example, `page.locator('div').filter({ visible: false }).first()` finds the first hidden
+     * element.
+     *
+     * All other parts of the locator chain are not filtered. In `page.locator('section').getByRole('button')`, the button
+     * must be visible, but the section can be hidden by the [visibility](https://playwright.dev/docs/actionability#visible) rules, for example
+     * because it has zero size. The same applies to the inner locators of
+     * [locator.filter([options])](https://playwright.dev/docs/api/class-locator#locator-filter),
+     *
+     * [locator.and(locator)](https://playwright.dev/docs/api/class-locator#locator-and) and
+     * [locator.or(locator)](https://playwright.dev/docs/api/class-locator#locator-or): only the second rule applies to
+     * them.
+     *
+     * This option does not change the accessibility rules of
+     * [page.getByRole(role[, options])](https://playwright.dev/docs/api/class-page#page-get-by-role) or the behavior of
+     * selector-based methods such as
+     * [page.$(selector[, options])](https://playwright.dev/docs/api/class-page#page-query-selector).
+     */
+    locateOnlyVisible?: boolean;
 
     /**
      * Logger sink for Playwright logging.
@@ -26053,6 +26336,22 @@ export interface ConnectOverCDPOptions {
 
   /**
    * Additional HTTP headers to be sent with connect request. Optional.
+   *
+   * When
+   * [`endpointURL`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp-option-endpoint-url)
+   * is an extension URL such as `extension://chrome`, the headers are not sent. They are the options of the connection:
+   * - `x-playwright-extension-token` - the token of the extension. With the token, the user does not have to approve
+   *   the connection. Without the token, the user must approve the connection before
+   *   [`timeout`](https://playwright.dev/docs/api/class-browsertype#browser-type-connect-over-cdp-option-timeout)
+   *   expires, so set it to a value that gives the user enough time.
+   * - `x-playwright-extension-client-name` - the name of the client that the extension shows to the user.
+   * - `x-playwright-extension-tab-group` - pass `false` to keep the tabs out of a tab group.
+   * - `x-playwright-extension-tab-group-title` - the title of the tab group.
+   * - `x-playwright-extension-tab-group-color` - the color of the tab group: `green`, `blue`, `purple`, `orange`,
+   *   `pink`, `cyan`, `yellow` or `red`.
+   * - `x-playwright-extension-background` - pass `true` to keep the tabs from becoming active.
+   * - `x-playwright-extension-close-tabs-on-disconnect` - pass `true` to close the tabs of the connection when the
+   *   client disconnects. This includes the tabs that the user picked for the connection.
    */
   headers?: { [key: string]: string; };
 
@@ -26065,8 +26364,8 @@ export interface ConnectOverCDPOptions {
   /**
    * When true, Playwright will not apply its default overrides to the existing default browser context. Specifically,
    * [`acceptDownloads`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-accept-downloads) and
-   * font families are left at the browser's settings, focus emulation is not enabled, and media emulation options (such
-   * as [`colorScheme`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-color-scheme),
+   * font families are left at the browser's settings, and media emulation options (such as
+   * [`colorScheme`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-color-scheme),
    * [`reducedMotion`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-reduced-motion),
    * [`forcedColors`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-forced-colors), and
    * [`contrast`](https://playwright.dev/docs/api/class-browser#browser-new-context-option-contrast)) are not applied.
@@ -26112,6 +26411,96 @@ export interface ConnectOptions {
    * Additional HTTP headers to be sent with web socket connect request. Optional.
    */
   headers?: { [key: string]: string; };
+
+  /**
+   * Options used to launch the browser. These options have the same meaning as the options of
+   * [browserType.launch([options])](https://playwright.dev/docs/api/class-browsertype#browser-type-launch). Only
+   * applies when the server launches a browser for each connection. The server ignores the options that it does not
+   * allow.
+   */
+  launchOptions?: {
+    /**
+     * Additional arguments to pass to the browser instance.
+     */
+    args?: Array<string>;
+
+    /**
+     * If specified, artifacts (traces, videos, downloads, HAR files, etc.) are saved into this directory.
+     */
+    artifactsDir?: string;
+
+    /**
+     * Browser distribution channel.
+     */
+    channel?: string;
+
+    /**
+     * Enable Chromium sandboxing. Defaults to `false`.
+     */
+    chromiumSandbox?: boolean;
+
+    /**
+     * If specified, accepted downloads are downloaded into this directory.
+     */
+    downloadsPath?: string;
+
+    /**
+     * Path to a browser executable to run instead of the bundled one.
+     */
+    executablePath?: string;
+
+    /**
+     * Firefox user preferences.
+     */
+    firefoxUserPrefs?: { [key: string]: string|number|boolean; };
+
+    /**
+     * Whether to run browser in headless mode. Defaults to `true`.
+     */
+    headless?: boolean;
+
+    /**
+     * If `true`, Playwright does not pass its own configurations args and only uses the ones from `args`. If an array is
+     * given, then filters out the given default arguments.
+     */
+    ignoreDefaultArgs?: boolean|Array<string>;
+
+    /**
+     * Network proxy settings.
+     */
+    proxy?: {
+      /**
+       * Proxy to be used for all requests. HTTP and SOCKS proxies are supported, for example `http://myproxy.com:3128` or
+       * `socks5://myproxy.com:3128`. Short form `myproxy.com:3128` is considered an HTTP proxy.
+       */
+      server: string;
+
+      /**
+       * Optional comma-separated domains to bypass proxy, for example `".com, chromium.org, .domain.com"`.
+       */
+      bypass?: string;
+
+      /**
+       * Optional username to use if HTTP proxy requires authentication.
+       */
+      username?: string;
+
+      /**
+       * Optional password to use if HTTP proxy requires authentication.
+       */
+      password?: string;
+    };
+
+    /**
+     * Slows down Playwright operations by the specified amount of milliseconds.
+     */
+    slowMo?: number;
+
+    /**
+     * Maximum time in milliseconds to wait for the browser instance to start. Defaults to `180000` (3 minutes).
+     */
+    timeout?: number;
+  };
 
   /**
    * Slows down Playwright operations by the specified amount of milliseconds. Useful so that you can see what is going
@@ -26419,6 +26808,47 @@ export interface BrowserContextOptions {
    * locale. Learn more about emulation in our [emulation guide](https://playwright.dev/docs/emulation#locale--timezone).
    */
   locale?: string;
+
+  /**
+   * Whether locators in this context find only [visible](https://playwright.dev/docs/actionability#visible) elements. Defaults to `false`.
+   *
+   * When enabled, Playwright applies two rules:
+   * 1. The element that a locator finds must be visible. Actions, assertions and queries behave as if
+   *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called at the end of
+   *    the locator chain.
+   * 1. [locator.first()](https://playwright.dev/docs/api/class-locator#locator-first),
+   *    [locator.last()](https://playwright.dev/docs/api/class-locator#locator-last) and
+   *    [locator.nth(index)](https://playwright.dev/docs/api/class-locator#locator-nth) select among visible
+   *    elements. They behave as if
+   *    [locator.visible()](https://playwright.dev/docs/api/class-locator#locator-visible) was called immediately
+   *    before them.
+   *
+   * ```js
+   * // <div hidden>One</div> <div>Two</div> <div>Three</div>
+   * await expect(page.locator('div')).toHaveCount(2);
+   * await expect(page.locator('div').first()).toHaveText('Two');
+   * await expect(page.locator('div').last()).toHaveText('Three');
+   * ```
+   *
+   * An explicit visibility filter always has priority. Playwright does not add its own filter in a position that
+   * already has one. For example, `page.locator('div').filter({ visible: false }).first()` finds the first hidden
+   * element.
+   *
+   * All other parts of the locator chain are not filtered. In `page.locator('section').getByRole('button')`, the button
+   * must be visible, but the section can be hidden by the [visibility](https://playwright.dev/docs/actionability#visible) rules, for example
+   * because it has zero size. The same applies to the inner locators of
+   * [locator.filter([options])](https://playwright.dev/docs/api/class-locator#locator-filter),
+   *
+   * [locator.and(locator)](https://playwright.dev/docs/api/class-locator#locator-and) and
+   * [locator.or(locator)](https://playwright.dev/docs/api/class-locator#locator-or): only the second rule applies to
+   * them.
+   *
+   * This option does not change the accessibility rules of
+   * [page.getByRole(role[, options])](https://playwright.dev/docs/api/class-page#page-get-by-role) or the behavior of
+   * selector-based methods such as
+   * [page.$(selector[, options])](https://playwright.dev/docs/api/class-page#page-query-selector).
+   */
+  locateOnlyVisible?: boolean;
 
   /**
    * Logger sink for Playwright logging.

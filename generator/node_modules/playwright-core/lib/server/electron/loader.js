@@ -18,6 +18,10 @@ var disabledFeatures = [
   "MediaRouter",
   // See https://github.com/microsoft/playwright/issues/28023
   "PaintHolding",
+  // Fullscreen should work with emulated focus, without bringing the page to front.
+  // See https://github.com/microsoft/playwright/issues/44288
+  // See https://issues.chromium.org/issues/589825018
+  "SuppressFullscreenFromUnfocusedView",
   // See https://github.com/microsoft/playwright/issues/32230
   "ThirdPartyStoragePartitioning",
   // Chromium 155 aborts preflighted cross-origin redirects with net::ERR_ABORTED while
@@ -75,6 +79,9 @@ var chromiumSwitches = (options) => [
   // Prevents Edge-specific updater from being launched when Edge is launched on mac.
   "--force-color-profile=srgb",
   "--metrics-recording-only",
+  // Skip the on-device model performance benchmark, as Chrome for Testing does.
+  // See https://github.com/microsoft/playwright/issues/43992
+  "--optimization-guide-performance-class=8",
   "--no-first-run",
   "--password-store=basic",
   "--use-mock-keychain",

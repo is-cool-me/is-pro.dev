@@ -28,9 +28,8 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var extension_exports = {};
 __export(extension_exports, {
-  findPlaywrightExtensionProfile: () => findPlaywrightExtensionProfile,
   isExtensionInstalledInProfile: () => isExtensionInstalledInProfile,
-  isPlaywrightExtensionInstalled: () => isPlaywrightExtensionInstalled,
+  listBrowserProfiles: () => listBrowserProfiles,
   playwrightExtensionId: () => playwrightExtensionId,
   playwrightExtensionInstallUrl: () => playwrightExtensionInstallUrl
 });
@@ -39,16 +38,6 @@ var import_fs = __toESM(require("fs"));
 var import_path = __toESM(require("path"));
 const playwrightExtensionId = "mmlmfjhmonkocbjadbfplnigmagldckm";
 const playwrightExtensionInstallUrl = `https://chromewebstore.google.com/detail/playwright-extension/${playwrightExtensionId}`;
-async function findPlaywrightExtensionProfile(userDataDir) {
-  const profiles = await listProfileDirectories(userDataDir);
-  const lastUsed = await readLastUsedProfile(userDataDir);
-  const ordered = lastUsed && profiles.includes(lastUsed) ? [lastUsed, ...profiles.filter((profile) => profile !== lastUsed)] : profiles;
-  for (const profile of ordered) {
-    if (await isExtensionInstalledInProfile(import_path.default.join(userDataDir, profile)))
-      return profile;
-  }
-  return void 0;
-}
 async function listProfileDirectories(userDataDir) {
   let entries;
   try {
@@ -63,17 +52,35 @@ async function listProfileDirectories(userDataDir) {
 function profileRank(profile) {
   return profile === "Default" ? -1 : parseInt(profile.slice("Profile ".length), 10);
 }
-async function readLastUsedProfile(userDataDir) {
+async function readLocalStateProfile(userDataDir) {
   try {
     const localState = JSON.parse(await import_fs.default.promises.readFile(import_path.default.join(userDataDir, "Local State"), "utf-8"));
-    const lastUsed = localState?.profile?.last_used;
-    return typeof lastUsed === "string" ? lastUsed : void 0;
+    return localState?.profile;
   } catch {
     return void 0;
   }
 }
-async function isPlaywrightExtensionInstalled(userDataDir) {
-  return await findPlaywrightExtensionProfile(userDataDir) !== void 0;
+async function listBrowserProfiles(userDataDir) {
+  const [dirNames, localStateProfile] = await Promise.all([
+    listProfileDirectories(userDataDir),
+    readLocalStateProfile(userDataDir)
+  ]);
+  return await Promise.all(dirNames.map(async (dirName) => ({
+    dirName,
+    name: profileDisplayName(localStateProfile?.info_cache?.[dirName]) ?? dirName,
+    extensionInstalled: await isExtensionInstalledInProfile(import_path.default.join(userDataDir, dirName))
+  })));
+}
+function profileDisplayName(info) {
+  const name = nonEmptyString(info?.name);
+  const email = nonEmptyString(info?.user_name);
+  if (!email)
+    return name;
+  const accountName = nonEmptyString(info?.gaia_name) ?? name;
+  return accountName ? `${accountName} (${email})` : email;
+}
+function nonEmptyString(value) {
+  return typeof value === "string" && value ? value : void 0;
 }
 async function isExtensionInstalledInProfile(profileDir) {
   if (await pathExists(import_path.default.join(profileDir, "Extensions", playwrightExtensionId)))
@@ -104,9 +111,8 @@ async function pathExists(p) {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
-  findPlaywrightExtensionProfile,
   isExtensionInstalledInProfile,
-  isPlaywrightExtensionInstalled,
+  listBrowserProfiles,
   playwrightExtensionId,
   playwrightExtensionInstallUrl
 });

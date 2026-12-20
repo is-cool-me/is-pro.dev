@@ -29343,7 +29343,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "webkit"
       },
       "Galaxy S5": {
-        userAgent: "Mozilla/5.0 (Linux; Android 5.0; SM-G900P Build/LRX21T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 5.0; SM-G900P Build/LRX21T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 360,
           height: 640
@@ -29354,7 +29354,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S5 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 5.0; SM-G900P Build/LRX21T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 5.0; SM-G900P Build/LRX21T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 640,
           height: 360
@@ -29365,7 +29365,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S8": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.0; SM-G950U Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.0; SM-G950U Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 360,
           height: 740
@@ -29376,7 +29376,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S8 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.0; SM-G950U Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.0; SM-G950U Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 740,
           height: 360
@@ -29387,7 +29387,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S9+": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; SM-G965U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; SM-G965U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 320,
           height: 658
@@ -29398,7 +29398,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S9+ landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; SM-G965U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; SM-G965U Build/R16NW) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 658,
           height: 320
@@ -29409,7 +29409,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S24": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-S921U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-S921U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 360,
           height: 780
@@ -29420,7 +29420,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy S24 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-S921U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-S921U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 780,
           height: 360
@@ -29431,7 +29431,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy A55": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 480,
           height: 1040
@@ -29442,7 +29442,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy A55 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-A556B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 1040,
           height: 480
@@ -29453,7 +29453,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Tab S4": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 712,
           height: 1138
@@ -29464,7 +29464,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Tab S4 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.1.0; SM-T837A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 1138,
           height: 712
@@ -29475,7 +29475,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Tab S9": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 640,
           height: 1024
@@ -29486,7 +29486,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Tab S9 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 1024,
           height: 640
@@ -29497,7 +29497,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 6": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 928,
           height: 1080
@@ -29512,7 +29512,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 6 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 1080,
           height: 928
@@ -29527,7 +29527,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 6 Cover": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 484,
           height: 1188
@@ -29542,7 +29542,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 6 Cover landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F956U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 1188,
           height: 484
@@ -29557,7 +29557,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 7": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 984,
           height: 1092
@@ -29572,7 +29572,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 7 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 1092,
           height: 984
@@ -29587,7 +29587,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 7 Cover": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 840
@@ -29602,7 +29602,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Fold 7 Cover landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F966U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 840,
           height: 360
@@ -29617,7 +29617,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 6": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 880
@@ -29632,7 +29632,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 6 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 880,
           height: 360
@@ -29647,7 +29647,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 6 Cover": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 374
@@ -29662,7 +29662,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 6 Cover landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F741U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 374,
           height: 360
@@ -29677,7 +29677,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 7": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 840
@@ -29692,7 +29692,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 7 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 840,
           height: 360
@@ -29707,7 +29707,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 7 Cover": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 474,
           height: 524
@@ -29722,7 +29722,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Galaxy Z Flip 7 Cover landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; SM-F761U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 524,
           height: 474
@@ -30981,7 +30981,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "webkit"
       },
       "LG Optimus L70": {
-        userAgent: "Mozilla/5.0 (Linux; U; Android 4.4.2; en-us; LGMS323 Build/KOT49I.MS32310c) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; U; Android 4.4.2; en-us; LGMS323 Build/KOT49I.MS32310c) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 384,
           height: 640
@@ -30992,7 +30992,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "LG Optimus L70 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; U; Android 4.4.2; en-us; LGMS323 Build/KOT49I.MS32310c) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; U; Android 4.4.2; en-us; LGMS323 Build/KOT49I.MS32310c) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 640,
           height: 384
@@ -31003,7 +31003,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Microsoft Lumia 550": {
-        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 550) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36 Edge/14.14263",
+        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 550) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36 Edge/14.14263",
         viewport: {
           width: 360,
           height: 640
@@ -31014,7 +31014,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Microsoft Lumia 550 landscape": {
-        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 550) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36 Edge/14.14263",
+        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 550) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36 Edge/14.14263",
         viewport: {
           width: 640,
           height: 360
@@ -31025,7 +31025,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Microsoft Lumia 950": {
-        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36 Edge/14.14263",
+        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36 Edge/14.14263",
         viewport: {
           width: 360,
           height: 640
@@ -31036,7 +31036,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Microsoft Lumia 950 landscape": {
-        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36 Edge/14.14263",
+        userAgent: "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; Microsoft; Lumia 950) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36 Edge/14.14263",
         viewport: {
           width: 640,
           height: 360
@@ -31047,7 +31047,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 10": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 10 Build/MOB31T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 10 Build/MOB31T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 800,
           height: 1280
@@ -31058,7 +31058,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 10 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 10 Build/MOB31T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 10 Build/MOB31T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 1280,
           height: 800
@@ -31069,7 +31069,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 4": {
-        userAgent: "Mozilla/5.0 (Linux; Android 4.4.2; Nexus 4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 4.4.2; Nexus 4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 384,
           height: 640
@@ -31080,7 +31080,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 4 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 4.4.2; Nexus 4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 4.4.2; Nexus 4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 640,
           height: 384
@@ -31091,7 +31091,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 5": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 360,
           height: 640
@@ -31102,7 +31102,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 5 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 640,
           height: 360
@@ -31113,7 +31113,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 5X": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 5X Build/OPR4.170623.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 5X Build/OPR4.170623.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 412,
           height: 732
@@ -31124,7 +31124,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 5X landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 5X Build/OPR4.170623.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 5X Build/OPR4.170623.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 732,
           height: 412
@@ -31135,7 +31135,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 6": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.1.1; Nexus 6 Build/N6F26U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.1.1; Nexus 6 Build/N6F26U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 412,
           height: 732
@@ -31146,7 +31146,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 6 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.1.1; Nexus 6 Build/N6F26U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.1.1; Nexus 6 Build/N6F26U) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 732,
           height: 412
@@ -31157,7 +31157,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 6P": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 6P Build/OPP3.170518.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 6P Build/OPP3.170518.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 412,
           height: 732
@@ -31168,7 +31168,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 6P landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 6P Build/OPP3.170518.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Nexus 6P Build/OPP3.170518.006) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 732,
           height: 412
@@ -31179,7 +31179,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 7": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 7 Build/MOB30X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 7 Build/MOB30X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 600,
           height: 960
@@ -31190,7 +31190,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Nexus 7 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 7 Build/MOB30X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 7 Build/MOB30X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         viewport: {
           width: 960,
           height: 600
@@ -31245,7 +31245,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "webkit"
       },
       "Pixel 2": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 411,
           height: 731
@@ -31256,7 +31256,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 2 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 731,
           height: 411
@@ -31267,7 +31267,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 2 XL": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 411,
           height: 823
@@ -31278,7 +31278,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 2 XL landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 8.0.0; Pixel 2 XL Build/OPD1.170816.004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 823,
           height: 411
@@ -31289,7 +31289,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 3": {
-        userAgent: "Mozilla/5.0 (Linux; Android 9; Pixel 3 Build/PQ1A.181105.017.A1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 9; Pixel 3 Build/PQ1A.181105.017.A1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 393,
           height: 786
@@ -31300,7 +31300,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 3 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 9; Pixel 3 Build/PQ1A.181105.017.A1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 9; Pixel 3 Build/PQ1A.181105.017.A1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 786,
           height: 393
@@ -31311,7 +31311,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 4": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; Pixel 4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; Pixel 4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 353,
           height: 745
@@ -31322,7 +31322,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 4 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 10; Pixel 4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 10; Pixel 4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 745,
           height: 353
@@ -31333,7 +31333,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 4a (5G)": {
-        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 4a (5G)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 4a (5G)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 892
@@ -31348,7 +31348,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 4a (5G) landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 4a (5G)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 4a (5G)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           height: 892,
           width: 412
@@ -31363,7 +31363,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 5": {
-        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 393,
           height: 851
@@ -31378,7 +31378,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 5 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 851,
           height: 393
@@ -31393,7 +31393,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31408,7 +31408,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31423,7 +31423,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6 Pro": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 892
@@ -31438,7 +31438,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6 Pro landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 892,
           height: 412
@@ -31453,7 +31453,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6a": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31468,7 +31468,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 6a landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 12; Pixel 6a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31483,7 +31483,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31498,7 +31498,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31513,7 +31513,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7 Pro": {
-        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 892
@@ -31528,7 +31528,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7 Pro landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 892,
           height: 412
@@ -31543,7 +31543,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7a": {
-        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31558,7 +31558,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 7a landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 13; Pixel 7a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31573,7 +31573,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31588,7 +31588,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31603,7 +31603,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8 Pro": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 448,
           height: 997
@@ -31618,7 +31618,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8 Pro landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 997,
           height: 448
@@ -31633,7 +31633,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8a": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 412,
           height: 915
@@ -31648,7 +31648,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 8a landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8a) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 915,
           height: 412
@@ -31663,7 +31663,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 808
@@ -31678,7 +31678,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 808,
           height: 360
@@ -31693,7 +31693,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9 Pro": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 427,
           height: 952
@@ -31708,7 +31708,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9 Pro landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 952,
           height: 427
@@ -31723,7 +31723,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9 Pro XL": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 448,
           height: 997
@@ -31738,7 +31738,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 9 Pro XL landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 9 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 997,
           height: 448
@@ -31753,7 +31753,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 360,
           height: 808
@@ -31768,7 +31768,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 808,
           height: 360
@@ -31783,7 +31783,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10 Pro": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 427,
           height: 952
@@ -31798,7 +31798,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10 Pro landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 952,
           height: 427
@@ -31813,7 +31813,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10 Pro XL": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 448,
           height: 997
@@ -31828,7 +31828,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Pixel 10 Pro XL landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 16; Pixel 10 Pro XL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         screen: {
           width: 997,
           height: 448
@@ -31843,7 +31843,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Moto G4": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.0; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.0; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 360,
           height: 640
@@ -31854,7 +31854,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Moto G4 landscape": {
-        userAgent: "Mozilla/5.0 (Linux; Android 7.0; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Mobile Safari/537.36",
+        userAgent: "Mozilla/5.0 (Linux; Android 7.0; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Mobile Safari/537.36",
         viewport: {
           width: 640,
           height: 360
@@ -31865,7 +31865,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Desktop Chrome HiDPI": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         screen: {
           width: 1792,
           height: 1120
@@ -31880,7 +31880,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Desktop Edge HiDPI": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36 Edg/161.0.8219.4",
         screen: {
           width: 1792,
           height: 1120
@@ -31895,7 +31895,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Desktop Firefox HiDPI": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0.1) Gecko/20100101 Firefox/162.0.1",
         screen: {
           width: 1792,
           height: 1120
@@ -31925,7 +31925,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "webkit"
       },
       "Desktop Chrome": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
         screen: {
           width: 1920,
           height: 1080
@@ -31940,7 +31940,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Desktop Edge": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36 Edg/160.0.8195.19",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36 Edg/161.0.8219.4",
         screen: {
           width: 1920,
           height: 1080
@@ -31955,7 +31955,7 @@ var init_deviceDescriptorsSource = __esm({
         defaultBrowserType: "chromium"
       },
       "Desktop Firefox": {
-        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0.1) Gecko/20100101 Firefox/162.0.1",
         screen: {
           width: 1920,
           height: 1080
@@ -48391,9 +48391,7 @@ var init_ffBrowser = __esm({
             browserContextId,
             downloadOptions: {
               behavior: this._options.acceptDownloads === "accept" ? "saveToDisk" : "cancel",
-              downloadsDir: this._browser.options.downloadsPath,
-              // TODO(time:12/2026): remove.
-              legacyInterceptor: !!process.env.PLAYWRIGHT_FIREFOX_LEGACY_DOWNLOADS
+              downloadsDir: this._browser.options.downloadsPath
             }
           }));
         }
@@ -48408,8 +48406,6 @@ var init_ffBrowser = __esm({
           promises2.push(this._browser.session.send("Browser.setIgnoreHTTPSErrors", { browserContextId, ignoreHTTPSErrors: true }));
         if (this._options.javaScriptEnabled === false)
           promises2.push(this._browser.session.send("Browser.setJavaScriptDisabled", { browserContextId, javaScriptDisabled: true }));
-        if (process.env.PLAYWRIGHT_FIREFOX_UTILITY_PRINCIPAL)
-          promises2.push(this._browser.session.send("Browser.setIsolatedWorldExtendedPrincipal", { browserContextId, extendedPrincipal: true }));
         if (this._options.locale)
           promises2.push(this._browser.session.send("Browser.setLocaleOverride", { browserContextId, locale: this._options.locale }));
         if (this._options.timezoneId)
@@ -48645,6 +48641,10 @@ Workaround: Set the HOME=/root environment variable${process.env.GITHUB_ACTION ?
           throw new Error(`Cannot launch Firefox with relative home directory. Did you set ${import_os14.default.platform() === "win32" ? "USERPROFILE" : "HOME"} to a relative path?`);
         env = {
           "MOZ_DISABLE_SAFE_MODE_KEY": "1",
+          // Turn off Remote Settings: no polling, no sync, no startup bundle, no sync attachments.
+          // See https://github.com/microsoft/playwright/issues/29601.
+          "MOZ_REMOTE_SETTINGS_DISABLED": "1",
+          "MOZ_REMOTE_SETTINGS_DEVTOOLS": "1",
           ...env
         };
         if (import_os14.default.platform() === "linux") {

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <title>Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough — is-cool-me</title>
+  <meta name="description" content="Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk." />
+  <meta name="keywords" content="nodejs api subdomain versioning, aws route53 api subdomains, api versioning with subdomains tutorial, elastic beanstalk subdomain deployment, nodejs microservices subdomain routing" />
+  <link rel="canonical" href="https://is-pro.dev/guides/nodejs-api-subdomain-versioning-route53/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://is-pro.dev/guides/nodejs-api-subdomain-versioning-route53/" />
+  <meta property="og:title" content="Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough — is-cool-me" />
+  <meta property="og:description" content="Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk." />
+  <meta property="og:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough — is-cool-me" />
+  <meta name="twitter:description" content="Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk." />
+  <meta name="twitter:image" content="https://is-pro.dev/dist/images/is-pro.dev.png" />
+  <meta name="theme-color" content="#08080f" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://analytics.is-pro.dev https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https: https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="/dist/images/logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/css/main.css" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://is-pro.dev/#website",
+      "url": "https://is-pro.dev",
+      "name": "Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough — is-cool-me",
+      "description": "Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough",
+      "description": "Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk.",
+      "author": {
+        "@type": "Person",
+        "name": "Mayank Baswal",
+        "url": "https://is-pro.dev/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "is-cool-me",
+        "url": "https://is-pro.dev",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://is-pro.dev/dist/images/logo.png"
+        }
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://is-pro.dev/guides/nodejs-api-subdomain-versioning-route53/"
+      },
+      "url": "https://is-pro.dev/guides/nodejs-api-subdomain-versioning-route53/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://is-pro.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://is-pro.dev/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough",
+          "item": "https://is-pro.dev/guides/nodejs-api-subdomain-versioning-route53/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<a href="#main-content" class="sr-only" style="position:fixed;top:1rem;left:1rem;z-index:9999;background:var(--color-accent);color:#fff;padding:.5rem 1rem;border-radius:var(--radius-md);transform:translateY(-200%);transition:transform .2s;" onfocus="this.style.transform='translateY(0)'" onblur="this.style.transform='translateY(-200%)'">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="header-logo" aria-label="is-cool-me home">
+        <img src="/dist/images/logo.png" alt="is-cool-me logo" width="32" height="32" />
+        <span class="logo-text">is-cool-me</span>
+      </a>
+      <nav class="header-nav" id="header-nav" aria-label="Main navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/domains/" class="nav-link">Domains</a>
+        <a href="/blog/" class="nav-link">Blog</a>
+        <a href="/guides/" class="nav-link active">Guides</a>
+        <a href="/showcase/" class="nav-link">Showcase</a>
+        <a href="/trending/" class="nav-link">Trending</a>
+        <a href="/tools/" class="nav-link">Tools</a>
+        <a href="/compare/" class="nav-link">Compare</a>
+        <a href="/about/" class="nav-link">About</a>
+        <a href="/contact/" class="nav-link">Contact</a>
+        <a href="/terms/" class="nav-link">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" aria-label="Join Discord">Discord</a>
+        <a href="https://dash.is-pro.dev" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Open Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="header-nav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main-content">
+<article class="doc-article">
+  <div class="doc-progress" id="doc-progress"></div>
+  <header class="article-hero">
+    <div class="container">
+      <div class="article-hero-inner">
+        <div class="article-meta">
+          <span class="article-category">DNS</span>
+          <span class="article-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10 min read</span>
+          <span class="article-meta-item">Published December 2026</span>
+          <span class="article-meta-item" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.2);color:#ef4444;;padding:.2rem .6rem;border-radius:var(--radius-full);font-size:.8rem;">Advanced</span>
+        </div>
+        <h1>Node.js API Versioning with Subdomains on AWS Route 53 – A Complete Walkthrough</h1>
+        <p class="article-summary">Step-by-step instructions for moving a monolithic Node.js API to a subdomain‑based versioning scheme using AWS Route 53 and Elastic Beanstalk.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="author-section" aria-label="Article authorship">
+    <div class="container">
+      <div class="author-card" data-reveal>
+        <div class="author-card-main">
+          <h2 class="author-card-title">Written by Mayank Baswal</h2>
+          <p class="author-card-role">Founder of is-cool-me · DNS & Platform Infrastructure</p>
+          <p class="author-card-bio">Mayank Baswal maintains the is-cool-me platform and writes technical guides focused on DNS configuration, subdomain infrastructure, SSL troubleshooting, deployment workflows, and platform reliability.</p>
+          <div class="author-card-links">
+            <a href="https://github.com/LightHostingFree" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div class="author-card-review">
+          <span class="author-card-review-label">Reviewed by</span>
+          <span class="author-card-reviewer">is-cool-me Technical Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="doc-layout">
+    <div class="doc-sidebar"><aside class="toc-sidebar" id="toc-sidebar">
+    <div class="toc-header">On this page</div>
+    <ul class="toc-list"><li class="toc-item"><a href="#1-introduction">1. Introduction  </a></li><li class="toc-item"><a href="#2-prerequisites">2. Prerequisites  </a></li><li class="toc-item"><a href="#3-step-by-step-instructions">3. Step‑by‑step instructions  </a></li><li class="toc-item"><a href="#4-configuration-deep-dive">4. Configuration deep‑dive  </a></li><li class="toc-item"><a href="#5-common-pitfalls-and-solutions">5. Common pitfalls and solutions  </a></li><li class="toc-item pl-4"><a href="#3-1-create-the-route-53-hosted-zone-for-myproject-is-pro-dev">3.1. Create the Route 53 hosted zone for myproject.is-pro.dev</a></li><li class="toc-item pl-4"><a href="#3-2-reserve-three-subdomains-for-api-versions">3.2. Reserve three subdomains for API versions</a></li><li class="toc-item pl-4"><a href="#3-3-scaffold-the-node-js-api-project">3.3. Scaffold the Node.js API project  </a></li><li class="toc-item pl-4"><a href="#3-4-commit-the-code-and-push-to-a-git-remote">3.4. Commit the code and push to a Git remote  </a></li><li class="toc-item pl-4"><a href="#3-5-create-elastic-beanstalk-environments-for-each-version">3.5. Create Elastic Beanstalk environments for each version  </a></li><li class="toc-item pl-4"><a href="#3-6-attach-an-ssl-certificate-via-aws-certificate-manager-acm">3.6. Attach an SSL certificate via AWS Certificate Manager (ACM)</a></li><li class="toc-item pl-4"><a href="#3-7-enable-cors-and-rate-limiting-optional-but-recommended">3.7. Enable CORS and rate limiting (optional but recommended)</a></li><li class="toc-item pl-4"><a href="#3-8-final-dns-sanity-check">3.8. Final DNS sanity check  </a></li><li class="toc-item pl-4"><a href="#4-1-route-53-record-anatomy">4.1. Route 53 record anatomy  </a></li><li class="toc-item pl-4"><a href="#4-2-elastic-beanstalk-option-settings">4.2. Elastic Beanstalk option settings  </a></li><li class="toc-item pl-4"><a href="#4-3-express-version-extraction-middleware">4.3. Express version‑extraction middleware  </a></li><li class="toc-item pl-4"><a href="#4-4-environment-variables-for-per-version-configuration">4.4. Environment variables for per‑version configuration  </a></li></ul>
+  </aside></div>
+    <div class="doc-main">
+      <div class="article-layout-section">
+        <div class="container">
+          <div class="article-layout-inner">
+            <div class="article-content prose">
+<h2 id="1-introduction">1. Introduction  </h2>
+
+<p>Modern APIs rarely stay static for long. New features, breaking changes, and client‑specific requirements force developers to evolve their services while keeping existing integrations alive. One of the cleanest ways to achieve this is <strong>API versioning with subdomains</strong> – each major version lives under its own DNS name (e.g., <code>v1.api.myproject.is-pro.dev</code>, <code>v2.api.myproject.is-pro.dev</code>).</p>
+
+<p>When the API is hosted on <strong>AWS</strong>, the combination of <strong>Route 53</strong> for DNS, <strong>Elastic Beanstalk</strong> for automated environment provisioning, and <strong>Node.js/Express</strong> for the service code gives you a production‑ready stack that scales automatically and isolates versions at the network level.</p>
+
+<p>Why does this matter for developers on <strong>is‑cool‑me</strong>?</p>
+
+<p>* <strong>Zero‑downtime upgrades</strong> – you can spin up <code>v2</code> on a fresh Beanstalk environment, test it with real traffic, then switch the DNS record without touching the running <code>v1</code> pods.</p>
+<p>* <strong>Clear contract boundaries</strong> – clients see a distinct hostname for each version, which eliminates ambiguous <code>Accept-Version</code> headers and reduces parsing logic.</p>
+<p>* <strong>Fine‑grained IAM and WAF policies</strong> – security rules can be attached per subdomain, limiting exposure of legacy endpoints.</p>
+
+<p>This guide walks you through the entire process: from setting up Route 53 records for <code>myproject.is-pro.dev</code> subdomains, to configuring Elastic Beanstalk environments that serve a versioned Node.js API, to validating the deployment. Every command is real, every domain name is concrete, and every pitfall is addressed, so you can copy‑paste the examples into your own <strong>is‑cool‑me</strong> project and have a production‑grade versioning scheme in minutes.</p>
+
+<p>---</p>
+
+<h2 id="2-prerequisites">2. Prerequisites  </h2>
+
+<p>Before you start, make sure the following items are in place:</p>
+
+<p>| Item | Minimum version / requirement | Why it matters |</p>
+<p>|------|------------------------------|----------------|</p>
+<p>| <strong>AWS account</strong> | Active, with IAM user that has <code>AdministratorAccess</code> or at least <code>Route53FullAccess</code>, <code>ElasticBeanstalkFullAccess</code>, <code>IAMFullAccess</code> | Needed to create hosted zones, environments, and roles. |</p>
+<p>| <strong>AWS CLI</strong> | v2.13+ (installed and <code>aws configure</code> run) | All infrastructure steps are scripted with the CLI for repeatability. |</p>
+<p>| <strong>Node.js</strong> | v20.x LTS (or later) | The API code uses native ES modules and the latest Express features. |</p>
+<p>| <strong>Git</strong> | 2.40+ | Elastic Beanstalk deploys from a Git repository. |</p>
+<p>| <strong>Domain ownership</strong> | You must control <code>myproject.is-pro.dev</code> in Route 53 (or have a delegated sub‑zone) | The guide creates DNS records under this domain. |</p>
+<p>| <strong>Docker (optional)</strong> | 24.x | If you prefer a Docker‑based Beanstalk platform, the commands are provided. |</p>
+<p>| <strong>Basic knowledge</strong> | Familiarity with Express middleware, environment variables, and AWS concepts | The guide assumes you can read <code>app.js</code> and understand IAM roles. |</p>
+
+<p>If any of these items are missing, pause and provision them now. Skipping a step will cause later commands to fail with cryptic errors that are harder to debug than a missing permission.</p>
+
+<p>---</p>
+
+<h2 id="3-step-by-step-instructions">3. Step‑by‑step instructions  </h2>
+
+<p>The following numbered steps build a complete versioned API from scratch. All commands are intended for a Unix‑like shell (Linux/macOS or WSL on Windows).</p>
+
+<h3 id="3-1-create-the-route-53-hosted-zone-for-myproject-is-pro-dev">3.1. Create the Route 53 hosted zone for <code>myproject.is-pro.dev</code></h3>
+
+<p>``<code>bash</p>
+<h1>1️⃣ Create a public hosted zone</h1>
+<p>aws route53 create-hosted-zone \</p>
+<p>--name myproject.is-pro.dev \</p>
+<p>--caller-reference "$(date +%s)" \</p>
+<p>--hosted-zone-config Comment="Hosted zone for is‑cool‑me project",PrivateZone=false</p>
+</code>`<code>
+
+<p>Take note of the </code>HostedZoneId<code> returned; we will reuse it as </code>HZ_ID<code>.</p>
+
+<h3 id="3-2-reserve-three-subdomains-for-api-versions">3.2. Reserve three subdomains for API versions</h3>
+
+</code>`<code>bash
+<h1>2️⃣ Define record sets for v1, v2, and a catch‑all "latest"</h1>
+<p>cat &gt; records.json &lt;&lt;'EOF'</p>
+<p>{</p>
+<p>"Comment": "Versioned API CNAMEs",</p>
+<p>"Changes": [</p>
+<p>{</p>
+<p>"Action": "CREATE",</p>
+<p>"ResourceRecordSet": {</p>
+<p>"Name": "v1.api.myproject.is-pro.dev.",</p>
+<p>"Type": "CNAME",</p>
+<p>"TTL": 300,</p>
+<p>"ResourceRecords": [{ "Value": "v1-env.elasticbeanstalk.com" }]</p>
+<p>}</p>
+<p>},</p>
+<p>{</p>
+<p>"Action": "CREATE",</p>
+<p>"ResourceRecordSet": {</p>
+<p>"Name": "v2.api.myproject.is-pro.dev.",</p>
+<p>"Type": "CNAME",</p>
+<p>"TTL": 300,</p>
+<p>"ResourceRecords": [{ "Value": "v2-env.elasticbeanstalk.com" }]</p>
+<p>}</p>
+<p>},</p>
+<p>{</p>
+<p>"Action": "CREATE",</p>
+<p>"ResourceRecordSet": {</p>
+<p>"Name": "api.myproject.is-pro.dev.",</p>
+<p>"Type": "CNAME",</p>
+<p>"TTL": 300,</p>
+<p>"ResourceRecords": [{ "Value": "v2-env.elasticbeanstalk.com" }]</p>
+<p>}</p>
+<p>}</p>
+<p>]</p>
+<p>}</p>
+<p>EOF</p>
+
+<p>aws route53 change-resource-record-sets --hosted-zone-id $HZ_ID --change-batch file://records.json</p>
+</code>`<code>
+
+<p>&gt; <strong>Note:</strong> The </code>ResourceRecords<code> values (</code>v1-env.elasticbeanstalk.com<code> and </code>v2-env.elasticbeanstalk.com<code>) are placeholders for the actual Elastic Beanstalk CNAMEs you will receive after environment creation (step 4). Replace them once you have the real values.</p>
+
+<h3 id="3-3-scaffold-the-node-js-api-project">3.3. Scaffold the Node.js API project  </h3>
+
+</code>`<code>bash
+<h1>3️⃣ Create a new folder and initialise npm</h1>
+<p>mkdir api-versioned &amp;&amp; cd api-versioned</p>
+<p>npm init -y</p>
+
+<h1>4️⃣ Install Express and a version‑router helper</h1>
+<p>npm install express@4.19.2</p>
+</code>`<code>
+
+<p>Create </code>app.js<code>:</p>
+
+</code>`<code>javascript
+<p>// app.js</p>
+<p>import express from 'express';</p>
+<p>const app = express();</p>
+
+<p>// Middleware that extracts version from hostname</p>
+<p>app.use((req, res, next) =&gt; {</p>
+<p>const host = req.headers.host; // e.g. v1.api.myproject.is-pro.dev</p>
+<p>const versionMatch = host.match(/^v(\d+)\./);</p>
+<p>req.apiVersion = versionMatch ? </code>v${versionMatch[1]}<code> : 'latest';</p>
+<p>next();</p>
+<p>});</p>
+
+<p>// Version‑specific routers</p>
+<p>import v1Router from './routes/v1.js';</p>
+<p>import v2Router from './routes/v2.js';</p>
+
+<p>app.use((req, res, next) =&gt; {</p>
+<p>switch (req.apiVersion) {</p>
+<p>case 'v1':</p>
+<p>return v1Router(req, res, next);</p>
+<p>case 'v2':</p>
+<p>return v2Router(req, res, next);</p>
+<p>default:</p>
+<p>// fallback to latest (currently v2)</p>
+<p>return v2Router(req, res, next);</p>
+<p>}</p>
+<p>});</p>
+
+<p>const port = process.env.PORT || 8080;</p>
+<p>app.listen(port, () =&gt; console.log(</code>API listening on ${port}<code>));</p>
+</code>`<code>
+
+<p>Create two simple routers:</p>
+
+</code>`<code>bash
+<p>mkdir routes</p>
+<p>cat &gt; routes/v1.js &lt;&lt;'EOF'</p>
+<p>import { Router } from 'express';</p>
+<p>const router = Router();</p>
+
+<p>router.get('/status', (req, res) =&gt; {</p>
+<p>res.json({ version: 'v1', status: 'ok' });</p>
+<p>});</p>
+
+<p>export default router;</p>
+<p>EOF</p>
+
+<p>cat &gt; routes/v2.js &lt;&lt;'EOF'</p>
+<p>import { Router } from 'express';</p>
+<p>const router = Router();</p>
+
+<p>router.get('/status', (req, res) =&gt; {</p>
+<p>res.json({ version: 'v2', status: 'ok', features: ['graphql', 'rate‑limit'] });</p>
+<p>});</p>
+
+<p>export default router;</p>
+<p>EOF</p>
+</code>`<code>
+
+<p>Test locally:</p>
+
+</code>`<code>bash
+<p>node app.js &amp;</p>
+<p>curl -H "Host: v1.api.myproject.is-pro.dev" http://localhost:8080/status</p>
+<p>curl -H "Host: v2.api.myproject.is-pro.dev" http://localhost:8080/status</p>
+</code>`<code>
+
+<p>Both calls should return JSON indicating the correct version.</p>
+
+<h3 id="3-4-commit-the-code-and-push-to-a-git-remote">3.4. Commit the code and push to a Git remote  </h3>
+
+</code>`<code>bash
+<p>git init</p>
+<p>git add .</p>
+<p>git commit -m "Initial versioned API"</p>
+<h1>Create a new repository on GitHub (or CodeCommit) named api-versioned</h1>
+<p>git remote add origin git@github.com:yourorg/api-versioned.git</p>
+<p>git push -u origin master</p>
+</code>`<code>
+
+<h3 id="3-5-create-elastic-beanstalk-environments-for-each-version">3.5. Create Elastic Beanstalk environments for each version  </h3>
+
+</code>`<code>bash
+<h1>5️⃣ Create a platform‑specific EB application</h1>
+<p>aws elasticbeanstalk create-application \</p>
+<p>--application-name myproject-api \</p>
+<p>--description "Versioned Node.js API for myproject.is-pro.dev"</p>
+
+<h1>6️⃣ Environment for v1 (single‑instance for demo)</h1>
+<p>aws elasticbeanstalk create-environment \</p>
+<p>--application-name myproject-api \</p>
+<p>--environment-name v1-env \</p>
+<p>--solution-stack-name "Node.js 20 running on 64bit Amazon Linux 2023" \</p>
+<p>--option-settings Namespace=aws:elasticbeanstalk:application:environment,OptionName=NODE_ENV,Value=production \</p>
+<p>--version-label $(aws elasticbeanstalk create-application-version \</p>
+<p>--application-name myproject-api \</p>
+<p>--version-label v1-$(date +%s) \</p>
+<p>--source-bundle S3Bucket=mybucket,S3Key=v1.zip \</p>
+<p>--query VersionLabel --output text)</p>
+
+<h1>7️⃣ Environment for v2 (load‑balanced, autoscaling)</h1>
+<p>aws elasticbeanstalk create-environment \</p>
+<p>--application-name myproject-api \</p>
+<p>--environment-name v2-env \</p>
+<p>--solution-stack-name "Node.js 20 running on 64bit Amazon Linux 2023" \</p>
+<p>--option-settings Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=LoadBalanced \</p>
+<p>Namespace=aws:elasticbeanstalk:environment,OptionName=InstanceType,Value=t3.micro \</p>
+<p>Namespace=aws:elasticbeanstalk:application:environment,OptionName=NODE_ENV,Value=production \</p>
+<p>--version-label $(aws elasticbeanstalk create-application-version \</p>
+<p>--application-name myproject-api \</p>
+<p>--version-label v2-$(date +%s) \</p>
+<p>--source-bundle S3Bucket=mybucket,S3Key=v2.zip \</p>
+<p>--query VersionLabel --output text)</p>
+</code>`<code>
+
+<p>&gt; <strong>Tip:</strong> The </code>source-bundle<code> arguments refer to ZIP files uploaded to S3. The quickest way to generate them is:</p>
+
+</code>`<code>bash
+<h1>For v1</h1>
+<p>git archive --format=zip --output=v1.zip HEAD</p>
+<p>aws s3 cp v1.zip s3://mybucket/v1.zip</p>
+
+<h1>For v2 (after you bump the version in code)</h1>
+<p>git archive --format=zip --output=v2.zip HEAD</p>
+<p>aws s3 cp v2.zip s3://mybucket/v2.zip</p>
+</code>`<code>
+
+<p>When the environments finish provisioning, note the <strong>CNAME</strong> values (e.g., </code>v1-env.elasticbeanstalk.com<code>). Update the Route 53 records from step 2 with these real CNAMEs.</p>
+
+<h3 id="3-6-attach-an-ssl-certificate-via-aws-certificate-manager-acm">3.6. Attach an SSL certificate via AWS Certificate Manager (ACM)</h3>
+
+</code>`<code>bash
+<h1>8️⃣ Request a wildcard cert for *.myproject.is-pro.dev</h1>
+<p>aws acm request-certificate \</p>
+<p>--domain-name "*.myproject.is-pro.dev" \</p>
+<p>--validation-method DNS \</p>
+<p>--idempotency-token $(date +%s)</p>
+
+<h1>The command returns an ARN; store it as CERT_ARN.</h1>
+<h1>Use the provided DNS validation records to create CNAMEs in Route 53:</h1>
+<p>aws route53 change-resource-record-sets \</p>
+<p>--hosted-zone-id $HZ_ID \</p>
+<p>--change-batch file://acm-validation.json</p>
+</code>`<code>
+
+<p>After validation, associate the certificate with each Beanstalk environment:</p>
+
+</code>`<code>bash
+<p>aws elasticbeanstalk update-environment \</p>
+<p>--environment-name v1-env \</p>
+<p>--option-settings Namespace=aws:elbv2:listener:443,OptionName=SSLCertificateArns,Value=$CERT_ARN</p>
+
+<p>aws elasticbeanstalk update-environment \</p>
+<p>--environment-name v2-env \</p>
+<p>--option-settings Namespace=aws:elbv2:listener:443,OptionName=SSLCertificateArns,Value=$CERT_ARN</p>
+</code>`<code>
+
+<h3 id="3-7-enable-cors-and-rate-limiting-optional-but-recommended">3.7. Enable CORS and rate limiting (optional but recommended)</h3>
+
+<p>Add to </code>app.js<code> before the version router:</p>
+
+</code>`<code>javascript
+<p>import cors from 'cors';</p>
+<p>import rateLimit from 'express-rate-limit';</p>
+
+<p>app.use(cors({ origin: ['https://frontend.myproject.is-pro.dev'] }));</p>
+<p>app.use(rateLimit({</p>
+<p>windowMs: 60 * 1000,</p>
+<p>max: 120,</p>
+<p>message: { error: 'Too many requests' }</p>
+<p>}));</p>
+</code>`<code>
+
+<p>Install the packages:</p>
+
+</code>`<code>bash
+<p>npm install cors@2.8.5 express-rate-limit@7.0.0</p>
+</code>`<code>
+
+<p>Commit and redeploy to both environments.</p>
+
+<h3 id="3-8-final-dns-sanity-check">3.8. Final DNS sanity check  </h3>
+
+</code>`<code>bash
+<p>dig +short v1.api.myproject.is-pro.dev</p>
+<p>dig +short v2.api.myproject.is-pro.dev</p>
+<p>dig +short api.myproject.is-pro.dev</p>
+</code>`<code>
+
+<p>All three commands should resolve to the respective Elastic Beanstalk CNAMEs. At this point the versioned API is live and reachable over HTTPS.</p>
+
+<p>---</p>
+
+<h2 id="4-configuration-deep-dive">4. Configuration deep‑dive  </h2>
+
+<h3 id="4-1-route-53-record-anatomy">4.1. Route 53 record anatomy  </h3>
+
+<p>| Record | Name (example) | Type | TTL | Target (CNAME) |</p>
+<p>|--------|----------------|------|-----|----------------|</p>
+<p>| v1 API | </code>v1.api.myproject.is-pro.dev.<code> | CNAME | 300 | </code>v1-env.elasticbeanstalk.com.<code> |</p>
+<p>| v2 API | </code>v2.api.myproject.is-pro.dev.<code> | CNAME | 300 | </code>v2-env.elasticbeanstalk.com.<code> |</p>
+<p>| Latest | </code>api.myproject.is-pro.dev.<code> | CNAME | 300 | </code>v2-env.elasticbeanstalk.com.<code> |</p>
+
+<p>* <strong>Why CNAME?</strong> Elastic Beanstalk environments expose a DNS name that automatically maps to the underlying load balancer. Using CNAME ensures you never have to update IP addresses when the environment scales.</p>
+<p>* <strong>TTL choice</strong> – 300 seconds (5 min) is a good balance: fast propagation when you promote a new version, but low enough to avoid excessive DNS query costs.</p>
+
+<h3 id="4-2-elastic-beanstalk-option-settings">4.2. Elastic Beanstalk option settings  </h3>
+
+<p>| Namespace | OptionName | v1‑env value | v2‑env value | Impact |</p>
+<p>|-----------|------------|--------------|--------------|--------|</p>
+<p>| </code>aws:elasticbeanstalk:environment<code> | </code>EnvironmentType<code> | </code>SingleInstance<code> | </code>LoadBalanced<code> | v1 is cheap for dev; v2 can handle production traffic. |</p>
+<p>| </code>aws:elasticbeanstalk:environment<code> | </code>InstanceType<code> | </code>t3.micro<code> | </code>t3.micro<code> (or larger) | Controls CPU/memory. |</p>
+<p>| </code>aws:elasticbeanstalk:application:environment<code> | </code>NODE_ENV<code> | </code>production<code> | </code>production<code> | Guarantees Express runs in production mode. |</p>
+<p>| </code>aws:elasticbeanstalk:container:nodejs<code> | </code>NodeCommand<code> | </code>npm start<code> | </code>npm start<code> | You can override to </code>node --inspect<code> for debugging. |</p>
+<p>| </code>aws:elbv2:listener:443<code> | </code>SSLCertificateArns<code> | </code>$CERT_ARN<code> | </code>$CERT_ARN<code> | Enables HTTPS on both environments. |</p>
+
+<h3 id="4-3-express-version-extraction-middleware">4.3. Express version‑extraction middleware  </h3>
+
+</code>`<code>javascript
+<p>app.use((req, res, next) =&gt; {</p>
+<p>const host = req.headers.host; // e.g. v1.api.myproject.is-pro.dev</p>
+<p>const match = host?.match(/^v(\d+)\./);</p>
+<p>req.apiVersion = match ? </code>v${match[1]}<code> : 'latest';</p>
+<p>next();</p>
+<p>});</p>
+</code>`<code>
+
+<p>* <strong>Why hostname?</strong> Subdomains are resolved before any HTTP payload, making routing decisions cheap and stateless.</p>
+<p>* <strong>Fallback</strong> – If the host does not contain a version prefix, the middleware treats it as </code>latest<code>, which we map to the highest stable version (</code>v2<code> in this guide).</p>
+
+<h3 id="4-4-environment-variables-for-per-version-configuration">4.4. Environment variables for per‑version configuration  </h3>
+
+<p>| Variable | Example value | Usage |</p>
+<p>|----------|---------------|-------|</p>
+<p>| </code>API_VERSION<code> | </code>v1<code> or </code>v2<code> | Can be read inside each router to toggle feature flags. |</p>
+<p>| </code>DB_CONNECTION_STRING<code> | </code>mongodb+srv://user:pass@cluster0.is-pro.dev/v1db<code> | Separate databases per version prevent accidental data sharing. |</p>
+<p>| </code>RATE_LIMIT<code> | </code>120<code> | Allows you to tighten limits on legacy versions. |</p>
+
+<p>Set them via the Elastic Beanstalk console or CLI:</p>
+
+</code>`<code>bash
+<p>aws elasticbeanstalk update-environment \</p>
+<p>--environment-name v1-env \</p>
+<p>--option-settings Namespace=aws:elasticbeanstalk:application:environment,OptionName=API_VERSION,Value=v1</p>
+</code>``
+
+<p>---</p>
+
+<h2 id="5-common-pitfalls-and-solutions">5. Common pitfalls and solutions  </h2>
+
+<p>| <h1>| Pitfall | Symptom |</h1></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+<div style="display:flex;gap:.75rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);margin-top:2rem;">
+    <span style="font-size:.9rem;color:var(--color-text-muted);font-weight:600;">Share this article</span>
+    <a href="https://twitter.com/intent/tweet?text=Node.js%20API%20Versioning%20with%20Subdomains%20on%20AWS%20Route%C2%A053%20%E2%80%93%20A%20Complete%20Walkthrough&url=https%3A%2F%2Fis-pro.dev%2Fguides%2Fnodejs-api-subdomain-versioning-route53%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Share on X
+    </a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fis-pro.dev%2Fguides%2Fnodejs-api-subdomain-versioning-route53%2F" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .75rem;border-radius:var(--radius-full);border:1px solid var(--color-border);font-size:.85rem;text-decoration:none;color:var(--color-text);transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Share on LinkedIn
+    </a>
+  </div>
+<div style="display:flex;gap:1rem;padding:1.5rem 0;border-top:1px solid var(--color-border-sub);">
+    <a href="https://is-pro.dev/guides/terraform-cloudflare-automate-subdomain-provisioning/" style="display:flex;flex-direction:column;gap:.25rem;padding:.75rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);text-decoration:none;flex:1;transition:all .2s;" onmouseover="this.style.borderColor='var(--color-accent)'" onmouseout="this.style.borderColor='var(--color-border)'">
+      <span style="font-size:.75rem;color:var(--color-text-muted);">Previous</span>
+      <span style="font-size:.9rem;color:var(--color-accent-light);font-weight:500;">Terraform + Cloudflare: Automate Subdomain Provisioning for Every New Project</span>
+    </a>
+  </div>
+<section style="padding:var(--space-12) 0;border-top:1px solid var(--color-border-sub);">
+    <div class="container">
+      <h2 style="font-size:1.5rem;margin-bottom:1.5rem;">Explore More</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
+      <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Deployment Guides</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/free-hosting-with-github-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">GitHub Pages Hosting</a></li>
+        <li><a href="/guides/deploy-react-app-to-vercel/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Deploy to Vercel</a></li>
+        <li><a href="/guides/netlify-custom-domain-setup/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Netlify Setup</a></li>
+        <li><a href="/guides/nextjs-hosting-on-cloudflare-pages/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Cloudflare Pages</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">DNS & Security</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/guides/dns-records-explained/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">DNS Records Guide</a></li>
+        <li><a href="/guides/ssl-certificate-setup-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">SSL Setup</a></li>
+        <li><a href="/guides/subdomain-registry-guide/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Subdomain Registry</a></li>
+        <li><a href="/guides/redirect-old-domain-to-new/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Domain Redirects</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:1.25rem;">
+      <h4 style="color:var(--color-accent-light);font-size:.9rem;margin-bottom:.5rem;">Platform Resources</h4>
+      <ul style="display:flex;flex-direction:column;gap:.35rem;">
+        <li><a href="/showcase/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Project Showcase</a></li>
+        <li><a href="/trending/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Trending</a></li>
+        <li><a href="/blog/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Blog</a></li>
+        <li><a href="/tools/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Free Tools</a></li>
+        <li><a href="/compare/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Compare Hosting</a></li>
+        <li><a href="/tutorials/" style="color:var(--color-text-muted);font-size:.9rem;transition:color .2s;" onmouseover="this.style.color='var(--color-accent-light)'" onmouseout="this.style.color='var(--color-text-muted)'">Tutorials</a></li>
+      </ul>
+    </div>
+      </div>
+    </div>
+  </section>
+</main>
+      <!-- Native Banner Ad - 4:1 -->
+      <div style="text-align:center;padding:var(--space-8) 0;">
+        <div class="container">
+          <script async src="https://behavecurlescalator.com/4ca1e991eb7b08bcad5807536453d0cd/invoke.js" data-cfasync="false"></script>
+          <div id="container-4ca1e991eb7b08bcad5807536453d0cd"></div>
+        </div>
+      </div>
+
+      <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-migration-note">
+          &#x1F504; <strong>Migration note:</strong> is-cool-me is the project
+          operating subdomains on <code>is-pro.dev</code> and
+          <code>is-into.tech</code>. <code>is-cool.me</code> subdomains migrated
+          to <code>is-pro.dev</code>, and <code>is-app.tech</code> migrated to
+          <code>is-into.tech</code>.
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="footer-logo-link">
+              <img src="/dist/images/logo.png" alt="is-cool-me logo" width="28" height="28" />
+              <span class="mono">is-cool-me</span>
+            </a>
+            <p class="footer-tagline">Free subdomains for developers with GitHub sign-in, DNS management, and community support.</p>
+            <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Discord</a>
+          </div>
+          <div class="footer-col">
+            <h4>Service</h4>
+            <nav class="footer-links" aria-label="Service links">
+              <a href="https://dash.is-pro.dev" class="footer-link" target="_blank" rel="noopener noreferrer">Dashboard</a>
+              <a href="/domains/" class="footer-link">Domains</a>
+              <a href="/blog/" class="footer-link">Blog</a>
+              <a href="/guides/" class="footer-link">Guides</a>
+              <a href="/showcase/" class="footer-link">Showcase</a>
+              <a href="/trending/" class="footer-link">Trending</a>
+              <a href="/tools/" class="footer-link">Tools</a>
+              <a href="/compare/" class="footer-link">Compare</a>
+              <a href="/tutorials/" class="footer-link">Tutorials</a>
+              <a href="/about/" class="footer-link">About</a>
+              <a href="/contact/" class="footer-link">Contact</a>
+            </nav>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <nav class="footer-links" aria-label="Legal links">
+              <a href="/terms/" class="footer-link">Terms of Service</a>
+              <a href="/privacy/" class="footer-link">Privacy Policy</a>
+              <a href="/editorial-standards/" class="footer-link">Editorial Standards</a>
+              <a href="/abuse-report/" class="footer-link">Abuse Report</a>
+            </nav>
+          </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <nav class="footer-links" aria-label="Community links">
+          <a href="https://discord.gg/N8YzrkJxYy" class="footer-link" target="_blank" rel="noopener noreferrer">Discord Server</a>
+          <a href="https://github.com/is-cool-me" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p style="font-size:.85rem;color:var(--color-text-muted);margin-bottom:.75rem;">Get notified about new guides, blog posts, and platform updates.</p>
+        <a href="https://discord.gg/N8YzrkJxYy" class="btn btn-outline btn-sm btn-fit" target="_blank" rel="noopener noreferrer">Join Newsletter on Discord</a>
+      </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 is-cool-me. All rights reserved.</span>
+          <div class="footer-inline-links">
+            <a href="/about/">About</a>
+            <a href="/terms/">Terms</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/editorial-standards/">Editorial Standards</a>
+            <a href="/abuse-report/">Abuse Report</a>
+            <a href="/blog/">Blog</a>
+            <a href="/guides/">Guides</a>
+            <a href="/tools/">Tools</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

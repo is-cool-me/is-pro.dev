@@ -22,7 +22,7 @@ const OLD_SIMPLE_FOOTER = `<footer class="site-footer" role="contentinfo">
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
       </nav>
-      <p class="footer-copyright">&copy; 2026 is-cool-me. All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span data-footer-year>2026</span> is-cool-me. All rights reserved.</p><script>(function(){var y=new Date().getFullYear();document.querySelectorAll("[data-footer-year]").forEach(function(e){e.textContent=y;});})()</script>
     </div>
   </div>
 </footer>`;
@@ -79,7 +79,7 @@ const NEW_FOOTER = `<footer class="site-footer" role="contentinfo">
           </div>
         </div>
         <div class="footer-bottom">
-          <span>&copy; 2026 is-cool-me. All rights reserved.</span>
+          <span>&copy; <span data-footer-year>2026</span> is-cool-me. All rights reserved.</span><script>(function(){var y=new Date().getFullYear();document.querySelectorAll("[data-footer-year]").forEach(function(e){e.textContent=y;});})()</script>
           <div class="footer-inline-links">
             <a href="/about/">About</a>
             <a href="/terms/">Terms</a>
